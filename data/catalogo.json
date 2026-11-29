@@ -1,0 +1,41 @@
+{
+  "brani": [
+    { "id": "nanneddu-meu", "titolo": "Nanneddu Meu", "radici": "nanneddu-meu" },
+    {
+      "id": "naschid-este",
+      "titolo": "Naschid’Este",
+      "radici": "naschid-este",
+      "sottotitolo": "In sa capanna",
+      "tracce": [
+        { "voce": "tenori-primi", "file": "media/naschid-este-tenori-primi.m4a" },
+        { "voce": "tenori-secondi", "file": "media/naschid-este-tenori-secondi.m4a" },
+        { "voce": "baritoni", "file": "media/naschid-este-baritoni.m4a" },
+        { "voce": "bassi", "file": "media/naschid-este-bassi.m4a" }
+      ]
+    },
+    { "id": "babbu-nostru", "titolo": "Babbu Nostru", "radici": "babbu-nostru" },
+    { "id": "sa-crapola", "titolo": "Sa Crapola", "radici": "sa-crapola" },
+    { "id": "picca-sa-tassa", "titolo": "Picca sa tassa", "radici": "picca-sa-tassa" },
+    { "id": "su-bolu-e-s-astore", "titolo": "Su Bolu e S’Astore", "radici": "su-bolu-e-s-astore" },
+    { "id": "scida", "titolo": "Scida", "radici": "scida" },
+    { "id": "su-ninnieddu", "titolo": "Su Ninnieddu", "radici": "su-ninnieddu" },
+    { "id": "sas-cosas-bellas", "titolo": "Sas cosas bellas", "radici": "sas-cosas-bellas" },
+    { "id": "apperimi-sa-janna", "titolo": "Apperimi sa Janna", "radici": "apperimi-sa-janna" },
+    { "id": "sos-pastores", "titolo": "Sos Pastores", "radici": "sos-pastores" },
+    { "id": "assandira", "titolo": "Assandira", "radici": "assandira" },
+    { "id": "zia-tatana", "titolo": "Zia Tatana", "radici": "zia-tatana" },
+    { "id": "adiosa", "titolo": "Adiosa", "radici": "adiosa" },
+    {
+      "id": "bobore-ficumurisca",
+      "titolo": "Bobore Ficumurisca",
+      "radici": "bobore-ficumurisca",
+      "tracce": [
+        { "voce": "tenori-primi", "file": "media/bobore-ficumurisca-tenori-primi.m4a" },
+        { "voce": "tenori-secondi", "file": "media/bobore-ficumurisca-tenori-secondi.m4a" },
+        { "voce": "baritoni", "file": "media/bobore-ficumurisca-baritoni.m4a" },
+        { "voce": "bassi", "file": "media/bobore-ficumurisca-bassi.m4a" }
+      ],
+      "testo": "Bobore cando si tuccat\npro falare a Badde Mannna\na una manu sa canna\ne a s’àttera su pischeddu.\n\nBidu l’hat un’aghideddu\ne derettu si l’arriscat\nBobore Ficumurisca\nsiat nostru interzessore.\nSiat nostru interzessore\nFicumurisca Bobore.\n\nFalande in sa carrera\nche cabaddu turronàrju\nsu collette juchet bàrju\nche melone baroniesu.\n\nA Bobore juchen presu\ne ligau a reste frisca\nBobore Ficumurisca\nsiat nostru interzessore.\nSiat nostru interzessore\nFicumurisca Bobore.\n\nMa su mere chi fit cubau\nhat intesu s’istripittu\nmi lu derettat a piccu\ne in palas lia pistat.\n\nA Bobore juchen presu\ne ligau a reste frisca\nBobore Ficumurisca\nsiat nostru interzessore\nSiat nostru interzessore\nFicumurisca Bobore."
+    }
+  ]
+}

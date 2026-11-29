@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="Il repertorio del Coro Mannu. Testi, tracce per sezione e indicazioni per le prove e le esecuzioni.">
+  <title>Coro Mannu · Repertorio</title>
+  <link rel="icon" href="assets/logo-coro-mannu.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="assets/stile.css">
+  <script src="assets/archivio.js" defer></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata">
+    <div class="contenitore barra-testata">
+      <a class="marchio" href="./" aria-label="Coro Mannu, pagina iniziale">
+        <img src="assets/logo-coro-mannu.jpeg" alt="" width="54" height="54">
+        <span>Coro Mannu</span>
+      </a>
+      <nav aria-label="Navigazione principale">
+        <a href="#repertorio">Repertorio</a>
+        <a href="#voci">Le voci</a>
+        <a href="radici.html">Le Radici</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto" class="contenitore">
+    <div id="vista-repertorio">
+      <section class="copertina" aria-labelledby="titolo">
+        <div class="copertina-testo">
+          <h1 id="titolo">Il repertorio<br>del <em>Coro Mannu</em></h1>
+          <p>Testi da leggere in prova, tracce per la tua voce e indicazioni per l’esecuzione.</p>
+          <a class="pulsante pulsante-chiaro" href="#repertorio">Sfoglia i brani</a>
+        </div>
+      </section>
+
+      <div class="biblioteca" id="repertorio" tabindex="-1">
+        <section class="indice" aria-labelledby="titolo-indice">
+          <div class="indice-testata">
+            <div>
+              <p class="sopratitolo" id="etichetta-demo" hidden>Anteprima con brani di esempio</p>
+              <h2 id="titolo-indice">Tutti i brani</h2>
+            </div>
+            <p id="conteggio" class="conteggio" role="status"></p>
+          </div>
+          <label class="cerca">
+            <span class="icona-cerca" aria-hidden="true"></span>
+            <span class="solo-lettori">Cerca un brano</span>
+            <input id="cerca" type="search" placeholder="Cerca un brano…" autocomplete="off">
+          </label>
+          <div id="occasioni" class="occasioni" hidden>
+            <label for="occasione">Programma</label>
+            <select id="occasione"></select>
+          </div>
+          <div id="elenco" class="elenco" aria-busy="true"><p class="stato">Caricamento del repertorio…</p></div>
+          <noscript><p>Attiva JavaScript per consultare i brani e ascoltare le tracce.</p></noscript>
+        </section>
+        <aside class="sezioni" id="voci" aria-labelledby="titolo-voci" tabindex="-1">
+          <p class="sopratitolo">Sezioni vocali</p>
+          <h2 id="titolo-voci">La tua voce</h2>
+          <p id="spiega-voci">Scegli la tua sezione per trovare subito i brani con la relativa traccia.</p>
+          <div id="filtri-voce" class="filtri-voce" role="group" aria-label="Filtra per voce" aria-describedby="spiega-voci"></div>
+        </aside>
+      </div>
+    </div>
+    <section id="vista-brano" class="vista-brano" hidden aria-labelledby="titolo-brano"></section>
+  </main>
+
+  <footer class="contenitore piede"><span>Coro Mannu</span><span>Testi e tracce per le prove</span></footer>
+
+  <section class="lettore" id="lettore" aria-label="Lettore delle tracce" hidden>
+    <div class="lettore-interno">
+      <div class="lettore-titolo"><strong id="audio-voce"></strong><span id="audio-brano"></span></div>
+      <button type="button" class="lettore-salta" id="audio-indietro" aria-label="Torna indietro di 10 secondi">−10 s</button>
+      <audio id="audio" controls preload="none"></audio>
+      <button type="button" id="audio-chiudi" class="lettore-chiudi" aria-label="Chiudi il lettore">×</button>
+      <p id="audio-stato" class="audio-stato" role="status" hidden>Impossibile riprodurre la traccia. <a id="audio-diretto" target="_blank" rel="noopener">Apri il file audio</a>.</p>
+    </div>
+  </section>
+
+  <template id="icone">
+    <svg data-icona="nota" viewBox="0 0 24 24"><path d="M9 18V6l12-3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="15" rx="3" ry="2"/></svg>
+    <svg data-icona="onda" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>
+    <svg data-icona="testo" viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6zM15 4v5h4M9 13h7m-7 3h7"/></svg>
+    <svg data-icona="riproduci" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg>
+    <svg data-icona="continua" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    <svg data-icona="indietro" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+  </template>
+</body>
+</html>

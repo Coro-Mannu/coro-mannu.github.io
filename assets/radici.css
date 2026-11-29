@@ -1,0 +1,121 @@
+.radici { padding-bottom:3rem; }
+.radici-apertura {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(14rem,25%);
+  align-items:center;
+  gap:clamp(1.25rem,5vw,4rem);
+  margin-top:1.75rem;
+  padding:clamp(1.6rem,5vw,4rem);
+  border-radius:1.25rem;
+  color:var(--avorio);
+  background:#3d2029 linear-gradient(120deg,#361822 20%,#592e37 70%,#784a40);
+}
+.radici-apertura h1 {
+  font-size:clamp(4rem,9vw,7.8rem);
+  letter-spacing:-.034em;
+}
+.radici-apertura p { max-width:58ch; line-height:1.65; }
+.radici-apertura .radici-sommario {
+  margin:.2rem 0 1rem;
+  color:#f1cda8;
+  font:italic 400 clamp(1.85rem,4.4vw,3.3rem)/1 var(--serif);
+}
+.radici-indice {
+  display:grid;
+  gap:.15rem;
+  min-width:0;
+  padding-left:1.3rem;
+  border-left:1px solid #b18c84;
+}
+.radici-indice a { color:var(--avorio); font-size:1rem; white-space:normal; }
+.radici-indice a:hover { color:#ffe3c4; }
+.radici-apertura :focus-visible { outline-color:#f8e4d0; }
+.radici-sezione { margin-top:clamp(2.4rem,5vw,4.4rem); }
+.radici-sezione h2 {
+  margin-bottom:.8rem;
+  font-size:clamp(2.7rem,5vw,4.2rem);
+  letter-spacing:-.02em;
+}
+.radici-intro,.radici-nuorese > p { max-width:76ch; line-height:1.68; }
+.radici-intro { color:var(--secondario); }
+.radici-cronologia {
+  margin:1.25rem 0 0;
+  padding:0;
+  list-style:none;
+}
+.radici-cronologia li {
+  display:grid;
+  grid-template-columns:minmax(9rem,21%) minmax(0,1fr);
+  align-items:baseline;
+  gap:1rem;
+  padding:1.2rem 0;
+  border-top:1px solid var(--bordo);
+}
+.radici-cronologia li:last-child { border-bottom:1px solid var(--bordo); }
+.radici-data { color:var(--vino); font-size:.9rem; font-weight:700; }
+.radici-cronologia h3,.radici-scheda h3 {
+  margin-bottom:.48rem;
+  font-size:clamp(1.82rem,3vw,2.35rem);
+}
+.radici-cronologia p { max-width:73ch; }
+.radici-cronologia p,.radici-scheda p { line-height:1.61; }
+.radici-fonti {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.12rem 1rem;
+  margin-top:.62rem;
+  color:var(--vino);
+  font-size:.87rem;
+  font-weight:700;
+}
+.radici-fonti a,.radici-brani h3 a,.piede a {
+  text-decoration:underline;
+  text-underline-offset:.22em;
+  text-decoration-thickness:1px;
+  overflow-wrap:anywhere;
+}
+.radici-fonti a:hover,.radici-brani h3 a:hover,.piede a:hover { text-decoration-thickness:2px; }
+.radici-griglia {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.8rem;
+  margin-top:1.25rem;
+}
+.radici-scheda {
+  min-width:0;
+  padding:clamp(1rem,2.4vw,1.5rem);
+  border:1px solid var(--bordo);
+  border-radius:.85rem;
+  background:var(--avorio);
+}
+.radici-nuorese {
+  padding:clamp(1.25rem,4vw,2.3rem);
+  border:1px solid var(--bordo);
+  border-radius:1rem;
+  background:#efe3da;
+}
+.radici-nuorese > p + p:not(.radici-fonti) { margin-top:.68rem; }
+.radici-brani { align-items:start; }
+.radici-brani h3 a { color:var(--vino); }
+.radici-brani article:target {
+  border-color:#97585d;
+  outline:2px solid #97585d;
+  outline-offset:2px;
+}
+.radici-incertezza { color:var(--secondario); }
+
+@media(max-width:40rem) {
+  .radici-apertura { grid-template-columns:minmax(0,1fr); margin-top:.9rem; border-radius:.93rem; }
+  .radici-apertura h1 { font-size:clamp(3.6rem,13vw,5rem); }
+  .radici-indice { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.15rem .9rem; padding:.6rem 0 0; border-left:0; border-top:1px solid #b18c84; }
+  .radici-indice a { font-size:.91rem; }
+  .radici-cronologia li { grid-template-columns:minmax(0,1fr); gap:.36rem; padding:.9rem 0; }
+  .radici-griglia { grid-template-columns:minmax(0,1fr); }
+}
+@media print {
+  .radici-apertura { color:var(--inchiostro); background:white; }
+  .radici-apertura .radici-sommario { color:var(--vino); }
+  .radici-indice { display:none; }
+  .radici-scheda { break-inside:avoid; }
+}
