@@ -14,21 +14,52 @@
       ]
     },
     { "id": "babbu-nostru", "titolo": "Babbu Nostru", "radici": "babbu-nostru" },
-    { "id": "sa-crapola", "titolo": "Sa Crapola", "radici": "sa-crapola" },
+    {
+      "id": "sa-crapola",
+      "titolo": "Sa crapola",
+      "radici": "sa-crapola",
+      "sottotitolo": "Cantu tradissionale orunesu · Mùsica de Gian Paolo Mele",
+      "testo": "Itte bella chi fit una crapola\nlastima fit sa pedde a l’istampare\nm’est colada in sa posta sola sola\nla podia benissimu isparare.\nCurret curret sa crapola\ncommo est rutta sa crapola\ncommo est morta sa crapola.\nMorta m’est sa crapola.\nSi che pesat sa crapola\ncurret curret sa crapola\ncommo est rutta sa crapola\ncommo est morta sa crapola."
+    },
     { "id": "picca-sa-tassa", "titolo": "Picca sa tassa", "radici": "picca-sa-tassa" },
     { "id": "su-bolu-e-s-astore", "titolo": "Su Bolu e S’Astore", "radici": "su-bolu-e-s-astore" },
     { "id": "scida", "titolo": "Scida", "radici": "scida" },
-    { "id": "su-ninnieddu", "titolo": "Su Ninnieddu", "radici": "su-ninnieddu" },
+    {
+      "id": "su-ninnieddu",
+      "titolo": "Su ninnieddu",
+      "radici": "su-ninnieddu",
+      "sottotitolo": "Cantu populare · Armonizassione de Gian Paolo Mele",
+      "testo": "O Deus t’adoro\nsende artu Messia\ndormi, vida ’e coro\nreposa anninnia\n\nSoberanu impèrju\nin sa paza postu\npro amore nostru\npatis cattivèriu\ndurche refrizèriu\nde s’anima mia.\nDormi vida ’e coro,\nreposa anninnia.\n\nDormi dormi coro\nsende coidau\nceleste tesoro\ndae Chelu falau\no tempus gulau\ncoberi, tittia.\nDormi vida ’e coro,\nreposa anninnia.\n\nSu pizzinneddu\nnon portat manteddu\nnon portat manteddu\nnemmancu corittu\nin dies de frittu\nno narat tittia.\nDormi vida ’e coro,\nreposa anninnia."
+    },
     { "id": "sas-cosas-bellas", "titolo": "Sas cosas bellas", "radici": "sas-cosas-bellas" },
-    { "id": "apperimi-sa-janna", "titolo": "Apperimi sa Janna", "radici": "apperimi-sa-janna" },
+    {
+      "id": "apperimi-sa-janna",
+      "titolo": "Apèrimi sa janna",
+      "radici": "apperimi-sa-janna",
+      "sottotitolo": "Cantu populare · Armonizassione de Gian Paolo Mele",
+      "testo": "Apèrimi sa janna, o frisca rosa\nca so tremende che foza ’e canna.\n\nSa janna non l’apèrjo\nfinas ch’essit su sole in artu mare.\n\nApèrimi sa janna, o frisca rosa\nca so tremende che foza ’e canna.\n\nTue ses in su lettu e ti reposas\ne a mie lassas in fora ’e sa janna.\n\nCa si nde ghirat babbu\nin intro ti nde podet azzappare.\n\nChe unu pellegrinu in sa campagna\npellegrinende sa bida penosa.\n\nApèrimi sa janna, o frisca rosa\nca so tremende che foza ’e canna."
+    },
     { "id": "sos-pastores", "titolo": "Sos Pastores", "radici": "sos-pastores" },
-    { "id": "assandira", "titolo": "Assandira", "radici": "assandira" },
-    { "id": "zia-tatana", "titolo": "Zia Tatana", "radici": "zia-tatana" },
+    {
+      "id": "assandira",
+      "titolo": "A s'andira",
+      "radici": "assandira",
+      "sottotitolo": "Cantu Populare · Armonizassione de Gian Paolo Mele",
+      "testo": "Dumìnica ando a missa\ne mi l’intendo a cuba\ndae s’oru ’e sa janna.\nA s’andira a s’andira\nandira andira lirò.\n\nDumìnica ando a missa\nnàrali a mama tua\nchi non si facat manna\nca so cante a issa\nA s’andira a s’andira\nandira andira lirò.\n\nDumìnica ando a s’ortu\na ora ’e mesu die\nchin sa beste ’e broccau\nA s’andira a s’andira\nandira andira lirò.\n\nDumìnica ando a s’ortu\nitt’est chi nas a mie,\narchiliforzicau,\ncara ’e cabaddu tortu.\nA s’andira a s’andira\nandira andira lirò.\n\nUnu fundu ’e pirastru\nest prontu a lu mazare\nca est in colore ’e oro\nA s’andira a s’andira\nandira andira lirò.\n\nUnu fundu ’e pirastru\nnon ti brinchet su coro\nfachemilu toccare\nca so pizzinnu mascru.\nA s’andira a s’andira\nandira andira lirò.\n\nSa càmpana ’e su Monte\nla toccat un’istella\na ora feriada.\nA s’andira a s’andira\nandira andira lirò.\n\nSa càmpana ’e su Monte\npro sos colores, bella\nti nd’han a imbidiada\nfinas in s’orizzonte.\nA s’andira a s’andira\nandira andira lirò.\n\nUna mela piperi\nmi battin in zannàrju\nin intro de una brocca\nA s’andira a s’andira\nandira andira lirò.\n\nUna mela piperi\ntottu paligorroppa\nbucca de soricàrju\nocros de culumberi\nA s’andira a s’andira\nandira andira lirò.\n\nCantas bortas ti bramo\na risplendore ’e luna\na lucore de istella\nA s’andira a s’andira\nandira andira lirò.\n\nCantas bortas ti bramo\nnon dia disizare\nfortuna sa prus bella\nsi m’amas cantu t’amo\nA s’andira a s’andira\nandira andira lirò.\n\nItte bella Nugoro\nsupra ’e una collina\nchin s’istradone in mesu.\nA s’andira a s’andira\nandira andira lirò.\n\nItte bella Nugoro\namada signorina\npro itte lu lassas gai\ns’amore chene attesu.\nA s’andira a s’andira\nandira andira lirò.\n\nScìu, scìu, sa pudda!\nno m’imbruttes sos pannos\nca sun de s’ammorau\nA s’andira a s’andira\nandira andira lirò.\n\nScìu scìu, sa pudda\ns’amore ’e tantos annos\ntorrau m’est a nudda.\nA s’andira a s’andira\nandira andira lirò.\n\nFantinos sedilesos\ncurren a caddu nudu\nchene sedda e nen brilla\nA s’andira a s’andira\nandira andira lirò.\n\nFantinos sedilesos\nunu caru saludu\na sas brostas famìllias\ndae sos nugoresos.\nA s’andira a s’andira\nandira andira lirò.\n\nSos boes iscanesos\nsun arande su pradu\nsa zente est lamentosa\nA s’andira a s’andira\nandira andira lirò.\n\nSos boes iscanesos\nun’istrinta ’e manu\nrezzide affettuosa\ndae sos nugoresos!\nA s’andira a s’andira\nandira andira lirò.\n\nSettantaduos rios\nfalan dae Monte Santu\ne abban su labore\nA s’andira a s’andira\nandira andira lirò.\n\nSettantaduos rios\ndistruttos in piantu\ndae unu frassu amore\npòveros òjos mios!\nA s’andira a s’andira\nandira andira lirò."
+    },
+    {
+      "id": "zia-tatana",
+      "titolo": "Zia Tatana Faragone",
+      "radici": "zia-tatana",
+      "sottotitolo": "Dae su cantu tradissionale Su Perdonu · Paràgulas de Franziscu Ganga “Mastru Predischedda” · Armonizassione de su Coro ’e Nùgoro",
+      "testo": "Sa fide la professo\nchind’una timinzana\nde cuddu ’e zia Tatana Faragone.\n\nCust’est unu sermone\nchene contu nen capu\nChirone conca ’e napu canzilleri.\n\nMi falet unu raju\nunu raju mi falet\nsi torro a biber abba in bida mea."
+    },
     { "id": "adiosa", "titolo": "Adiosa", "radici": "adiosa" },
     {
       "id": "bobore-ficumurisca",
       "titolo": "Bobore Ficumurisca",
       "radici": "bobore-ficumurisca",
+      "sottotitolo": "Paràgulas e mùsica de Franziscu Ganga “Mastru Predischedda” · Armonizassione de su Coro ’e Nùgoro",
       "tracce": [
         { "voce": "tenori-primi", "file": "media/bobore-ficumurisca-tenori-primi.m4a" },
         { "voce": "tenori-secondi", "file": "media/bobore-ficumurisca-tenori-secondi.m4a" },
@@ -36,6 +67,27 @@
         { "voce": "bassi", "file": "media/bobore-ficumurisca-bassi.m4a" }
       ],
       "testo": "Bobore cando si tuccat\npro falare a Badde Mannna\na una manu sa canna\ne a s’àttera su pischeddu.\n\nBidu l’hat un’aghideddu\ne derettu si l’arriscat\nBobore Ficumurisca\nsiat nostru interzessore.\nSiat nostru interzessore\nFicumurisca Bobore.\n\nFalande in sa carrera\nche cabaddu turronàrju\nsu collette juchet bàrju\nche melone baroniesu.\n\nA Bobore juchen presu\ne ligau a reste frisca\nBobore Ficumurisca\nsiat nostru interzessore.\nSiat nostru interzessore\nFicumurisca Bobore.\n\nMa su mere chi fit cubau\nhat intesu s’istripittu\nmi lu derettat a piccu\ne in palas lia pistat.\n\nA Bobore juchen presu\ne ligau a reste frisca\nBobore Ficumurisca\nsiat nostru interzessore\nSiat nostru interzessore\nFicumurisca Bobore."
+    },
+    {
+      "id": "mariedda",
+      "titolo": "Mariedda",
+      "radici": "mariedda",
+      "sottotitolo": "Dae una poesia de Pascale Dessanay · Mùsica de Gian Paolo Mele",
+      "testo": "Fit una die ’e iberru mala e fritta,\nfit bentu, fit froccande a frocca lada\ne Mariedda, tottu tostorada,\nghirabat chin sa brocca dae Istiritta.\n\nBuffàndesi sas ungras, poveritta!\nfachiat a cada passu s’arressada\ne dae sa fardettedda istrazzulada\nnch’essiat un’anchichedda biaitta.\n\nMentras andabat gai arressa arressa,\nistabat annottandesi sa frocca\nch’imbiancabat una murichessa,\n\ncando trabuccat… e a terra sa brocca!\nMariedda pranghende tando pessat\nchi li cazzan su frittu chin sa socca!"
+    },
+    {
+      "id": "deus-ti-sarbet-maria",
+      "titolo": "Deus ti sarbet, Maria",
+      "radici": "deus-ti-sarbet-maria",
+      "sottotitolo": "Cantu populare · Armonizassione de Gian Paolo Mele",
+      "testo": "Deus ti sarbet, Maria,\nchi ses de gràssias prena:\nde gràssias ses sa bena e sa currente.\n\nSu Deus onnipotente,\nchin tecus est istau;\npro chi t’hat preserbau immaculada.\n\nBeneitta e laudada,\nsupra tottus groriosa:\nSes mama, fiza e isposa de su Segnore.\n\nBeneittu su fiore,\nch’est fruttu de su sinu:\nZesus, frore divinu, Segnore nostru.\n\nPregae a Fizu brostru\npro nois peccadores;\nchi tottu sos errores nos perdonet.\n\nEi sa Gràssia nos donet,\nin bida e in sa morte;\ne in sa dizzosa sorte in Paradisu."
+    },
+    {
+      "id": "su-perdonu",
+      "titolo": "Su perdonu",
+      "radici": "su-perdonu",
+      "sottotitolo": "Cantu populare · Armonizassione: Tonino ed Umberto Pintori",
+      "testo": "Perdonu Deus meu\ncuffesso happo peccau\ncuntrittu e umiliau\npedo piedade.\n\nEterna bonidade\nsoberana clemenzia\na sa brosta presenzia\nsa gurpa abburro.\n\nUmile a sos pes curro\nmisèru peccadore\nchin sinzeru dolore\ne pianghende\n\nCa so ingurpadu nende\nmeda bos happo offesu\nlu tenzo a grave pesu,\no Deus meu."
     }
   ]
 }
