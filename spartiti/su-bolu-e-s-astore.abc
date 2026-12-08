@@ -1,0 +1,50 @@
+X:1
+T:Su bolu 'e s'astore
+C:Parole e musica di Tonino Puddu
+% voci: Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 92
+%%printtempo false
+M:3/4
+L:1/4
+Q:1/4=92
+%%score (T1 T2) (B1 B2)
+V:T1 clef=treble-8 name="TEN.I-II"
+V:T2 clef=treble-8
+V:B1 clef=bass name="BAR.BASS"
+V:B2 clef=bass
+K:G
+[V:T1] d d d | d2 d | e e e | d d c |
+w: Ja est ben-ni-da s'o-ra chi can-tat sa
+[V:T2] B B B | B2 B | c c c | A A A |
+[V:B1] G, G, G, | G,2 G, | G, G, G, | F, F, D, |
+[V:B2] D, D, D, | D,2 D, | C, C, C, | A,, A,, D, |
+[V:T1] B3 | !fermata!B3 | d d d | d d d | e e e |
+w: di-e. Su pes-sa-men-tu mi pic-cat e
+[V:T2] G3 | G3 | B B B | B B B | c c c |
+[V:B1] D,3 | D,3 | G, G, G, | G, G, G, | G, G, G, |
+[V:B2] G,,3 | G,,3 | D, D, D, | D, D, D, | C, C, C, |
+[V:T1] d d c | B3 | !fermata!B3 | B3 | B2 B | c3 |
+w: ispo-rat su co-ro. Ma si po-dia
+[V:T2] A A A | G3 | G3 | G3 | G2 G | A3 |
+[V:B1] F, F, D, | D,3 | D,3 | D,3 | D,2 D, | E,3 |
+[V:B2] A,, A,, D, | G,,3 | G,,3 | G,,3 | G,,2 G,, | C,3 |
+[V:T1] d3 | e3 | e3 | e3 | e2 e | d d d |
+w: bo-la-re non fit ba-sta-da sa
+[V:T2] B3 | c3 | c3 | c3 | c2 c | B B B |
+[V:B1] F,3 | G,3 | G,3 | G,3 | G,2 G, | F, F, F, |
+[V:B2] B,,3 | C,3 | C,3 | C,3 | C,2 C, | D, D, D, |
+[V:T1] c c c | B3 | B3 | B3 | B2 B |
+w: for-za 'e~su ben-tu; che un' a-
+[V:T2] A A A | G3 | G3 | G3 | G2 G |
+[V:B1] E, E, E, | E,3 | E,3 | D,3 | D,2 D, |
+[V:B2] C, C, A,, | B,,3 | B,,3 | B,,3 | B,,2 B,, |
+[V:T1] c c c | d d d | f3 | f3 | f f f |
+w: sto-re chi bo-lat in ar-tu ch'a-io si-
+[V:T2] A A A | B B B | d3 | d3 | d d d |
+[V:B1] D, D, D, | G, G, G, | A,3 | A,3 | A, A, A, |
+[V:B2] A,, A,, A,, | B,, A,, B,, | D,3 | D,3 | D, D, D, |
+[V:T1] f2 f | e2 e | d d c | B3 | B3 :|
+w: chiu in che-lu s'an-ze-lu me-u.
+[V:T2] d2 d | c2 c | B B A | G3 | G3 :|
+[V:B1] A,2 A, | G,2 G, | F, F, D, | D,3 | D,3 :|
+[V:B2] (D, C,) A,, | C,2 C, | D, D, A,, | G,,3 | G,,3 :|
