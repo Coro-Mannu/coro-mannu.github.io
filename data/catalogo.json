@@ -53,6 +53,7 @@
     },
     {
       "id": "sos-pastores",
+      "spartito": "spartiti/sos-pastores.abc",
       "titolo": "Sos Pastores",
       "radici": "sos-pastores",
       "sottotitolo": "Cantu populare",

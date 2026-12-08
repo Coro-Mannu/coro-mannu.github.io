@@ -117,6 +117,7 @@ function rigaBrano(brano) {
   const materiali = nodo("span", "materiali");
   if (brano.testo) materiali.append(indicatore("testo", "Testo"));
   if (indirizzoFile(brano.pdf)) materiali.append(indicatore("testo", "PDF"));
+  if (brano.spartito) materiali.append(indicatore("nota", "Spartito"));
   const numeroTracce = tracceBrano(brano).length;
   if (numeroTracce) materiali.append(indicatore("onda", numeroTracce === 1 ? "1 traccia" : numeroTracce + " tracce"));
   const avanti = icona("continua");
@@ -272,6 +273,7 @@ function schedaNote(brano) {
 }
 
 function mostraBrano(id) {
+  fermaSpartito();
   const brano = brani.find((element) => element.id === id);
   const indietro = nodo("a", "indietro");
   indietro.href = "#repertorio";
@@ -290,9 +292,10 @@ function mostraBrano(id) {
   const testo = schedaTesto(brano);
   const tracce = schedaTracce(brano);
   const note = schedaNote(brano);
+  const spartito = schedaSpartito(brano);
   const naviga = nodo("nav", "naviga-brano");
   naviga.setAttribute("aria-label", "Sezioni del brano");
-  const destinazioni = [[testo, "Testo"], [tracce, "Tracce audio"], [note, "Indicazioni"]];
+  const destinazioni = [[testo, "Testo"], [spartito, "Spartito"], [tracce, "Tracce audio"], [note, "Indicazioni"]];
   for (const [sezione, etichetta] of destinazioni) {
     if (!sezione) continue;
     const link = nodo("a", "azione-link", etichetta);
@@ -311,7 +314,142 @@ function mostraBrano(id) {
   if (note) secondari.append(note);
   griglia.append(testo, secondari);
   vista.append(griglia);
+  if (spartito) vista.append(spartito);
   sincronizzaTracce();
+}
+
+// Spartito digitale: notazione ABC disegnata e suonata nel browser con abcjs.
+const vociSpartito = ["tenori-primi", "tenori-secondi", "baritoni", "bassi"];
+let caricaAbcjs = null;
+let esecuzione = null;
+
+function librerieSpartito() {
+  if (window.ABCJS) return Promise.resolve(window.ABCJS);
+  caricaAbcjs ??= new Promise((risolvi, rifiuta) => {
+    const script = document.createElement("script");
+    script.src = "assets/abcjs-basic-min.js";
+    script.onload = () => risolvi(window.ABCJS);
+    script.onerror = () => { caricaAbcjs = null; rifiuta(new Error("abcjs")); };
+    document.head.append(script);
+  });
+  return caricaAbcjs;
+}
+
+function fermaSpartito() {
+  if (!esecuzione) return;
+  esecuzione.synth?.stop();
+  esecuzione.tempi?.stop();
+  esecuzione.pentagramma?.querySelectorAll(".nota-attiva").forEach((n) => n.classList.remove("nota-attiva"));
+  esecuzione.tasto.textContent = "▶ Ascolta";
+  esecuzione.tasto.setAttribute("aria-pressed", "false");
+  esecuzione = null;
+}
+
+function schedaSpartito(brano) {
+  const file = brano.spartito;
+  if (typeof file !== "string" || !/^spartiti\/[a-z0-9-]+\.abc$/.test(file)) return null;
+  const element = scheda("spartito", "Spartito");
+  element.classList.add("scheda-spartito");
+  const comandi = nodo("div", "comandi-spartito");
+  const scelta = nodo("div", "filtri-voce");
+  scelta.setAttribute("role", "group");
+  scelta.setAttribute("aria-label", "Voce da ascoltare");
+  let voceAscolto = vociSpartito.includes(voceSelezionata) ? voceSelezionata : "";
+  for (const id of ["", ...vociSpartito]) {
+    const tasto = nodo("button", "filtro", id ? voci.get(id) : "Tutto il coro");
+    tasto.type = "button";
+    tasto.setAttribute("aria-pressed", String(id === voceAscolto));
+    tasto.addEventListener("click", () => {
+      voceAscolto = id;
+      scelta.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === tasto)));
+      if (esecuzione?.brano === brano.id) { fermaSpartito(); suona(); }
+    });
+    scelta.append(tasto);
+  }
+  const velocita = nodo("label", "velocita-spartito");
+  const selettore = nodo("select");
+  for (const [valore, nome] of [["0.6", "Lenta"], ["0.8", "Media"], ["1", "Normale"]]) selettore.append(new Option(nome, valore));
+  selettore.value = "0.8";
+  selettore.addEventListener("change", () => { if (esecuzione?.brano === brano.id) { fermaSpartito(); suona(); } });
+  velocita.append(document.createTextNode("Velocità "), selettore);
+  const ascolta = nodo("button", "pulsante pulsante-spartito", "▶ Ascolta");
+  ascolta.type = "button";
+  ascolta.setAttribute("aria-pressed", "false");
+  ascolta.disabled = true;
+  comandi.append(scelta, velocita, ascolta);
+  const stato = nodo("p", "stato-spartito", "Caricamento dello spartito…");
+  stato.setAttribute("role", "status");
+  const pentagramma = nodo("div", "pentagramma");
+  const tela = nodo("div", "tela-spartito");
+  pentagramma.append(tela);
+  const nota = nodo("p", "nota-spartito", "Trascrizione digitale dello spartito: se trovi una nota diversa dalla copia cartacea, segnalala al maestro.");
+  element.append(comandi, stato, pentagramma, nota);
+
+  let disegno = null;
+  let testoSpartito = "";
+  async function suona() {
+    if (!disegno) return;
+    const ABCJS = window.ABCJS;
+    if (!ABCJS.synth.supportsAudio()) { stato.textContent = "Questo browser non può riprodurre lo spartito."; stato.hidden = false; return; }
+    audio.pause();
+    const voceIndice = vociSpartito.indexOf(voceAscolto);
+    const spenti = voceIndice < 0 ? [] : vociSpartito.map((_, i) => i).filter((i) => i !== voceIndice);
+    const synth = new ABCJS.synth.CreateSynth();
+    esecuzione = { brano: brano.id, synth, tasto: ascolta, pentagramma };
+    ascolta.textContent = "■ Ferma";
+    ascolta.setAttribute("aria-pressed", "true");
+    stato.textContent = "Preparazione dei suoni…";
+    stato.hidden = false;
+    const fattore = Number(selettore.value);
+    const battito = Number(/^% velocita: (\d+)/m.exec(testoSpartito)?.[1]) || 80;
+    try {
+      await synth.init({
+        visualObj: disegno,
+        millisecondsPerMeasure: disegno.getBeatsPerMeasure() * 60000 / (battito * fattore),
+        options: { program: 52, voicesOff: spenti, chordsOff: true },
+      });
+      await synth.prime();
+    } catch {
+      if (esecuzione?.synth === synth) fermaSpartito();
+      stato.textContent = "Impossibile preparare l’audio. Controlla la connessione e riprova.";
+      return;
+    }
+    if (esecuzione?.synth !== synth) return;
+    stato.hidden = true;
+    const tempi = new ABCJS.TimingCallbacks(disegno, {
+      qpm: battito * fattore,
+      eventCallback(evento) {
+        pentagramma.querySelectorAll(".nota-attiva").forEach((n) => n.classList.remove("nota-attiva"));
+        if (!evento) { if (esecuzione?.synth === synth) fermaSpartito(); return; }
+        for (const gruppo of evento.elements || []) for (const n of gruppo) n.classList.add("nota-attiva");
+      },
+    });
+    esecuzione.tempi = tempi;
+    synth.start();
+    tempi.start();
+  }
+  ascolta.addEventListener("click", () => {
+    if (esecuzione?.brano === brano.id) fermaSpartito();
+    else { fermaSpartito(); suona(); }
+  });
+
+  Promise.all([librerieSpartito(), fetch(new URL(file, baseMateriali), { cache: "no-cache" }).then((r) => {
+    if (!r.ok) throw new Error("spartito");
+    return r.text();
+  })]).then(([ABCJS, testoAbc]) => {
+    if (!pentagramma.isConnected) return;
+    testoSpartito = testoAbc;
+    [disegno] = ABCJS.renderAbc(tela, testoAbc, {
+      responsive: "resize", add_classes: true, paddingleft: 0, paddingright: 0,
+      foregroundColor: "#29201f", format: { gchordfont: "DM Sans", vocalfont: "DM Sans 13", titlefont: "Instrument Serif 26", composerfont: "DM Sans 12", voicefont: "DM Sans 11" },
+    });
+    tela.querySelector("svg")?.setAttribute("aria-label", "Spartito di " + brano.titolo);
+    stato.hidden = true;
+    ascolta.disabled = false;
+  }).catch(() => {
+    stato.textContent = "Impossibile caricare lo spartito. Ricarica la pagina per riprovare.";
+  });
+  return element;
 }
 
 function mostraPercorso(cambio) {
@@ -319,6 +457,7 @@ function mostraPercorso(cambio) {
   const percorso = location.hash.slice(1);
   const [tipo, id, idSezione] = percorso.split("/");
   if (tipo !== "brano" || !id) {
+    fermaSpartito();
     $("vista-repertorio").hidden = false;
     vista.hidden = true;
     document.title = "Coro Mannu · Repertorio";
@@ -338,7 +477,7 @@ function mostraPercorso(cambio) {
   vista.hidden = false;
   if (id !== ultimoBrano) mostraBrano(id);
   ultimoBrano = id;
-  const sezione = ["testo", "tracce", "indicazioni"].includes(idSezione) ? $(idSezione) : null;
+  const sezione = ["testo", "spartito", "tracce", "indicazioni"].includes(idSezione) ? $(idSezione) : null;
   if (sezione) {
     sezione.tabIndex = -1;
     sezione.focus({ preventScroll: true });
@@ -350,6 +489,7 @@ function mostraPercorso(cambio) {
 }
 
 function riproduci(brano, traccia) {
+  fermaSpartito();
   if (idTraccia(brano, traccia) !== tracciaAttiva?.id) {
     tracciaAttiva = { id: idTraccia(brano, traccia) };
     audio.src = indirizzoFile(traccia.file);
