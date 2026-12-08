@@ -1,6 +1,12 @@
 {
   "brani": [
-    { "id": "nanneddu-meu", "titolo": "Nanneddu Meu", "radici": "nanneddu-meu" },
+    {
+      "id": "nanneddu-meu",
+      "titolo": "Nanneddu Meu",
+      "radici": "nanneddu-meu",
+      "sottotitolo": "Paràgulas de Peppinu Mereu · Mùsica de Tonino Puddu",
+      "testo": "Nanneddu meu su mundu est gai,\na sicut erat non torrat mai.\n\nSemmus in tempos de tirannias,\ninfamidades e carestias;\ncommo sos populos cascan che canes\ngridende forte «cherimus pane».\n\nFamidos nois semus pappande\npane e castanza, terra cun lande;\nterra ch’at fangu, torrat su poveru\nsenz’alimentu, senza ricoveru.\n\nCussas banderas numeru trinta\nde binu bonu mudana tinta;\nappenas mortas cussas banderas\nnon pius s’osservan’imbriacheas.\n\nSemmus sididos, issa funtana\npretende s’abba parimus ranas.\nAbbocaeddos, laureados,\nbuzzaccas boidas e ispiantados.\n\nAdiosu Nanni, tenet’a contu,\nfache su surdu, ghettad’a tontu;\ne tantu l’ides: su mundu est gai\na sicut erat non torrat mai."
+    },
     {
       "id": "naschid-este",
       "titolo": "Naschid’Este",
@@ -18,18 +24,24 @@
       "id": "sa-crapola",
       "titolo": "Sa crapola",
       "radici": "sa-crapola",
-      "sottotitolo": "Cantu tradissionale orunesu · Mùsica de Gian Paolo Mele",
-      "testo": "Itte bella chi fit una crapola\nlastima fit sa pedde a l’istampare\nm’est colada in sa posta sola sola\nla podia benissimu isparare.\nCurret curret sa crapola\ncommo est rutta sa crapola\ncommo est morta sa crapola.\nMorta m’est sa crapola.\nSi che pesat sa crapola\ncurret curret sa crapola\ncommo est rutta sa crapola\ncommo est morta sa crapola."
+      "sottotitolo": "Dae una melodia tradissionale de Orune · Adattamentu poèticu e mùsica de Gian Paolo Mele",
+      "testo": "Itte bella chi fit una crapola\nlastima fit sa pedde a l’istampare.\n\nItte bella chi fit una crapola\nlastima fit sa pedde a l’istampare\nm’est colada in sa posta sola sola\nla podia benissimu isparare.\n\nCurre curre sa crapola\ncurre curre sa crapola\ncommo est rutta sa crapola.\nMorta m’este sa crapola.\n\nSi che pesat sa crapola\ncurre curre sa crapola\ncommo est rutta sa crapola.\nMorta m’este sa crapola."
     },
     { "id": "picca-sa-tassa", "titolo": "Picca sa tassa", "radici": "picca-sa-tassa" },
-    { "id": "su-bolu-e-s-astore", "titolo": "Su Bolu e S’Astore", "radici": "su-bolu-e-s-astore" },
+    {
+      "id": "su-bolu-e-s-astore",
+      "titolo": "Su Bolu e S’Astore",
+      "radici": "su-bolu-e-s-astore",
+      "sottotitolo": "Paràgulas e mùsica de Tonino Puddu",
+      "testo": "Ja est benida s’ora\nchi cantat sa die.\nSu pessamentu mi piccat\ne isporat su coro.\n\nMa si podia bolare\nnon fit bastada sa forza ’e su bentu;\nche un’astore chi bolat in artu\nch’aio sichiu in chelu s’anzelu meu."
+    },
     { "id": "scida", "titolo": "Scida", "radici": "scida" },
     {
       "id": "su-ninnieddu",
       "titolo": "Su ninnieddu",
       "radici": "su-ninnieddu",
-      "sottotitolo": "Cantu populare · Armonizassione de Gian Paolo Mele",
-      "testo": "O Deus t’adoro\nsende artu Messia\ndormi, vida ’e coro\nreposa anninnia\n\nSoberanu impèrju\nin sa paza postu\npro amore nostru\npatis cattivèriu\ndurche refrizèriu\nde s’anima mia.\nDormi vida ’e coro,\nreposa anninnia.\n\nDormi dormi coro\nsende coidau\nceleste tesoro\ndae Chelu falau\no tempus gulau\ncoberi, tittia.\nDormi vida ’e coro,\nreposa anninnia.\n\nSu pizzinneddu\nnon portat manteddu\nnon portat manteddu\nnemmancu corittu\nin dies de frittu\nno narat tittia.\nDormi vida ’e coro,\nreposa anninnia."
+      "sottotitolo": "Nenia de Nadale · Dae unu cantu tradissionale de Orgòsolo · Armonizassione de Gian Paolo Mele",
+      "testo": "O Deus t’adoro\nsende artu Messia\ndormi, vida ’e coro\nreposa anninnia (2 volte)\n\nSoberanu impèrju\nin sa paza postu\npro amore nostru\npatis cattivèrju\ndurche refrizèrju\nde s’anima mia.\nDormi vida ’e coro,\nreposa anninnia. (2 volte)\n\nDormi dormi coro\nsende coidau\nceleste tesoro\ndae Chelu falau\no tempus gulau\ncoberi, tittia.\nDormi vida ’e coro,\nreposa anninnia. (2 volte)\n\nSu pitzinneddu\nnon portat manteddu\nnon portat manteddu\nnè mancu corittu\nin dies de frittu\nnon narat tittia.\nDormi vida ’e coro,\nreposa anninnia. (2 volte)"
     },
     { "id": "sas-cosas-bellas", "titolo": "Sas cosas bellas", "radici": "sas-cosas-bellas" },
     {
@@ -39,7 +51,13 @@
       "sottotitolo": "Cantu populare · Armonizassione de Gian Paolo Mele",
       "testo": "Apèrimi sa janna, o frisca rosa\nca so tremende che foza ’e canna.\n\nSa janna non l’apèrjo\nfinas ch’essit su sole in artu mare.\n\nApèrimi sa janna, o frisca rosa\nca so tremende che foza ’e canna.\n\nTue ses in su lettu e ti reposas\ne a mie lassas in fora ’e sa janna.\n\nCa si nde ghirat babbu\nin intro ti nde podet azzappare.\n\nChe unu pellegrinu in sa campagna\npellegrinende sa bida penosa.\n\nApèrimi sa janna, o frisca rosa\nca so tremende che foza ’e canna."
     },
-    { "id": "sos-pastores", "titolo": "Sos Pastores", "radici": "sos-pastores" },
+    {
+      "id": "sos-pastores",
+      "titolo": "Sos Pastores",
+      "radici": "sos-pastores",
+      "sottotitolo": "Cantu populare",
+      "testo": "Sos pastores lassan\nsas gamas isoro.\nIn Betleme accattan\nsu mezus tesoro."
+    },
     {
       "id": "assandira",
       "titolo": "A s'andira",
@@ -51,10 +69,16 @@
       "id": "zia-tatana",
       "titolo": "Zia Tatana Faragone",
       "radici": "zia-tatana",
-      "sottotitolo": "Dae su cantu tradissionale Su Perdonu · Paràgulas de Franziscu Ganga “Mastru Predischedda” · Armonizassione de su Coro ’e Nùgoro",
-      "testo": "Sa fide la professo\nchind’una timinzana\nde cuddu ’e zia Tatana Faragone.\n\nCust’est unu sermone\nchene contu nen capu\nChirone conca ’e napu canzilleri.\n\nMi falet unu raju\nunu raju mi falet\nsi torro a biber abba in bida mea."
+      "sottotitolo": "Dae su cantu tradissionale Su Perdonu · Paràgulas de Franziscu Ganga “Mastru Predischedda” · Armonizassione de Tonino Puddu",
+      "testo": "Sa fide la professo\nchind’una diminzana\nde cudd’e zia Tatana Faragone.\n\nCustu est unu sermone\nchene contu nen capu,\nChirone, conca ’e napu, canzilleri.\n\nSa pinna ei su tinteri\npro fachere un’iscrittu\na forza ’e ghiraittu imbrasiau.\n\nCa so’ che boe muscau,\nche pruvere nigheddu,\nca finzas su cherbeddu happ’impinnau.\n\nMi falet unu raju,\nunu raju mi falet\nsi torro a biber’abba in bida mea."
     },
-    { "id": "adiosa", "titolo": "Adiosa", "radici": "adiosa" },
+    {
+      "id": "adiosa",
+      "titolo": "Adiosa",
+      "radici": "adiosa",
+      "sottotitolo": "Non potto reposare · Paràgulas de Salvatore Sini · Mùsica de Giuseppe Rachel (1922) · Armonizassione de B. Ruiu (1953)",
+      "testo": "Non potto reposare, amore ’e coro,\npessend’a tie so’ d’onzi momentu.\nNo istes in tristura, prenda ’e oro,\nne’ in dispiachere o pessamentu.\nT’assicuro ch’a tie solu bramo,\nca t’amo forte, t’amo, t’amo, t’amo.\n\nAmore meu, prenda d’istimare,\ns’affettu meu a tie solu est dadu.\nS’are juttu sas alas a bolare\nmilli vortas a s’ora ippo volau.\nPro venner nessi pro ti saludare\ns’attera cosa nono a t’abbisare."
+    },
     {
       "id": "bobore-ficumurisca",
       "titolo": "Bobore Ficumurisca",
@@ -77,17 +101,23 @@
     },
     {
       "id": "deus-ti-sarbet-maria",
-      "titolo": "Deus ti sarbet, Maria",
+      "titolo": "Deus ti salvet, Maria",
       "radici": "deus-ti-sarbet-maria",
-      "sottotitolo": "Cantu populare · Armonizassione de Gian Paolo Mele",
-      "testo": "Deus ti sarbet, Maria,\nchi ses de gràssias prena:\nde gràssias ses sa bena e sa currente.\n\nSu Deus onnipotente,\nchin tecus est istau;\npro chi t’hat preserbau immaculada.\n\nBeneitta e laudada,\nsupra tottus groriosa:\nSes mama, fiza e isposa de su Segnore.\n\nBeneittu su fiore,\nch’est fruttu de su sinu:\nZesus, frore divinu, Segnore nostru.\n\nPregae a Fizu brostru\npro nois peccadores;\nchi tottu sos errores nos perdonet.\n\nEi sa Gràssia nos donet,\nin bida e in sa morte;\ne in sa dizzosa sorte in Paradisu."
+      "sottotitolo": "Cantu populare",
+      "testo": "Deus ti salvet, Maria,\nchi ses de gràssias piena:\nde gràssias ses sa vena ei sa currente.\n\nSu Deus onnipotente,\nchin tecus est istau;\npro chi t’hat preserbau immaculada.\n\nBeneitta e laudada,\nsupra tottus groriosa:\nSes mama, fiza e isposa de su Segnore.\n\nBeneittu su fiore,\nch’est fruttu de su sinu:\nZesus, frore divinu, Segnore nostru.\n\nPregae a Fizu brostru\npro nois peccadores;\nchi tottu sos errores nos perdonet.\n\nEi sa Gràssia nos donet,\nin bida e in sa morte;\ne in sa dizzosa sorte in Paradisu."
     },
     {
       "id": "su-perdonu",
       "titolo": "Su perdonu",
       "radici": "su-perdonu",
-      "sottotitolo": "Cantu populare · Armonizassione: Tonino ed Umberto Pintori",
+      "sottotitolo": "Cantu populare · Armonizassione de Tonino Puddu",
       "testo": "Perdonu Deus meu\ncuffesso happo peccau\ncuntrittu e umiliau\npedo piedade.\n\nEterna bonidade\nsoberana clemenzia\na sa brosta presenzia\nsa gurpa abburro.\n\nUmile a sos pes curro\nmisèru peccadore\nchin sinzeru dolore\ne pianghende\n\nCa so ingurpadu nende\nmeda bos happo offesu\nlu tenzo a grave pesu,\no Deus meu."
+    },
+    {
+      "id": "sa-mesa-de-su-signori",
+      "titolo": "Sa mesa de su Signori",
+      "sottotitolo": "Testu e melodia populare campidanesa · Armonizassione de Mons. Salvatore Casu · Arrangiamentu pro coro virile de Boris Smocovich",
+      "testo": "Sa mes’e su Signori\npo mei è apparicciada;\nd’angiulus ingiriada,\nd’angiulus po dda serbiri.\nDiciosa è custa diri,\ns’anima mia è pura.\n\nAndeus cun premura,\nsenza nisciunu ingannu,\nnon c’est donu prus mannu,\nnè prus alta nobilesa,\ncommenti essi a sa mesa\nde su rey nostru Gesusu.\n\nAdoreus prusu e prusu\nsu Deus sacramentau,\nin s’altari abasciau\npo si deppi consolai,\ne grazias si donai\nin vida e in sa morti.\nAmen."
     }
   ]
 }
