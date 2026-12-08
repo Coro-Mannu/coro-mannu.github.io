@@ -1,0 +1,101 @@
+X:1
+T:Sa crapola
+C:Melodia tradizionale di Orune
+C:Adattamento poetico e musica di Gian Paolo Mele
+% voci: Solista | Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 60
+%%printtempo false
+M:C
+L:1/8
+Q:1/4=60
+%%score S (T1 T2) (B1 B2)
+V:S clef=treble name="Sol."
+V:T1 clef=treble-8 name="Ten. I-II"
+V:T2 clef=treble-8
+V:B1 clef=bass name="Bar. Bass"
+V:B2 clef=bass
+K:A
+[V:S] "^istèrria lenta"G2 | A2 B2 B2 B2 | c2 B2 A2 G2 | A2 !fermata!A4 G2 | A2 B2 B2 B2 | A2 A4 z2 | B4 B2 B2 | A4 A4 | A8 | B8 |
+w: I-te bel-la chi fit u-na cra-po-la la-sti-ma fit sa ped-de a l'i-stam-pa-re a ah
+[V:T1] z2 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+[V:T2] x2 | x8 | x8 | x8 | x8 | x8 | x8 | x8 | x8 | x8 |
+[V:B1] z2 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+[V:B2] x2 | x8 | x8 | x8 | x8 | x8 | x8 | x8 | x8 | x8 |
+[V:S] z8 | z8 | z8 | z8 | [Q:1/4=104] [M:2/4] "^ritmo di ballo"z4 | ee ee/e/ | ed cB | AA z2 |
+w: I-te bel-la chi fit u-na cra-po-la
+[V:T1] e8 | d8 | c8 | c8 | [M:2/4] c z z2 | z4 | z4 | z2 cc |
+w: ah ah ah bim bai bi-ram
+[V:T2] B8 | B8 | A8 | A8 | [M:2/4] A z z2 | x4 | x4 | z2 AA |
+[V:B1] G,8 | G,8 | E,8 | E,8 | [M:2/4] E, z z2 | z4 | z4 | z2 E,E, |
+[V:B2] B,,8 | B,,8 | A,,8 | A,,8 | [M:2/4] A,, z z2 | x4 | x4 | z2 A,,A,, |
+[V:S] z4 | z2 AA/A/ | BA dd | cB AA | z4 | z4 | BB BB/B/ |
+w: la-sti-ma fit sa ped-de~a l'i-stam-pa-re m'est co-la-d'in sa
+[V:T1] c2 cc | c2 z2 | z4 | z4 | cc c2 | cc c2 | z4 |
+w: bai bi-ram bai bi-ram bai bi-ram bai
+[V:T2] A2 AA | A2 z2 | x4 | x4 | AA A2 | AA A2 | x4 |
+[V:B1] E,2 E,E, | E,2 z2 | z4 | z4 | E,E, E,2 | E,E, E,2 | z4 |
+[V:B2] A,,2 A,,A,, | A,,2 z2 | x4 | x4 | A,,A,, A,,2 | A,,A,, A,,2 | x4 |
+[V:S] dd cB | AA z2 | z4 | z2 cc | cc/c/ cc/c/ | ^dc BB |
+w: po-sta so-la so-la la po-di-a be-nis-si-mu i-spa-ra-re
+[V:T1] z4 | z2 cc | c2 cc | c2 z2 | z4 | z4 |
+w: bi-ram bai bi-ram bai
+[V:T2] x4 | z2 AA | A2 AA | A2 z2 | x4 | x4 |
+[V:B1] z4 | z2 E,E, | E,2 E,E, | E,2 z2 | z4 | z4 |
+[V:B2] x4 | z2 A,,A,, | A,,2 A,,A,, | A,,2 z2 | x4 | x4 |
+K:B
+[V:S] [Q:1/4=126] "^più veloce"z4 | z4 | ff fe | dc BB | z4 | z4 | Bc dB | cc cB |
+w: Cur-re cur-re sa cra-po-la cur-re cur-re sa cra-po-la
+[V:T1] dd d2 | dd d2 | z4 | z4 | dd d2 | dd d2 | z4 | z4 |
+w: bi-ram bai bi-ram bai bi-ram bai bi-ram bai
+[V:T2] BB B2 | BB B2 | x4 | x4 | BB B2 | BB B2 | x4 | x4 |
+[V:B1] F,F, F,2 | F,F, F,2 | z4 | z4 | F,F, F,2 | F,F, F,2 | z4 | z4 |
+[V:B2] B,,B,, B,,2 | B,,B,, B,,2 | x4 | x4 | B,,B,, B,,2 | B,,B,, B,,2 | x4 | x4 |
+[V:S] z4 | z4 | Bc dB | cc cB | z4 | z4 |
+w: Com-mo~est rut-ta sa cra-po-la
+[V:T1] dd d2 | dd d2 | z4 | z4 | dd d2 | dd d2 |
+w: bi-ram bai bi-ram bai bi-ram bai bi-ram bai
+[V:T2] BB B2 | BB B2 | x4 | x4 | BB B2 | BB B2 |
+[V:B1] F,F, F,2 | F,F, F,2 | z4 | z4 | F,F, F,2 | F,F, F,2 |
+[V:B2] B,,B,, B,,2 | B,,B,, B,,2 | x4 | x4 | B,,B,, B,,2 | B,,B,, B,,2 |
+K:A
+[V:S] [Q:1/4=60] [M:C] "^lento e mesto"A4 A4 | B4 A4 | c4 A4 | B6 A2 | A8 | z8 | z8 |
+w: Mor-ta m'es-te sa cra-po-o-la
+[V:T1] [M:C] z8 | z8 | z8 | z8 | z8 | "^rallentando"c4 c4 | c8 |
+w: bi-ram bai
+[V:T2] [M:C] x8 | x8 | x8 | x8 | x8 | A4 A4 | A8 |
+[V:B1] [M:C] z8 | z8 | z8 | z8 | z8 | E,4 E,4 | E,8 |
+[V:B2] [M:C] x8 | x8 | x8 | x8 | x8 | A,,4 A,,4 | A,,8 |
+[V:S] z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+[V:T1] c8 | c8 | c8 | !mf!E4 E4 | e8 | =f8 | =f2 e2 d4 |
+w: bi ram bai mor-ta m'est sa cra-a-a
+[V:T2] A8 | A8 | A8 | E4 E4 | =c8 | d8 | d2 =c2 B4 |
+[V:B1] E,8 | E,8 | E,8 | E,4 E,4 | A,8 | A,8 | =G,4 G,4 |
+[V:B2] A,,8 | A,,8 | A,,8 | E,4 E,4 | E,8 | D,8 | =G,4 G,4 |
+[V:S] z8 | z8 | z8 | z8 | z8 | z4 z2 ee | [Q:1/4=104] [M:2/4] "^ritmo di ballo"ed cB |
+w: Si che pe-sat sa cra
+[V:T1] e8 | e8 | d8 | d8 | c8 | c8 | [M:2/4] z4 |
+w: po-la sa cra-po-la
+[V:T2] =c8 | =c8 | B8 | B8 | A8 | A8 | [M:2/4] x4 |
+[V:B1] =G,8 | =G,8 | G,8 | G,8 | E,8 | E,8 | [M:2/4] z4 |
+[V:B2] =C,8 | =C,8 | E,8 | E,8 | A,,8 | A,,8 | [M:2/4] x4 |
+[V:S] AA z2 | z4 | z2 AB | cc dc | cB z2 | z4 | z2 Bc |
+w: po-la cur-re cur-re sa cra-po-la com-mo~est
+[V:T1] z2 cc | c2 cc | c2 z2 | z4 | z2 ^dd | ^d2 dd | ^d2 z2 |
+w: bi-ram bai bi-ram bai bi-ram bai bi-ram bai
+[V:T2] z2 AA | A2 AA | A2 z2 | x4 | z2 BB | B2 BB | B2 z2 |
+[V:B1] z2 E,E, | E,2 E,E, | E,2 z2 | z4 | z2 F,F, | F,2 F,F, | F,2 z2 |
+[V:B2] z2 A,,A,, | A,,2 A,,A,, | A,,2 z2 | x4 | z2 B,,B,, | B,,2 B,,B,, | B,,2 z2 |
+[V:S] ^dB cc | cB z2 | z4 | z4 | [Q:1/4=60] [M:C] "^lento e mesto"A4 A4 | B4 A2 z2 | c4 A4 |
+w: rut-ta sa cra-po-la mor-ta m'es-te sa cra
+[V:T1] z4 | z2 ^dd | ^d2 dd | ^d2 z2 | [M:C] z8 | z8 | z8 |
+w: bi-ram bai bi-ram bai
+[V:T2] x4 | z2 BB | B2 BB | B2 z2 | [M:C] x8 | x8 | x8 |
+[V:B1] z4 | z2 F,F, | F,2 F,F, | F,2 z2 | [M:C] z8 | z8 | z8 |
+[V:B2] x4 | z2 B,,B,, | B,,2 B,,B,, | B,,2 z2 | [M:C] x8 | x8 | x8 |
+[V:S] B3 c/B/ A2 BA | A8 | z8 | z8 | z8 | z8 | z8 |]
+w: po-o-o-o-o-o-la
+[V:T1] z8 | z8 | !p!c4 c4 | c8 | !<(!c8 | [ce]8 | !<)!!mf!!fermata![ca]8 |]
+w: bi-ram bai bi ram bai
+[V:T2] x8 | x8 | A4 A4 | A8 | A8 | A8 | A8 |]
+[V:B1] z8 | z8 | E,4 E,4 | E,8 | E,8 | E,8 | E,8 |]
+[V:B2] x8 | x8 | A,,4 A,,4 | A,,8 | A,,8 | A,,8 | A,,8 |]
