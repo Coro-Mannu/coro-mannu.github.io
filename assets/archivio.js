@@ -354,17 +354,23 @@ function schedaSpartito(brano) {
   const scelta = nodo("div", "filtri-voce");
   scelta.setAttribute("role", "group");
   scelta.setAttribute("aria-label", "Voce da ascoltare");
-  let voceAscolto = vociSpartito.includes(voceSelezionata) ? voceSelezionata : "";
-  for (const id of ["", ...vociSpartito]) {
-    const tasto = nodo("button", "filtro", id ? voci.get(id) : "Tutto il coro");
-    tasto.type = "button";
-    tasto.setAttribute("aria-pressed", String(id === voceAscolto));
-    tasto.addEventListener("click", () => {
-      voceAscolto = id;
-      scelta.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === tasto)));
-      if (esecuzione?.brano === brano.id) { fermaSpartito(); suona(); }
-    });
-    scelta.append(tasto);
+  // Le voci del brano sono dichiarate nel file: "% voci: Tenori primi | Tenori secondi | ...".
+  let voceAscolto = -1;
+  function creaScelte(etichette) {
+    const preferita = voci.get(voceSelezionata);
+    voceAscolto = preferita ? etichette.indexOf(preferita) : -1;
+    scelta.replaceChildren();
+    for (const [indice, nome] of [[-1, "Tutto il coro"], ...etichette.map((e, i) => [i, e])]) {
+      const tasto = nodo("button", "filtro", nome);
+      tasto.type = "button";
+      tasto.setAttribute("aria-pressed", String(indice === voceAscolto));
+      tasto.addEventListener("click", () => {
+        voceAscolto = indice;
+        scelta.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === tasto)));
+        if (esecuzione?.brano === brano.id) { fermaSpartito(); suona(); }
+      });
+      scelta.append(tasto);
+    }
   }
   const velocita = nodo("label", "velocita-spartito");
   const selettore = nodo("select");
@@ -392,8 +398,7 @@ function schedaSpartito(brano) {
     const ABCJS = window.ABCJS;
     if (!ABCJS.synth.supportsAudio()) { stato.textContent = "Questo browser non può riprodurre lo spartito."; stato.hidden = false; return; }
     audio.pause();
-    const voceIndice = vociSpartito.indexOf(voceAscolto);
-    const spenti = voceIndice < 0 ? [] : vociSpartito.map((_, i) => i).filter((i) => i !== voceIndice);
+    const spenti = voceAscolto < 0 ? [] : disegno.lines.find((l) => l.staff)?.staff.flatMap((s) => s.voices).map((_, i) => i).filter((i) => i !== voceAscolto) ?? [];
     const synth = new ABCJS.synth.CreateSynth();
     esecuzione = { brano: brano.id, synth, tasto: ascolta, pentagramma };
     ascolta.textContent = "■ Ferma";
@@ -439,8 +444,10 @@ function schedaSpartito(brano) {
   })]).then(([ABCJS, testoAbc]) => {
     if (!pentagramma.isConnected) return;
     testoSpartito = testoAbc;
+    const dichiarate = /^% voci: (.+)$/m.exec(testoAbc)?.[1].split("|").map((v) => v.trim()).filter(Boolean);
+    creaScelte(dichiarate?.length ? dichiarate : vociSpartito.map((id) => voci.get(id)));
     [disegno] = ABCJS.renderAbc(tela, testoAbc, {
-      responsive: "resize", add_classes: true, paddingleft: 0, paddingright: 0,
+      responsive: "resize", add_classes: true, paddingleft: 0, paddingright: 8, staffwidth: 980,
       foregroundColor: "#29201f", format: { gchordfont: "DM Sans", vocalfont: "DM Sans 13", titlefont: "Instrument Serif 26", composerfont: "DM Sans 12", voicefont: "DM Sans 11" },
     });
     tela.querySelector("svg")?.setAttribute("aria-label", "Spartito di " + brano.titolo);
