@@ -268,3 +268,18 @@ nav a:hover,nav a[aria-current="page"] { color:var(--vino); text-decoration:unde
   .griglia-brano { display:block; }
   .scheda { border:0; padding:1rem 0; }
 }
+
+/* Spartito digitale */
+.scheda-spartito { margin-top:1.2rem; }
+.comandi-spartito { display:flex; flex-wrap:wrap; gap:.8rem 1.2rem; align-items:center; margin-bottom:1rem; }
+.comandi-spartito .filtri-voce { display:flex; flex-wrap:wrap; flex:1 1 26rem; }
+.velocita-spartito { display:inline-flex; align-items:center; gap:.5rem; color:var(--secondario); font-size:.91rem; font-weight:700; }
+.velocita-spartito select { min-height:44px; padding:0 .7rem; border:1px solid var(--bordo); border-radius:.6rem; background:var(--avorio); color:var(--inchiostro); font:inherit; }
+.pulsante-spartito { min-width:9rem; cursor:pointer; }
+.pulsante-spartito:disabled { opacity:.55; cursor:wait; }
+.stato-spartito { color:var(--secondario); }
+.pentagramma { overflow-x:auto; background:#fff; border:1px solid var(--bordo); border-radius:.6rem; padding:.6rem .4rem; }
+.pentagramma svg { display:block; }
+.pentagramma .nota-attiva, .pentagramma .nota-attiva path { fill:var(--vino); stroke:var(--vino); }
+.nota-spartito { margin-top:.7rem; color:var(--secondario); font-size:.87rem; }
+@media (max-width:700px) { .tela-spartito { min-width:42rem; } }
