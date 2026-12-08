@@ -1,0 +1,41 @@
+X:1
+T:Deus ti salvet Maria
+C:Popolare
+% voci: Solista | Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 76
+%%printtempo false
+%%stretchlast 1
+M:3/4
+L:1/4
+Q:1/4=76
+%%score S (T1 T2) (B1 B2)
+V:S clef=treble name="SOLO"
+V:T1 clef=treble name="TEN.I-II"
+V:T2 clef=treble
+V:B1 clef=bass name="BAR.BASS"
+V:B2 clef=bass
+K:C
+[V:S] z2 E | A2 (B/d/) | (c B3/2) A/ | A G2- |
+w: Deus ti sal- _ vet _ Ma- ri- a,
+[V:T1] z3 | "^Coro a bocca chiusa"c2 d | e d3/2 c/ | c B2- |
+[V:T2] z3 | A2 B | c B3/2 A/ | A G2- |
+[V:B1] z3 | E,3 | E,3 | ^F, D,2- |
+[V:B2] z3 | A,,3 | A,,3 | ^D, G,,2- |
+[V:S] G2 G | A2 (B/d/) | (c B3/2) A/ | A G2- |
+w: * chi ses de- _ gras- _ sias pie- na
+[V:T1] B2 z | c2 d | e d3/2 c/ | c B2- |
+[V:T2] G2 z | A2 B | c B3/2 A/ | A G2- |
+[V:B1] D,2 z | E,3 | E,3 | ^F, D,2- |
+[V:B2] G,,2 z | A,,3 | A,,3 | ^D, G,,2- |
+[V:S] G2 z | z3 | z3 | z3 |
+[V:T1] B2 !segno!"^Tutti"e | e2 e | (e d) e | f d2- |
+w: * De gras- sias ses _ sa ve- na
+[V:T2] G2 c | c2 c | (c B) c | d B2- |
+[V:B1] D,2 G, | G,2 G, | (G, G,) G, | G, G,2- |
+[V:B2] G,,2 C, | C,2 C, | (C, B,,) A,, | G,, G,,2- |
+[V:S] z3 | z3 | z3 | z3 :|
+[V:T1] d2 e | ^c2 d | d3 | !fine!^c3 :|
+w: * ei sa cur- ren- te.
+[V:T2] B2 B | A2 B | B3 | A3 :|
+[V:B1] G,2 _A, | E,2 E, | E,3 | "^Dal segno al FINE"E,3 :|
+[V:B2] G,,2 E, | z2 ^G,, | A,,3 | A,,3 :|
