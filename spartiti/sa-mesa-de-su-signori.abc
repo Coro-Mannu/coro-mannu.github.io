@@ -1,0 +1,73 @@
+X:1
+T:Sa mesa de su Signori
+C:testo popolare
+C:melodia popolare campidanese
+C:armonizzazione di Mons. Salvatore Casu
+C:arr. per coro virile di Boris Smocovich
+% voci: Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 72
+%%printtempo false
+M:3/4
+L:1/4
+Q:1/4=72
+%%score [T1 T2 B1 B2]
+V:T1 clef=treble-8 name="Tenor 1" subname="T 1"
+V:T2 clef=treble-8 name="Tenor 2" subname="T 2"
+V:B1 clef=bass name="Baritone" subname="B"
+V:B2 clef=bass name="Bass" subname="B"
+K:Ab
+[V:T1] c c c | A2 d | c3 | c3 |
+w: Sa mes' e su Si-gno-ri
+[V:T2] E E E | F2 F | A G F | A3 |
+w: Sa mes' e su Si-gno---ri
+[V:B1] C, C, C, | D,2 D, | E,3 | E,3 |
+w: Sa mes' e su Si-gno-ri
+[V:B2] A,, A,, A,, | D,2 D, | A,,3 | A,,3 |
+w: Sa mes' e su Si-gno-ri
+[V:T1] B B B | B A B | c2 B | A3 | c c c |
+w: po mei èap-pa--ric-cia--da; d'an-giu-lus
+[V:T2] F F F | F2 F | G3 | E3 | E E E |
+w: po mei èap-pa-ric-cia-da; d'an-giu-lus
+[V:B1] D, D, D, | D, E, D, | E,2 D, | C,3 | C, C, C, |
+w: po mei èap-pa--ric-cia--da; d'an-giu-lus
+[V:B2] B,, B,, B,, | B,, C, B,, | E,3 | A,,3 | A,, A,, A,, |
+w: po mei èap-pa--ric-cia-da; d'an-giu-lus
+[V:T1] A2 d | c3 | c3 | =d d d | =d c d |
+w: in-gi-ria-da d'an-giu-lus pod-da ser-
+[V:T2] F2 F | A G F | A3 | F F F | A A B |
+w: in-gi-ria---da d'an-giu-lus pod-da ser-
+[V:B1] D,2 D, | E,3 | A, G, F, | =D, D, D, | F, F, A, |
+w: in-gi-ria-da__ d'an-giu-lus pod-da ser-
+[V:B2] D,2 D, | A,,3 | A,,3 | B,, B,, B,, | B,, B,, B,, |
+w: in-gi-ria-da d'an-giu-lus pod-da ser-
+[V:T1] e3 | e3 |: f f f | d2 f | e3 | e3 |
+w: bi-ri di-cio-saè cu-sta di-ri,
+[V:T2] B3 | B3 |: A A A | B2 A | G3 | A3 |
+w: bi-ri di-cio-saè cu-sta di-ri,
+[V:B1] A, G, F, | G,3 |: D,/F,/ A, F, | F,2 =D, | E,2 _D, | C,3 |
+w: bi---ri di--cio-saè cu-sta di--ri,
+[V:B2] E,3 | E,3 |: D, D, D, | B,,2 B,, | E,3 | A,,3 |
+w: bi-ri di-cio-saè cu-sta di-ri,
+[V:T1] d d d | f e d | d c B | c3 :| f3 | e3 |]
+w: s'a-ni-ma mi-a è pu---ra. A-men.
+[V:T2] A A A | d c B | B A G | A3 :| A3 | c3 |]
+w: s'a-ni-ma mi-a è pu---ra. A-men.
+[V:B1] F, F, F, | D, E, F, | E,3 | E,3 :| D,3 | E,3 |]
+w: s'a-ni-ma mi-a è pu-ra. A-men.
+[V:B2] D, D, D, | B,, C, D, | E,3 | A,,3 :| D,3 | A,,3 |]
+w: s'a-ni-ma mi-a è pu-ra. A-men.
+W:
+W:2. Andeus cun premura,
+W:senza nisciunu ingannu,
+W:non c'est donu prus mannu,
+W:nè prus alta nobilesa,
+W:commenti essi a sa mesa
+W:de su rey nostru Gesusu.
+W:
+W:3. Adoreus prusu e prusu
+W:su Deus sacramentau,
+W:in s'altari abasciau
+W:po si deppi consolai,
+W:e grazias si donai
+W:in vida e in sa morti.
+W:Amen.
