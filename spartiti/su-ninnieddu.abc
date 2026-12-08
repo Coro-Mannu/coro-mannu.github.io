@@ -1,0 +1,62 @@
+X:1
+T:Su Ninnieddu
+T:nenia natalizia
+C:da un canto tradizionale di Orgosolo
+C:adattamento a coro e armonizzazione Gian Paolo Mele
+% voci: Solista e Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 100
+%%printtempo false
+M:C
+L:1/4
+Q:1/4=100
+%%score (T1 T2) (B1 B2)
+V:T1 clef=treble name="Solista" subname="T I\nT II"
+V:T2 clef=treble
+V:B1 clef=bass name="Bar\nBas" subname="Bar\nBas"
+V:B2 clef=bass
+K:A
+[V:T1] "^Allegretto"c c c B | d c B2 | d d c B | A B A2 |
+w: o de-us t'a-do-o-ro send' ar-tu mes-si-i-a
+[V:T2] x4 | x4 | x4 | x4 |
+[V:B1] x4 | x4 | x4 | x4 |
+[V:B2] x4 | x4 | x4 | x4 |
+[V:T1] c c B c | d c B2 | d d c B | c2 c2 | "^normale"c c B c | d c B2 |
+[V:T2] A A G A | B A G2 | B B A G | A2 A2 | A A G A | B A G2 |
+w: dor-mi vi-da'e co-o-ro re-po-s'a-nin-ni-a dor-mi vi-da'e co-o-ro
+[V:B1] E, E, E, E, | E,2 E,2 | E, E, E, E, | E,2 E,2 | E, E, E, E, | E,2 E,2 |
+[V:B2] A,, A,, B,, C, | D, E, E,2 | E, D, C, B,, | A,,2 A,,2 | A,, A,, B,, C, | D, E, E,2 |
+[V:T1] c2 c2 | c4 | [B=f]4 | [B=f]2 [^A^f]2- | [^Af]4 | [^Af]4 :|
+[V:T2] G2 G2 | G4 | G4 | G2 ^F2- | F4 | ^F4 :|
+w: re-po-sa a nin-ni * a
+[V:B1] =F,2 F,2 | =F,4 | =F,4 | =F,2 C,2- | C,4 | C,4 :|
+[V:B2] C,2 C,2 | C,4 | C,4 | C,2 F,,2- | F,,4 | F,,4 :|
+[V:T1] [Q:1/4=60]"^finale - lento e grave"c c c c | c2 c2 | c2 c2 | c4 | [B=f]4 | !<(![B=f]4 | f4 | !<)!f4 |]
+[V:T2] G G G A | B A G2 | B2 B2 | A4 | G4 | G4 | ^A4 | ^A4 |]
+w: dor-mi vi-da'e co-o-ro re-po-sa a nin-ni a
+[V:B1] =F, F, F, ^F, | G, F, =F,2 | G,2 G,2 | F,4 | =F,4 | =F,4 | F,4 | F,4 |]
+[V:B2] C, C, C, C, | C,2 C,2 | C,2 C,2 | C,4 | C,4 | C,4 | [F,,C,]4 | [F,,C,]4 |]
+W:
+W:2) Solo. Soberanu imperju
+W:in sa paza postu
+W:pro amore nostru
+W:patis cattiverju
+W:durche refrizerju
+W:de s'anima mia
+W:Coro. Dormi vida 'e coro
+W:reposa anninnia (2 volte)
+W:
+W:3) Solo. Dormi dormi coro
+W:sende coidau
+W:celeste tesoro
+W:dae chelu falau
+W:o tempus gulau
+W:coberi tittia
+W:Coro. Dormi...
+W:
+W:4) Solo. Su pitzinneddu
+W:non portat manteddu
+W:non portat manteddu
+W:nè mancu corittu
+W:in dies de frittu
+W:non narat tittia
+W:Coro. Dormi...
