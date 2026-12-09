@@ -365,19 +365,18 @@ async function audioAcceso(contesto) {
   return contesto.state === "running";
 }
 
-// Tornando sulla pagina, se il sistema ha sospeso l'audio il tasto torna su "Ascolta".
+// Tornando sulla pagina, se il sistema ha sospeso l'audio lo spartito va in pausa (si riprende da lì).
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && esecuzione?.synth && window.abcjsAudioContext?.state !== "running") fermaSpartito();
+  if (!document.hidden && esecuzione && window.abcjsAudioContext?.state !== "running") esecuzione.pausa();
 });
 
 function fermaSpartito() {
-  if (!esecuzione) return;
-  esecuzione.synth?.stop();
-  esecuzione.tempi?.stop();
-  esecuzione.pentagramma?.querySelectorAll(".nota-attiva").forEach((n) => n.classList.remove("nota-attiva"));
-  esecuzione.tasto.textContent = "▶ Ascolta";
-  esecuzione.tasto.setAttribute("aria-pressed", "false");
-  esecuzione = null;
+  esecuzione?.ferma();
+}
+
+function minutiSecondi(secondi) {
+  const s = Math.max(0, Math.floor(secondi));
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 
 function schedaSpartito(brano) {
@@ -388,116 +387,293 @@ function schedaSpartito(brano) {
   const comandi = nodo("div", "comandi-spartito");
   const scelta = nodo("div", "filtri-voce");
   scelta.setAttribute("role", "group");
-  scelta.setAttribute("aria-label", "Voce da ascoltare");
+  scelta.setAttribute("aria-label", "Voci da ascoltare: se ne possono scegliere più di una");
   // Le voci del brano sono dichiarate nel file: "% voci: Tenori primi | Tenori secondi | ...".
-  let voceAscolto = -1;
+  // Si possono accendere più voci insieme; nessuna voce scelta = tutto il coro.
+  const attive = new Set();
+  let numeroVoci = 0;
+  function aggiornaScelte() {
+    scelta.querySelectorAll("button").forEach((b) => {
+      const i = Number(b.dataset.voce);
+      b.setAttribute("aria-pressed", String(i < 0 ? attive.size === 0 : attive.has(i)));
+    });
+  }
   function creaScelte(etichette) {
-    const preferita = voci.get(voceSelezionata);
-    voceAscolto = preferita ? etichette.indexOf(preferita) : -1;
+    numeroVoci = etichette.length;
+    attive.clear();
+    const preferita = etichette.indexOf(voci.get(voceSelezionata));
+    if (preferita >= 0) attive.add(preferita);
     scelta.replaceChildren();
     for (const [indice, nome] of [[-1, "Tutto il coro"], ...etichette.map((e, i) => [i, e])]) {
       const tasto = nodo("button", "filtro", nome);
       tasto.type = "button";
-      tasto.setAttribute("aria-pressed", String(indice === voceAscolto));
+      tasto.dataset.voce = String(indice);
       tasto.addEventListener("click", () => {
-        voceAscolto = indice;
-        scelta.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === tasto)));
-        if (esecuzione?.brano === brano.id) { fermaSpartito(); suona(); }
+        if (indice < 0) attive.clear();
+        else if (attive.has(indice)) attive.delete(indice);
+        else attive.add(indice);
+        if (attive.size === numeroVoci) attive.clear();
+        aggiornaScelte();
+        cambiaImpostazioni();
       });
       scelta.append(tasto);
     }
+    aggiornaScelte();
   }
   const velocita = nodo("label", "velocita-spartito");
   const selettore = nodo("select");
   for (const [valore, nome] of [["0.6", "Lenta"], ["0.8", "Media"], ["1", "Normale"]]) selettore.append(new Option(nome, valore));
   selettore.value = "0.8";
-  selettore.addEventListener("change", () => { if (esecuzione?.brano === brano.id) { fermaSpartito(); suona(); } });
+  let fattore = Number(selettore.value);
+  selettore.addEventListener("change", cambiaImpostazioni);
   velocita.append(document.createTextNode("Velocità "), selettore);
-  const ascolta = nodo("button", "pulsante pulsante-spartito", "▶ Ascolta");
-  ascolta.type = "button";
-  ascolta.setAttribute("aria-pressed", "false");
-  ascolta.disabled = true;
-  comandi.append(scelta, velocita, ascolta);
+
+  function tasto(classe, testo, etichetta) {
+    const b = nodo("button", classe, testo);
+    b.type = "button";
+    if (etichetta) { b.setAttribute("aria-label", etichetta); b.title = etichetta; }
+    b.disabled = true;
+    return b;
+  }
+  const trasporto = nodo("div", "trasporto-spartito");
+  trasporto.setAttribute("role", "group");
+  trasporto.setAttribute("aria-label", "Comandi di ascolto");
+  const indietro = tasto("tasto-trasporto", "↺ 5 s", "Indietro di 5 secondi");
+  const ascolta = tasto("pulsante pulsante-spartito", "▶ Ascolta");
+  const stop = tasto("tasto-trasporto", "■ Stop", "Ferma e torna all’inizio");
+  const avanti = tasto("tasto-trasporto", "5 s ↻", "Avanti di 5 secondi");
+  const barra = nodo("input", "barra-spartito");
+  Object.assign(barra, { type: "range", min: "0", max: "1000", step: "1", value: "0", disabled: true });
+  barra.setAttribute("aria-label", "Posizione nel brano");
+  const orologio = nodo("span", "tempo-spartito", "0:00 / 0:00");
+  const posizioneBarra = nodo("div", "posizione-spartito");
+  posizioneBarra.append(barra, orologio);
+  trasporto.append(indietro, ascolta, stop, avanti, velocita);
+  comandi.append(scelta, trasporto, posizioneBarra);
   const stato = nodo("p", "stato-spartito", "Caricamento dello spartito…");
   stato.setAttribute("role", "status");
   const pentagramma = nodo("div", "pentagramma");
   const tela = nodo("div", "tela-spartito");
   pentagramma.append(tela);
-  const nota = nodo("p", "nota-spartito", "Trascrizione digitale dello spartito: se trovi una nota diversa dalla copia cartacea, segnalala al maestro.");
+  const nota = nodo("p", "nota-spartito", "Scegli una o più voci da ascoltare insieme; tocca una nota dello spartito per partire da lì. Trascrizione digitale: se trovi una nota diversa dalla copia cartacea, segnalala al maestro.");
   element.append(comandi, stato, pentagramma, nota);
 
   let disegno = null;
-  let testoSpartito = "";
+  let battito = 80;
+  let lettore = null;      // suoni preparati per le voci e la velocità scelte
+  let fase = "fermo";      // fermo | preparazione | suona | pausa
+  let posizione = 0;       // secondi dall'inizio, alla velocità scelta
+  let durata = 0;
+  let orologioTimer = null;
+  let trascina = false;
+
+  const qpm = () => battito * fattore;
+  const chiave = () => [...attive].sort().join(",") + "|" + fattore;
+  function calcolaDurata() {
+    durata = new window.ABCJS.TimingCallbacks(disegno, { qpm: qpm() }).lastMoment / 1000 || 0;
+  }
+  function mostraTempo() {
+    if (!trascina) barra.value = String(durata ? Math.round(posizione / durata * 1000) : 0);
+    orologio.textContent = minutiSecondi(posizione) + " / " + minutiSecondi(durata);
+  }
+  function aggiornaTasti() {
+    const pronto = !!disegno && fase !== "preparazione";
+    ascolta.textContent = fase === "suona" ? "❚❚ Pausa" : fase === "preparazione" ? "… Preparazione" : fase === "pausa" || posizione > 0 ? "▶ Riprendi" : "▶ Ascolta";
+    ascolta.setAttribute("aria-pressed", String(fase === "suona"));
+    ascolta.disabled = !disegno;
+    indietro.disabled = !pronto || (posizione <= 0 && fase !== "suona");
+    avanti.disabled = !pronto || posizione >= durata;
+    stop.disabled = !disegno || (fase === "fermo" && posizione <= 0);
+    barra.disabled = !pronto;
+  }
+  function leggiPosizione() {
+    if (fase === "suona" && lettore?.tempi) posizione = Math.min(durata, lettore.tempi.currentMillisecond() / 1000);
+  }
+  function spegniNote() {
+    pentagramma.querySelectorAll(".nota-attiva").forEach((n) => n.classList.remove("nota-attiva"));
+  }
+  function fermaOrologio() {
+    clearInterval(orologioTimer);
+    orologioTimer = null;
+  }
+  function chiudiLettore() {
+    if (!lettore) return;
+    try { lettore.synth.stop(); } catch {}
+    lettore.tempi?.stop();
+    lettore = null;
+  }
+  function liberaEsecuzione() {
+    if (esecuzione?.brano === brano.id) esecuzione = null;
+  }
+
+  function pausa() {
+    if (fase === "preparazione") { chiudiLettore(); fase = posizione > 0 ? "pausa" : "fermo"; stato.hidden = true; }
+    if (fase !== "suona") { aggiornaTasti(); return; }
+    leggiPosizione();
+    try { lettore.synth.stop(); } catch {}
+    lettore.tempi.pause();
+    fermaOrologio();
+    fase = "pausa";
+    mostraTempo();
+    aggiornaTasti();
+  }
+  function ferma() {
+    if (fase === "preparazione") chiudiLettore();
+    if (lettore) { try { lettore.synth.stop(); } catch {} lettore.tempi?.stop(); }
+    fermaOrologio();
+    spegniNote();
+    fase = "fermo";
+    posizione = 0;
+    mostraTempo();
+    aggiornaTasti();
+    liberaEsecuzione();
+  }
+  function vaiA(secondi) {
+    posizione = Math.min(Math.max(0, secondi), durata);
+    if (fase === "suona") {
+      try { lettore.synth.stop(); } catch {}
+      lettore.synth.seek(posizione, "seconds");
+      lettore.synth.start();
+      lettore.tempi.setProgress(posizione, "seconds");
+    }
+    mostraTempo();
+    aggiornaTasti();
+  }
+  // Voci o velocità cambiate: se sta suonando riparte dallo stesso punto con le nuove impostazioni.
+  function cambiaImpostazioni() {
+    const nuovo = Number(selettore.value);
+    const suonava = fase === "suona" || fase === "preparazione";
+    leggiPosizione();
+    if (fase === "suona") { try { lettore.synth.stop(); } catch {} lettore.tempi.stop(); fermaOrologio(); }
+    if (lettore && lettore.chiave !== chiave()) chiudiLettore();
+    if (nuovo !== fattore) {
+      posizione = posizione * fattore / nuovo;
+      fattore = nuovo;
+      if (disegno) calcolaDurata();
+    }
+    if (fase !== "fermo") fase = "pausa";
+    mostraTempo();
+    aggiornaTasti();
+    if (suonava) suona();
+  }
+
   async function suona() {
     if (!disegno) return;
     const ABCJS = window.ABCJS;
     if (!ABCJS.synth.supportsAudio()) { stato.textContent = "Questo browser non può riprodurre lo spartito."; stato.hidden = false; return; }
     audio.pause();
     const contesto = sbloccaAudio();
-    const spenti = voceAscolto < 0 ? [] : disegno.lines.find((l) => l.staff)?.staff.flatMap((s) => s.voices).map((_, i) => i).filter((i) => i !== voceAscolto) ?? [];
-    const synth = new ABCJS.synth.CreateSynth();
-    esecuzione = { brano: brano.id, synth, tasto: ascolta, pentagramma };
-    ascolta.textContent = "■ Ferma";
-    ascolta.setAttribute("aria-pressed", "true");
-    stato.textContent = "Preparazione dei suoni…";
-    stato.hidden = false;
-    const fattore = Number(selettore.value);
-    const battito = Number(/^% velocita: (\d+)/m.exec(testoSpartito)?.[1]) || 80;
-    try {
-      await synth.init({
-        visualObj: disegno,
-        millisecondsPerMeasure: disegno.getBeatsPerMeasure() * 60000 / (battito * fattore),
-        // Coro intero più basso: quattro voci insieme altrimenti superano il massimo e gracchiano.
-        options: { program: 52, voicesOff: spenti, chordsOff: true, soundFontVolumeMultiplier: spenti.length ? 3 : 1.8 },
-      });
-      await Promise.race([synth.prime(), new Promise((_, no) => setTimeout(() => no(new Error("tempo")), 25000))]);
-    } catch {
-      if (esecuzione?.synth === synth) fermaSpartito();
-      stato.textContent = "Impossibile preparare l’audio: tocca di nuovo ▶ Ascolta. Se non parte, controlla la connessione e ricarica la pagina.";
+    if (esecuzione && esecuzione.brano !== brano.id) fermaSpartito();
+    esecuzione = { brano: brano.id, ferma, pausa };
+    if (!lettore || lettore.chiave !== chiave()) {
+      chiudiLettore();
+      const tutte = disegno.lines.find((l) => l.staff)?.staff.flatMap((s) => s.voices).map((_, i) => i) ?? [];
+      const spenti = attive.size ? tutte.filter((i) => !attive.has(i)) : [];
+      const accese = tutte.length - spenti.length;
+      const synth = new ABCJS.synth.CreateSynth();
+      const mio = { synth, chiave: chiave(), tempi: null };
+      lettore = mio;
+      fase = "preparazione";
+      aggiornaTasti();
+      stato.textContent = "Preparazione dei suoni…";
       stato.hidden = false;
-      return;
+      try {
+        await synth.init({
+          visualObj: disegno,
+          millisecondsPerMeasure: disegno.getBeatsPerMeasure() * 60000 / qpm(),
+          // Più voci insieme = volume più basso, altrimenti superano il massimo e gracchiano.
+          options: { program: 52, voicesOff: spenti, chordsOff: true, soundFontVolumeMultiplier: accese <= 1 ? 3 : accese === 2 ? 2.4 : 1.8 },
+        });
+        await Promise.race([synth.prime(), new Promise((_, no) => setTimeout(() => no(new Error("tempo")), 25000))]);
+      } catch {
+        if (lettore !== mio) return;
+        lettore = null;
+        fase = posizione > 0 ? "pausa" : "fermo";
+        aggiornaTasti();
+        stato.textContent = "Impossibile preparare l’audio: tocca di nuovo ▶ Ascolta. Se non parte, controlla la connessione e ricarica la pagina.";
+        stato.hidden = false;
+        return;
+      }
+      if (lettore !== mio) return;
+      mio.tempi = new ABCJS.TimingCallbacks(disegno, {
+        qpm: qpm(),
+        eventCallback(evento) {
+          if (lettore !== mio) return;
+          spegniNote();
+          if (!evento) { ferma(); return; }
+          for (const gruppo of evento.elements || []) for (const n of gruppo) n.classList.add("nota-attiva");
+        },
+      });
+    } else {
+      fase = "preparazione";
     }
-    if (esecuzione?.synth !== synth) return;
+    const mio = lettore;
     if (!(await audioAcceso(contesto))) {
-      if (esecuzione?.synth === synth) fermaSpartito();
+      if (lettore !== mio) return;
+      fase = posizione > 0 ? "pausa" : "fermo";
+      aggiornaTasti();
       stato.textContent = "Il browser ha bloccato l’audio: tocca di nuovo ▶ Ascolta. Su iPhone controlla anche il volume.";
       stato.hidden = false;
       return;
     }
-    if (esecuzione?.synth !== synth) return;
+    if (lettore !== mio || fase !== "preparazione") return;
     stato.hidden = true;
-    const tempi = new ABCJS.TimingCallbacks(disegno, {
-      qpm: battito * fattore,
-      eventCallback(evento) {
-        pentagramma.querySelectorAll(".nota-attiva").forEach((n) => n.classList.remove("nota-attiva"));
-        if (!evento) { if (esecuzione?.synth === synth) fermaSpartito(); return; }
-        for (const gruppo of evento.elements || []) for (const n of gruppo) n.classList.add("nota-attiva");
-      },
-    });
-    esecuzione.tempi = tempi;
-    synth.start();
-    tempi.start();
+    if (posizione >= durata - 0.05) posizione = 0;
+    fase = "suona";
+    mio.synth.seek(posizione, "seconds");
+    mio.synth.start();
+    mio.tempi.start(posizione, "seconds");
+    fermaOrologio();
+    orologioTimer = setInterval(() => { leggiPosizione(); mostraTempo(); aggiornaTasti(); }, 250);
+    mostraTempo();
+    aggiornaTasti();
   }
+
   ascolta.addEventListener("click", () => {
-    if (esecuzione?.brano === brano.id) fermaSpartito();
-    else { fermaSpartito(); suona(); }
+    if (fase === "suona" || fase === "preparazione") pausa();
+    else suona();
   });
+  stop.addEventListener("click", ferma);
+  indietro.addEventListener("click", () => { leggiPosizione(); vaiA(posizione - 5); });
+  avanti.addEventListener("click", () => { leggiPosizione(); vaiA(posizione + 5); });
+  barra.addEventListener("input", () => {
+    trascina = true;
+    orologio.textContent = minutiSecondi(Number(barra.value) / 1000 * durata) + " / " + minutiSecondi(durata);
+  });
+  barra.addEventListener("change", () => {
+    trascina = false;
+    vaiA(Number(barra.value) / 1000 * durata);
+    if (fase === "fermo" && posizione > 0) { fase = "pausa"; aggiornaTasti(); }
+  });
+  // Toccando una nota si parte da lì (o ci si posiziona, se è fermo).
+  function toccaNota(elementoAbc) {
+    let intere = elementoAbc?.currentTrackWholeNotes;
+    if (Array.isArray(intere)) intere = intere[0];
+    if (typeof intere !== "number" || !disegno || fase === "preparazione") return;
+    vaiA(intere * 4 * 60 / qpm());
+    if (fase === "fermo" && posizione > 0) fase = "pausa";
+    aggiornaTasti();
+  }
 
   Promise.all([librerieSpartito(), fetch(new URL(file, baseMateriali), { cache: "no-cache" }).then((r) => {
     if (!r.ok) throw new Error("spartito");
     return r.text();
   })]).then(([ABCJS, testoAbc]) => {
     if (!pentagramma.isConnected) return;
-    testoSpartito = testoAbc;
+    battito = Number(/^% velocita: (\d+)/m.exec(testoAbc)?.[1]) || 80;
     const dichiarate = /^% voci: (.+)$/m.exec(testoAbc)?.[1].split("|").map((v) => v.trim()).filter(Boolean);
     creaScelte(dichiarate?.length ? dichiarate : vociSpartito.map((id) => voci.get(id)));
     [disegno] = ABCJS.renderAbc(tela, testoAbc, {
       responsive: "resize", add_classes: true, paddingleft: 0, paddingright: 8, staffwidth: 980,
+      selectionColor: "#562432", clickListener: toccaNota,
       foregroundColor: "#29201f", format: { gchordfont: "DM Sans", vocalfont: "DM Sans 13", titlefont: "Instrument Serif 26", composerfont: "DM Sans 12", voicefont: "DM Sans 11" },
     });
     tela.querySelector("svg")?.setAttribute("aria-label", "Spartito di " + brano.titolo);
+    calcolaDurata();
+    try { disegno.setUpAudio({}); } catch {}  // calcola dove cade ogni nota, per il tocco sullo spartito
     stato.hidden = true;
-    ascolta.disabled = false;
+    mostraTempo();
+    aggiornaTasti();
   }).catch(() => {
     stato.textContent = "Impossibile caricare lo spartito. Ricarica la pagina per riprovare.";
   });
