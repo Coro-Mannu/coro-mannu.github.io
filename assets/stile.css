@@ -275,11 +275,26 @@ nav a:hover,nav a[aria-current="page"] { color:var(--vino); text-decoration:unde
 .comandi-spartito .filtri-voce { display:flex; flex-wrap:wrap; flex:1 1 26rem; }
 .velocita-spartito { display:inline-flex; align-items:center; gap:.5rem; color:var(--secondario); font-size:.91rem; font-weight:700; }
 .velocita-spartito select { min-height:44px; padding:0 .7rem; border:1px solid var(--bordo); border-radius:.6rem; background:var(--avorio); color:var(--inchiostro); font:inherit; }
-.pulsante-spartito { min-width:9rem; cursor:pointer; }
+.pulsante-spartito { min-width:9.5rem; cursor:pointer; }
+.trasporto-spartito { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; flex:1 1 100%; }
+.trasporto-spartito .velocita-spartito { margin-left:auto; }
+.tasto-trasporto { min-height:44px; padding:0 .9rem; border:1px solid var(--bordo); border-radius:.6rem; background:var(--avorio); color:var(--vino-scuro); font:inherit; font-size:.91rem; font-weight:700; cursor:pointer; }
+.tasto-trasporto:hover:not(:disabled) { border-color:var(--vino); background:#fdf5ee; }
+.tasto-trasporto:disabled { opacity:.45; cursor:default; }
+.posizione-spartito { display:flex; align-items:center; gap:.8rem; flex:1 1 100%; }
+.barra-spartito { flex:1; min-width:8rem; height:44px; accent-color:var(--vino); cursor:pointer; }
+.barra-spartito:disabled { cursor:default; }
+.tempo-spartito { color:var(--secondario); font-size:.87rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pentagramma .abcjs-note, .pentagramma .abcjs-rest { cursor:pointer; }
 .pulsante-spartito:disabled { opacity:.55; cursor:wait; }
 .stato-spartito { color:var(--secondario); }
 .pentagramma { overflow-x:auto; background:#fff; border:1px solid var(--bordo); border-radius:.6rem; padding:.6rem .4rem; }
 .pentagramma svg { display:block; }
 .pentagramma .nota-attiva, .pentagramma .nota-attiva path { fill:var(--vino); stroke:var(--vino); }
 .nota-spartito { margin-top:.7rem; color:var(--secondario); font-size:.87rem; }
-@media (max-width:700px) { .tela-spartito { min-width:42rem; } }
+@media (max-width:700px) {
+  .tela-spartito { min-width:42rem; }
+  .trasporto-spartito .pulsante-spartito { flex:1 1 auto; min-width:0; padding-inline:.6rem; }
+  .tasto-trasporto { padding:0 .6rem; }
+  .trasporto-spartito .velocita-spartito { margin-left:0; }
+}
