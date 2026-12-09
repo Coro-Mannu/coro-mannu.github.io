@@ -1,0 +1,90 @@
+X:1
+T:Babbu Nostru
+C:Testo di Don Giovanni Cabiddu
+C:Musica di Salvatore Nuvoli
+% voci: Solista | Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 72
+%%printtempo false
+%%stretchlast 1
+M:3/4
+L:1/8
+Q:1/4=72
+%%score S (T1 T2) (B1 B2)
+V:S clef=treble-8 name="Voce solista" subname="Solo"
+V:T1 clef=treble-8 name="Tenori 1° 2°" subname="T"
+V:T2 clef=treble-8
+V:B1 clef=bass name="Baritoni Bassi" subname="B"
+V:B2 clef=bass
+K:C
+[V:S] z2 z2 z !p!c | cc cc B2 | B3/2B/2 B3/2B/2 cB | A2 A^G AB |
+w: O Bab-bu so-be-ra-nu chin sos che-los i-sta-des e sem-per
+[V:T1] z6 | z4 "^Coro muto"B2 | B2 B2 B2 | c2 c2 c2 |
+[V:T2] z6 | z4 ^G2 | ^G2 G2 G2 | A2 A2 A2 |
+[V:B1] z6 | z4 E,2 | E,2 E,2 E,2 | E,2 E,2 E,2 |
+[V:B2] z6 | z4 B,,2 | B,,2 B,,2 B,,2 | A,,2 A,,2 A,,2 |
+[V:S] cc B2 B2- | !fermata!B z ^GA c (3B/c/B/ | A6 | z6 |
+w: nos mi-ra-des * chin a mo _ _ _ re.
+[V:T1] c2 B2 B2 | B z z2 z2 | c2 c2 c2 | z "^Coro"e ee ee |
+w: | | | O su-pre-mu Sen-
+[V:T2] A2 ^G2 G2 | ^G z z2 z2 | A2 A2 A2 | z c cc cc |
+[V:B1] E,2 E,2 E,2 | E, z z2 z2 | E,2 E,2 E,2 | z G, G,G, G,G, |
+[V:B2] A,,2 B,,2 B,,2 | B,, z z2 z2 | A,,2 A,,2 A,,2 | z C, C,C, C,C, |
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] !<(!d2 dd dd | ee!<)! ^c2 c2- | ^c6 | !pp!z d dd dd |
+w: no-re su nu-men bo-stru san-tu * siat e-sal-ta-du
+[V:T2] B2 BB BB | BB A2 A2- | A6 | z B BB BB |
+[V:B1] G,2 G,G, G,G, | ^G,G, E,2 E,2- | E,6 | z G, G,G, G,G, |
+[V:B2] G,,2 G,,G,, D,D, | E,E, A,,2 A,,2- | A,,6 | z G,, G,,G,, B,,D, |
+[V:S] z6 | z6 | z6 |]
+[V:T1] !<(!^c2 c3 c!<)! | !f!B2 B/B/ c ^c2- | !fermata!^c6 |]
+w: tan-tu in che-lu e~in ter-ra *
+[V:T2] A2 A3 A | ^G2 G/G/ A A2- | A6 |]
+[V:B1] E,2 E,3 E, | E,2 E,/E,/ E, E,2- | E,6 |]
+[V:B2] A,,2 A,,3 A,, | B,,2 B,,/B,,/ A,, A,,2- | "^Da Capo per tre volte"A,,6 |]
+W:Solista
+W:O Babbu Soberanu
+W:chin sos chelos istades
+W:e semper nos mirades
+W:chin amore.
+W:
+W:Coro
+W:O Supremu Sennore
+W:su numen bostru santu
+W:siat esaltadu tantu
+W:in chelu e in terra.
+W:
+W:Solista
+W:Semus semper in gherra
+W:benzat su regnu bostru
+W:chi est puru regnu nostru
+W:'e santidade.
+W:
+W:Coro
+W:Sa bostra bolontade
+W:fachemus dotzilmente
+W:in sa terra, comente
+W:est fatta in chelu.
+W:
+W:Solista
+W:Commo chin tantu zelu
+W:su pane 'e cada die
+W:dimandamus a chie
+W:est babbu bonu.
+W:
+W:Coro
+W:Nois damus perdonu
+W:a sos inimicos nostros
+W:bois sos peccados nostros
+W:perdonade.
+W:
+W:Solista
+W:Tenidende piedade
+W:de sos fitzos tentados
+W:continu insidiados
+W:nos sentimus.
+W:
+W:Coro
+W:Dae su male pedimus
+W:de esser liberados
+W:e in su chelu giamados
+W:a sa groria. Amen.

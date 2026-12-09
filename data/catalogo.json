@@ -20,7 +20,14 @@
         { "voce": "bassi", "file": "media/naschid-este-bassi.m4a" }
       ]
     },
-    { "id": "babbu-nostru", "titolo": "Babbu Nostru", "radici": "babbu-nostru" },
+    {
+      "id": "babbu-nostru",
+      "titolo": "Babbu Nostru",
+      "spartito": "spartiti/babbu-nostru.abc",
+      "radici": "babbu-nostru",
+      "sottotitolo": "Paràgulas de Don Giovanni Cabiddu · Mùsica de Salvatore Nuvoli",
+      "testo": "O Babbu Soberanu\nchin sos chelos istades\ne semper nos mirades\nchin amore.\n\nO Supremu Sennore\nsu numen bostru santu\nsiat esaltadu tantu\nin chelu e in terra.\n\nSemus semper in gherra\nbenzat su regnu bostru\nchi est puru regnu nostru\n’e santidade.\n\nSa bostra bolontade\nfachemus dotzilmente\nin sa terra, comente\nest fatta in chelu.\n\nCommo chin tantu zelu\nsu pane ’e cada die\ndimandamus a chie\nest babbu bonu.\n\nNois damus perdonu\na sos inimicos nostros\nbois sos peccados nostros\nperdonade.\n\nTenidende piedade\nde sos fitzos tentados\ncontinu insidiados\nnos sentimus.\n\nDae su male pedimus\nde esser liberados\ne in su chelu giamados\na sa groria. Amen."
+    },
     {
       "id": "sa-crapola",
       "titolo": "Sa crapola",
