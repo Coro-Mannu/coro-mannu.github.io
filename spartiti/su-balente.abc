@@ -1,0 +1,65 @@
+X:1
+T:Su Balente
+C:Musica e testo di Salvatore Nuvoli
+% voci: Solista | Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 108
+%%printtempo false
+%%stretchlast 1
+%%vocalfont DM Sans 11
+M:3/4
+L:1/16
+Q:1/4=108
+%%score S (T1 T2) (B1 B2)
+V:S clef=treble transpose=-12 name="Solo" subname="Solo"
+V:T1 clef=treble transpose=-12 name="Ten." subname="T"
+V:T2 clef=treble transpose=-12
+V:B1 clef=bass name="Bar. B." subname="B"
+V:B2 clef=bass
+K:A
+%%text Svelto
+% Sistema 1 (battute 1-5)
+[V:S] |: A3A !>!A3A !>!A3A | G4 F4 z4 | z12 | A3A !>!A3A !>!A3A | !>!G4 F4 z4 |
+w: Si mi zi-ro su bo-ne-te in sa pra-ta~e su con-to-ne
+[V:T1] |: z12 | z4 z2 c2- c c !>!c2 | c !>!c3 c !>!c3 z4 | z12 | z4 z2 c2- c c !>!c2 |
+w: Bom * Bi Bom Bi Bom Bi Bom Bom * Bi Bom
+[V:T2] |: z12 | z4 z2 A2- A A A2 | A A3 A A3 z4 | z12 | z4 z2 A2- A A A2 |
+[V:B1] |: z12 | z4 z2 E,2- E, E, E,2 | E, E,3 E, E,3 z4 | z12 | z4 z2 E,2- E, E, E,2 |
+[V:B2] |: z12 | z4 z2 A,,2- A,, A,, A,,2 | A,, A,,3 A,, A,,3 z4 | z12 | z4 z2 A,,2- A,, A,, A,,2 |
+% Sistema 2 (battute 6-10)
+[V:S] z12 | !<(!A3A A3B c3d | e4!<)! e4 z4 | z12 | d3d d3d d3d |
+w: si non bo-lan che co-e-te che ndi sper-do unu mun-
+[V:T1] c !>!c3 c !>!c3 z4 | z12 | z4 z2 c2- c c !>!c2 | c !>!c3 c !>!d3- d4 | z12 |
+w: Bi Bom Bi Bom Bom * Bi Bom Bi Bom Bi Bom *
+[V:T2] A A3 A A3 z4 | z12 | z4 z2 A2- A A A2 | A A3 A A3- A4 | z12 |
+[V:B1] E, E,3 E, E,3 z4 | z12 | z4 z2 E,2- E, E, E,2 | E, E,3 E, F,3- F,4 | z12 |
+[V:B2] A,, A,,3 A,, A,,3 z4 | z12 | z4 z2 A,,2- A,, A,, A,,2 | A,, A,,3 A,, (A,,3 B,,4) | z12 |
+% Sistema 3 (battute 11-15)
+[V:S] c4 c4 z4 | z8 z2 d2 | d3d !>!d3d !>!c3c | !>!c3B (3A2A2B2 c3B | A4 A4 z4 |
+w: to-ne su chi mi pa-ret fa-co e deo cher-jo sem-per re-so-ne
+[V:T1] z4 z2 c2- c c !>!c2 | c !>!c3 c !>!d3- d4 | z8 !>!c4- | c4 !>!B8 | !>!c4 !>!c4 !p!A3A |
+w: Bom * Bi Bom Bi Bom Bi Bom * Bo * Bo Bom Bo Trait-to
+[V:T2] z4 z2 A2- A A A2 | A A3 A B3- B4 | z8 A4- | A4 G8 | A4 A4 A3A |
+[V:B1] z4 z2 E,2- E, E, E,2 | E, E,3 E, E,3- E,4 | z8 E,4- | E,4 E,8 | E,4 E,4 E,3E, |
+[V:B2] z4 z2 A,,2- A,, A,, A,,2 | A,, A,,3 A,, B,,3- B,,4 | z8 A,,4- | A,,4 (B,,8 | A,,4) A,,4 A,,3A,, |
+% Sistema 4 (battute 16-20)
+[V:S] x12 | x12 | x12 | x12 | x12 |
+[V:T1] A3B c3B A4 | A8- A2 z2 | A3A A3B c3d | e4 e8 | !<(!d3d d3e f3d!<)! |
+w: rias a ca-da ghet-tu * ne una la-cri-ma~o un'i-set-tu mi-ra a~bi-e-re~o ba-
+[V:T2] A3A A3G A4 | A8- A2 z2 | A3A A3G _B3=B | c4 c8 | A3B B3c d3d |
+[V:B1] E,3E, E,3E, E,4 | E,4 E,3E, E,4 | E,3E, E,3E, F,3F, | E,4 E,8 | F,3F, D,3E, A,3A, |
+w: | * ne una la
+[V:B2] A,,3A,, A,,3B,, A,,4 | A,,4 A,,3A,, A,,4 | A,,3A,, A,,3A,, C,3B,, | A,,4 A,,8 | D,3C, =G,,3A,, D,3D, |
+% Sistema 5 (battute 21-25, prima volta)
+[V:S] x12 | x12 | x12 | x12 |1 x12 :|
+[V:T1] e4 e8- | e4 !fermata!d4 z !ff!d d d | d3d c3c c3c | B3B (3B2c2B2 A2A2- |1 !fermata!A12 :|
+w: len-te * _ cuc-cu-din-de-ti-che-la ses dae me-da te-ne-lu~a men-te *
+[V:T2] c4 c8- | c4 B4 z d d d | B3B A3A A3A | G3G (3G2G2G2 A2A2- |1 A12 :|
+[V:B1] E,4 E,8 | E,8 z D, D, D, | D,3D, E,3E, E,3E, | E,3E, (3E,2E,2E,2 E,2E,2- |1 E,12 :|
+[V:B2] A,,4 A,,4 C,4 | E,4 B,,4 z =G,, G,, G,, | =G,,3G,, A,,3A,, A,,3A,, | B,,3B,, (3B,,2B,,2B,,2 A,,2A,,2- |1 A,,12 :|
+% Sistema 6 (battute 26-29, seconda volta: finale)
+[V:S] |2 x12 | x12 | x12 | x12 |]
+[V:T1] |2 A8 z !ff!f f f | f3f e3e e3e | d3d (3d2e2d2 c4 | c12 |]
+w: * cuc-cu-din-de-ti-che-la fis dae me-da te-ne-lu~a men-te
+[V:T2] |2 A8 z d d d | d3d c3c c3c | B3B (3B2c2B2 A4 | A12 |]
+[V:B1] |2 E,8 z D, D, D, | D,3D, E,3E, E,3E, | E,3E, (3E,2E,2E,2 E,4 | E,12 |]
+[V:B2] |2 A,,8 z D, D, D, | D,3D, A,,3A,, A,,3A,, | B,,3B,, (3B,,2B,,2B,,2 A,,4 | A,,12 |]
