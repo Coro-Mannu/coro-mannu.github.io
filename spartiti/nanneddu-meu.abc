@@ -1,0 +1,62 @@
+X:1
+T:Nanneddu meu
+C:Parole di P. Mereu
+C:Musica di T. Puddu
+% voci: Solista | Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 76
+%%printtempo false
+%%stretchlast 1
+M:4/4
+L:1/16
+Q:1/4=76
+%%score S (T1 T2) (B1 B2)
+V:S clef=treble name="SOLO"
+V:T1 clef=treble name="TEN.I-II"
+V:T2 clef=treble
+V:B1 clef=bass name="BAR.BASS"
+V:B2 clef=bass
+K:G
+[V:S] B4 A3 G G4 z4 | B4 A3 G G4 z4 | B4 B3 A c4 B3 A |
+w: Nan-ned-du meu, Nan-ned-du meu, Nan-ned-du me-u su
+[V:T1] z16 | z16 | z16 |
+[V:T2] z16 | z16 | z16 |
+[V:B1] z16 | z16 | z16 |
+[V:B2] z16 | z16 | z16 |
+[V:S] A4 A4 G8 | B4 A3 G G2 G2- G4 | B4 A3 G G2 G2- G4 |
+w: mun-du~est gai; a si-cut e-rat * a si-cut e-rat *
+[V:T1] z16 | z8 B8- | B8 B8- |
+w: Bom * _
+[V:T2] z16 | z8 G8- | G8 G8- |
+[V:B1] z16 | z8 D,8- | D,8 D,8- |
+[V:B2] z16 | z8 G,,8- | G,,8 G,,8- |
+[V:S] B4 B3 A c3 B B2 A2 | A4 A4 G8 | z16 |
+w: a si-cut e-rat e non tor-rat mai.
+[V:T1] B8 c8 | c4 c4 B4 z4 | d4 c3 B B8 |
+w: * Bom Bom Bin Bom Nan-ned-du meu,
+[V:T2] G8 G8 | A4 A4 G4 z4 | B4 A3 G G8 |
+[V:B1] D,8 E,8 | D,4 D,4 D,4 z4 | G,4 D,3 D, D,8 |
+[V:B2] G,,8 C,8 | D,4 A,,4 G,,4 z4 | D,4 A,,3 G,, G,,8 |
+[V:S] z16 | z16 | z16 |
+[V:T1] d4 c3 B B8 | d4 d3 c e4 d3 c | c4 c4 B8 |
+w: Nan-ned-du meu, Nan-ned-du me-u su mun-du~est gai,
+[V:T2] B4 A3 G G8 | B4 B3 A c4 B3 A | A4 A4 G8 |
+[V:B1] G,4 D,3 D, D,8 | G,4 G,3 G, G,4 G,3 G, | D,4 D,4 D,8 |
+[V:B2] D,4 A,,3 G,, G,,8 | D,4 D,3 D, C,4 B,,3 A,, | G,,4 F,,4 G,,8 |
+[V:S] z16 | z16 | z16 |
+[V:T1] d4 c3 B B2 B2- B4 | d4 c3 B B2 B2- B4 | d4 d3 c e3 d d2 c2 |
+w: A si-cut e-rat, * a si-cut e-rat, * a si-cut e-rat e non
+[V:T2] B4 A3 G G2 G2- G4 | B4 A3 G G2 G2- G4 | B4 B3 A c3 B B2 A2 |
+[V:B1] G,4 D,3 D, D,2 D,2- D,4 | G,4 D,3 D, D,2 D,2- D,4 | G,4 G,3 G, G,3 G, G,2 G,2 |
+[V:B2] D,4 A,,3 G,, G,,2 G,,2- G,,4 | D,4 A,,3 G,, G,,2 G,,2- G,,4 | D,4 D,3 D, C,3 B,, B,,2 A,,2 |
+[V:S] [1 z16 | z16 :| [2 z16 | z16 ||
+[V:T1] [1 c4 c4 B8- | B8 "^da capo"z8 :| [2 c4 B4 ^c8- | "^da capo in LA, poi col 3"^c8 z8 ||
+w: tor-rat mai. * tor-rat mai. *
+[V:T2] [1 A4 A4 G8- | G8 z8 :| [2 A4 G4 A8- | A8 z8 ||
+[V:B1] [1 D,4 D,4 D,8- | D,8 z8 :| [2 D,4 D,4 E,8- | E,8 z8 ||
+[V:B2] [1 G,,4 F,,4 G,,8- | G,,8 z8 :| [2 A,,4 G,,4 A,,8- | A,,8 z8 ||
+[V:S] [3 z16 | z16 || ["2" z16 | z16 |]
+[V:T1] [3 d4 ^c4 B8- | B8 "^da capo, poi col 2"z8 || ["2" d8 d8 | "^FINE"!fermata!^c16 |]
+w: tor-rat mai. * tor-rat mai. *
+[V:T2] [3 B4 A4 G8- | G8 z8 || ["2" B8 B8 | A16 |]
+[V:B1] [3 E,4 E,4 D,8- | D,8 z8 || ["2" E,8 E,8 | E,16 |]
+[V:B2] [3 B,,4 A,,4 G,,8- | G,,8 z8 || ["2" A,,8 ^G,,8 | A,,16 |]
