@@ -1,0 +1,52 @@
+X:1
+T:Su perdonu
+C:Popolare
+C:Arr. Tonino Puddu
+% voci: Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 66
+%%printtempo false
+%%stretchlast 1
+M:3/4
+L:1/8
+Q:1/4=66
+%%score (T1 T2) (B1 B2)
+V:T1 clef=treble-8 name="Ten. I-II"
+V:T2 clef=treble-8
+V:B1 clef=bass name="Bar. Bass"
+V:B2 clef=bass
+K:C
+[V:T1] z4 "^Solo"E2 | A4- AB | c2 B3 A | A2 ^G4- | ^G4 E2 | A4- AB |
+w: Per-do * nu De _ us me-us, * cuf-fes * so
+[V:T2] z6 | z6 | z6 | z6 | z6 | z6 |
+[V:B1] z6 | z6 | z6 | z6 | z6 | z6 |
+[V:B2] z6 | z6 | z6 | z6 | z6 | z6 |
+[V:T1] c2 B3 c | d2 B4- | B4 "^Tutti"f2 | f4 f2 | f2 e2 d2 | c2 c2 c2 |
+w: ap-po pec-ca-u, * cun-tri-tu e umi-li-a-du pe-
+[V:T2] z6 | z6 | z4 d2 | d4 d2 | d2 c2 B2 | A2 A2 A2 |
+[V:B1] z6 | z6 | z4 A,2 | A,4 A,2 | A,2 E,2 E,2 | E,2 E,2 E,2 |
+[V:B2] z6 | z6 | z4 D,2 | D,4 D,2 | E,4 E,2 | A,,2 A,,2 A,,2 |
+[V:T1] d4 B2 | c6 | ^c6- | ^c2 z2 e2 | e4 e2 | e2 d2 e2 |
+w: do pie-da-de, * cun-tri-tue umi _ li-
+[V:T2] B4 ^G2 | A6 | A6- | A2 z2 c2 | c4 c2 | c2 B2 c2 |
+[V:B1] E,4 E,2 | E,6 | E,6- | E,2 z2 G,2 | G,4 G,2 | G,2 G,2 G,2 |
+[V:B2] B,,4 ^G,,2 | A,,6 | A,,6- | A,,2 z2 C,2 | C,4 C,2 | C,2 B,,2 G,,2 |
+[V:T1] f2 d4- | d4 e2 | ^c4 d2 | d4 ^c2 | ^c6 :|
+w: a-du * pe-do pie-da _ de.
+[V:T2] d2 B4- | B4 z2 | A4 B2 | A6 | A6 :|
+[V:B1] G,2 G,4- | G,4 z2 | E,4 E,2 | E,6 | E,6 :|
+[V:B2] G,,2 G,,4- | G,,4 z2 | A,,4 ^G,,2 | A,,6 | A,,6 :|
+W:Perdonu, Deus meu,
+W:cuffesso happo peccadu,
+W:cuntrittu e umiliadu pedo piedade.
+W:
+W:Eterna bonidade,
+W:soberana clemenzia,
+W:a sa bostra presenzia sa gurpa aburro.
+W:
+W:Umile a sos pes curro,
+W:miseru peccadore,
+W:cun sinzeru dolore e pianghende.
+W:
+W:Ca soe ingurpadu nende,
+W:meda bos happo offesu,
+W:lu tenzu a grave pesu, o Deus meu.
