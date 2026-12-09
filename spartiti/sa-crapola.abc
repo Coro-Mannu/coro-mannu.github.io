@@ -9,7 +9,7 @@ M:C
 L:1/8
 Q:1/4=60
 %%score S (T1 T2) (B1 B2)
-V:S clef=treble name="Sol."
+V:S clef=treble transpose=-12 name="Sol."
 V:T1 clef=treble-8 name="Ten. I-II"
 V:T2 clef=treble-8
 V:B1 clef=bass name="Bar. Bass"
