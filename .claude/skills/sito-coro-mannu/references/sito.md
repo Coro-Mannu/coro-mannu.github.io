@@ -17,9 +17,12 @@ Sito statico su GitHub Pages: niente build, niente dipendenze. Si pubblica unend
 - **Voci combinabili**: ogni tasto voce si accende/spegne; nessuna voce scelta = "Tutto il coro". Le voci spente vanno a `voicesOff` di abcjs (indici nell'ordine delle voci nel file).
 - **Volume** secondo le voci accese (1 voce ×3, 2 voci ×2,4, 3 o più ×1,8): con più voci a volume pieno il suono satura e gracchia.
 - **Tasti**: ↺ 5 s, ▶ Ascolta / ❚❚ Pausa / ▶ Riprendi, ■ Stop (torna all'inizio), 5 s ↻, velocità (Lenta 0,6 · Media 0,8 · Normale 1), barra di posizione con tempo, tocco su una nota per partire da lì (`currentTrackWholeNotes`, preparato con `setUpAudio` al caricamento).
+- I suoni si preparano **in anticipo** (`prepara()` / `preparaInSilenzio()`): appena lo spartito è disegnato e ogni volta che si cambiano voci o velocità da fermo, così al tocco su ▶ Ascolta parte subito.
+- Un tocco su ▶ Ascolta mentre sta preparando viene ignorato: non deve annullare (i coristi ritoccano se non sentono subito).
 - Cambiare voci o velocità mentre suona riprepara i suoni e riparte dallo stesso punto.
 - iPhone/iPad: l'audio si sblocca dentro il tocco dell'utente (`sbloccaAudio`: audioSession "playback" o un breve audio muto per superare l'interruttore silenzioso; contesto audio ripreso). Se il sistema sospende l'audio quando si torna sulla pagina, lo spartito va in pausa. Se l'audio resta bloccato compare un messaggio, invece di far scorrere le note in silenzio.
-- La preparazione dei suoni ha un limite di 25 s (rete lenta), poi messaggio e tasto di nuovo disponibile.
+- La preparazione dei suoni ha un limite di 40 s (rete lenta), poi messaggio e tasto di nuovo disponibile.
+- Dopo ogni modifica a `assets/archivio.js` o `assets/stile.css` alza il `?v=` in `index.html`, altrimenti i telefoni tengono la versione vecchia.
 
 ## Provare una modifica
 
