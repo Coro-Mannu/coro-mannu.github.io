@@ -1,0 +1,50 @@
+X:1
+T:Naschid'est in sa capanna
+C:Parole di P. Casu
+C:Musica di Sanna · Arrangiamento di T. Puddu
+% voci: Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 90
+%%printtempo false
+%%stretchlast 1
+%%vocalfont DM Sans 11
+M:6/8
+L:1/8
+Q:1/4=90
+%%score T1 T2 B1 B2
+V:T1 clef=treble transpose=-12 name="Tenore I"
+V:T2 clef=treble transpose=-12 name="Tenore II"
+V:B1 clef=bass name="Baritono"
+V:B2 clef=bass name="Basso"
+K:F
+[V:T1] z2 z z AB | c2 f d2 f | A2 A2 AB | c2 c d2 c | G3 z AB |
+w: Na-schid' est in sa ca-pan-na po-be-rit-ta de Be-tlem, in sa
+[V:T2] z2 z z FG | A2 c B2 B | A2 F2 FG | A2 A B2 F | E3 z FG |
+w: Na-schid' est in sa ca-pan-na po-be-rit-ta de Be-tlem, in sa
+[V:B1] z2 z z C,C, | F,2 A, F,2 F, | F,2 C,2 C,C, | F,2 F, F,2 D, | C,3 z C,C, |
+w: Na-schid' est in sa ca-pan-na po-be-rit-ta de Be-tlem, in sa
+[V:B2] z2 z z C,B,, | A,,2 C, D,2 D, | C,2 C,2 C,B,, | A,,2 C, B,,2 A,, | C,3 z C,B,, |
+w: Na-schid' est in sa ca-pan-na po-be-rit-ta de Be-tlem, in sa
+[V:T1] c2 f d2 f | c2 A2 cd | e2 c d2 =B | c6 | c3/2B/A c3/2B/A |
+w: not-te pi-us man-na, de su che-lu s'al-tu Re. Glo-ri-a, glo-ri-a,
+[V:T2] A2 c B2 B | A2 F2 GG | c2 G =B2 G | G6 | A3/2G/F A3/2G/F |
+w: not-te pi-us man-na, de su che-lu s'al-tu Re. Glo-ri-a, glo-ri-a,
+[V:B1] F,2 A, F,2 F, | F,2 C,2 E,F, | G,2 E, F,2 F, | E,6 | F,3/2C,/C, F,3/2C,/C, |
+w: not-te pi-us man-na, de su che-lu s'al-tu Re. Glo-ri-a, glo-ri-a,
+[V:B2] A,,2 C, D,2 D, | C,2 C,2 C,=B,, | C,2 C, G,,2 D, | C,6 | A,,3/2B,,/C, A,,3/2B,,/C, |
+w: not-te pi-us man-na, de su che-lu s'al-tu Re. Glo-ri-a, glo-ri-a,
+[V:T1] c3/2c/c c2 A | c3/2B/A c3/2B/A |
+w: can-tan in che-lu lu-ghi-dos an-ghe-los
+[V:T2] G3/2B/G A2 F | A3/2G/F A3/2G/F |
+w: can-tan in che-lu lu-ghi-dos an-ghe-los
+[V:B1] E,3/2G,/E, F,2 C, | F,3/2C,/C, F,3/2C,/C, |
+w: can-tan in che-lu lu-ghi-dos an-ghe-los
+[V:B2] C,3/2E,/C, C,2 C, | A,,3/2B,,/C, A,,3/2B,,/C, |
+w: can-tan in che-lu lu-ghi-dos an-ghe-los
+[V:T1] c3/2c/c c3 | d3/2e/f f2 c | d3/2e/f f2 c | c3/2c/c c3/2c/c | c3/2c/c c3 |]
+w: pro s'al-tu Re. Pa-ghe vit-to-ria, s'has bo-nu ze-lu, a-ni-ma po-ve-ra can-tan pro te.
+[V:T2] G3/2B/G A3 | B3/2c/d c2 A | B3/2c/d c2 A | G3/2A/B G3/2A/B | A3/2c/B A3 |]
+w: pro s'al-tu Re. Pa-ghe vit-to-ria, s'has bo-nu ze-lu, a-ni-ma po-ve-ra can-tan pro te.
+[V:B1] E,3/2G,/E, F,3 | F,3/2B,/B, A,2 F, | F,3/2B,/B, A,2 F, | E,3/2F,/G, E,3/2F,/G, | F,3/2G,/E, F,3 |]
+w: pro s'al-tu Re. Pa-ghe vit-to-ria, s'has bo-nu ze-lu, a-ni-ma po-ve-ra can-tan pro te.
+[V:B2] C,3/2E,/C, C,3 | B,,3/2F,/F, F,2 C, | B,,3/2F,/F, F,2 C, | C,3/2C,/C, C,3/2C,/C, | C,3/2E,/C, F,,3 |]
+w: pro s'al-tu Re. Pa-ghe vit-to-ria, s'has bo-nu ze-lu, a-ni-ma po-ve-ra can-tan pro te.

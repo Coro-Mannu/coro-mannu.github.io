@@ -11,13 +11,15 @@
     {
       "id": "naschid-este",
       "titolo": "Naschid’Este",
+      "spartito": "spartiti/naschid-este.abc",
       "radici": "naschid-este",
-      "sottotitolo": "In sa capanna",
+      "sottotitolo": "In sa capanna · Paràgulas de P. Casu · Mùsica de Sanna · Arrangiamentu de T. Puddu",
+      "testo": "Naschid’est in sa capanna\npoberitta de Betlem,\nin sa notte pius manna,\nde su chelu s’altu Re.\n\nGloria, gloria,\ncantan in chelu\nlughidos anghelos\npro s’altu Re.\n\nPaghe vittoria,\ns’has bonu zelu,\nanima povera\ncantan pro te.",
       "tracce": [
-        { "voce": "tenori-primi", "file": "media/naschid-este-tenori-primi.m4a" },
-        { "voce": "tenori-secondi", "file": "media/naschid-este-tenori-secondi.m4a" },
-        { "voce": "baritoni", "file": "media/naschid-este-baritoni.m4a" },
-        { "voce": "bassi", "file": "media/naschid-este-bassi.m4a" }
+        {"voce": "tenori-primi", "file": "media/naschid-este-tenori-primi.m4a"},
+        {"voce": "tenori-secondi", "file": "media/naschid-este-tenori-secondi.m4a"},
+        {"voce": "baritoni", "file": "media/naschid-este-baritoni.m4a"},
+        {"voce": "bassi", "file": "media/naschid-este-bassi.m4a"}
       ]
     },
     {
