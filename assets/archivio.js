@@ -555,6 +555,47 @@ function schedaSpartito(brano) {
     mostraTempo();
     aggiornaTasti();
     if (suonava) suona();
+    else preparaInSilenzio();
+  }
+
+  // Prepara i suoni per le voci e la velocità scelte. Parte già quando lo spartito è pronto,
+  // così al tocco su ▶ Ascolta si sente subito; se le impostazioni cambiano si riprepara.
+  function prepara() {
+    if (lettore && lettore.chiave === chiave() && !lettore.fallito) return lettore;
+    chiudiLettore();
+    const ABCJS = window.ABCJS;
+    const Contesto = window.AudioContext || window.webkitAudioContext;
+    if (!window.abcjsAudioContext && Contesto) window.abcjsAudioContext = new Contesto();
+    const tutte = disegno.lines.find((l) => l.staff)?.staff.flatMap((s) => s.voices).map((_, i) => i) ?? [];
+    const spenti = attive.size ? tutte.filter((i) => !attive.has(i)) : [];
+    const accese = tutte.length - spenti.length;
+    const synth = new ABCJS.synth.CreateSynth();
+    const mio = { synth, chiave: chiave(), tempi: null, fallito: false };
+    lettore = mio;
+    mio.pronto = (async () => {
+      await synth.init({
+        visualObj: disegno,
+        millisecondsPerMeasure: disegno.getBeatsPerMeasure() * 60000 / qpm(),
+        // Più voci insieme = volume più basso, altrimenti superano il massimo e gracchiano.
+        options: { program: 52, voicesOff: spenti, chordsOff: true, soundFontVolumeMultiplier: accese <= 1 ? 3 : accese === 2 ? 2.4 : 1.8 },
+      });
+      await Promise.race([synth.prime(), new Promise((_, no) => setTimeout(() => no(new Error("tempo")), 40000))]);
+      mio.tempi = new ABCJS.TimingCallbacks(disegno, {
+        qpm: qpm(),
+        eventCallback(evento) {
+          if (lettore !== mio) return;
+          spegniNote();
+          if (!evento) { ferma(); return; }
+          for (const gruppo of evento.elements || []) for (const n of gruppo) n.classList.add("nota-attiva");
+        },
+      });
+      return true;
+    })().catch(() => { mio.fallito = true; return false; });
+    return mio;
+  }
+  function preparaInSilenzio() {
+    if (!disegno || !window.ABCJS.synth.supportsAudio() || fase !== "fermo" && fase !== "pausa") return;
+    try { prepara(); } catch {}
   }
 
   async function suona() {
@@ -565,50 +606,24 @@ function schedaSpartito(brano) {
     const contesto = sbloccaAudio();
     if (esecuzione && esecuzione.brano !== brano.id) fermaSpartito();
     esecuzione = { brano: brano.id, ferma, pausa };
-    if (!lettore || lettore.chiave !== chiave()) {
-      chiudiLettore();
-      const tutte = disegno.lines.find((l) => l.staff)?.staff.flatMap((s) => s.voices).map((_, i) => i) ?? [];
-      const spenti = attive.size ? tutte.filter((i) => !attive.has(i)) : [];
-      const accese = tutte.length - spenti.length;
-      const synth = new ABCJS.synth.CreateSynth();
-      const mio = { synth, chiave: chiave(), tempi: null };
-      lettore = mio;
-      fase = "preparazione";
-      aggiornaTasti();
-      stato.textContent = "Preparazione dei suoni…";
+    const mio = prepara();
+    fase = "preparazione";
+    aggiornaTasti();
+    if (!mio.tempi) {
+      stato.textContent = "Preparazione dei suoni… (la prima volta può volerci qualche secondo)";
       stato.hidden = false;
-      try {
-        await synth.init({
-          visualObj: disegno,
-          millisecondsPerMeasure: disegno.getBeatsPerMeasure() * 60000 / qpm(),
-          // Più voci insieme = volume più basso, altrimenti superano il massimo e gracchiano.
-          options: { program: 52, voicesOff: spenti, chordsOff: true, soundFontVolumeMultiplier: accese <= 1 ? 3 : accese === 2 ? 2.4 : 1.8 },
-        });
-        await Promise.race([synth.prime(), new Promise((_, no) => setTimeout(() => no(new Error("tempo")), 25000))]);
-      } catch {
-        if (lettore !== mio) return;
-        lettore = null;
-        fase = posizione > 0 ? "pausa" : "fermo";
-        aggiornaTasti();
-        stato.textContent = "Impossibile preparare l’audio: tocca di nuovo ▶ Ascolta. Se non parte, controlla la connessione e ricarica la pagina.";
-        stato.hidden = false;
-        return;
-      }
-      if (lettore !== mio) return;
-      mio.tempi = new ABCJS.TimingCallbacks(disegno, {
-        qpm: qpm(),
-        eventCallback(evento) {
-          if (lettore !== mio) return;
-          spegniNote();
-          if (!evento) { ferma(); return; }
-          for (const gruppo of evento.elements || []) for (const n of gruppo) n.classList.add("nota-attiva");
-        },
-      });
-    } else {
-      fase = "preparazione";
     }
-    const mio = lettore;
-    if (!(await audioAcceso(contesto))) {
+    const [pronto, acceso] = await Promise.all([mio.pronto, audioAcceso(contesto)]);
+    if (lettore !== mio || fase !== "preparazione") return;
+    if (!pronto) {
+      lettore = null;
+      fase = posizione > 0 ? "pausa" : "fermo";
+      aggiornaTasti();
+      stato.textContent = "Impossibile preparare l’audio: tocca di nuovo ▶ Ascolta. Se non parte, controlla la connessione e ricarica la pagina.";
+      stato.hidden = false;
+      return;
+    }
+    if (!acceso && !(await audioAcceso(contesto))) {
       if (lettore !== mio) return;
       fase = posizione > 0 ? "pausa" : "fermo";
       aggiornaTasti();
@@ -616,7 +631,6 @@ function schedaSpartito(brano) {
       stato.hidden = false;
       return;
     }
-    if (lettore !== mio || fase !== "preparazione") return;
     stato.hidden = true;
     if (posizione >= durata - 0.05) posizione = 0;
     fase = "suona";
@@ -630,7 +644,8 @@ function schedaSpartito(brano) {
   }
 
   ascolta.addEventListener("click", () => {
-    if (fase === "suona" || fase === "preparazione") pausa();
+    if (fase === "preparazione") return;  // sta già preparando: un secondo tocco non deve annullare
+    if (fase === "suona") pausa();
     else suona();
   });
   stop.addEventListener("click", ferma);
@@ -674,6 +689,7 @@ function schedaSpartito(brano) {
     stato.hidden = true;
     mostraTempo();
     aggiornaTasti();
+    preparaInSilenzio();
   }).catch(() => {
     stato.textContent = "Impossibile caricare lo spartito. Ricarica la pagina per riprovare.";
   });
