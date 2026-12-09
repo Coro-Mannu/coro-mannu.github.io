@@ -335,6 +335,41 @@ function librerieSpartito() {
   return caricaAbcjs;
 }
 
+// Su iPhone e iPad l'audio va acceso dentro il tocco dell'utente: altrimenti le note
+// scorrono ma non si sente nulla (contesto sospeso o interrotto, interruttore silenzioso).
+const silenzioIos = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
+function sbloccaAudio() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    else if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+      new Audio(silenzioIos).play().catch(() => {});
+    }
+  } catch {}
+  const Contesto = window.AudioContext || window.webkitAudioContext;
+  if (!Contesto) return null;
+  let contesto = window.abcjsAudioContext;
+  if (!contesto || contesto.state === "closed") contesto = window.abcjsAudioContext = new Contesto();
+  if (contesto.state !== "running") contesto.resume().catch(() => {});
+  try {
+    const fonte = contesto.createBufferSource();
+    fonte.buffer = contesto.createBuffer(1, 1, 22050);
+    fonte.connect(contesto.destination);
+    fonte.start(0);
+  } catch {}
+  return contesto;
+}
+
+async function audioAcceso(contesto) {
+  if (!contesto || contesto.state === "running") return true;
+  await Promise.race([contesto.resume().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
+  return contesto.state === "running";
+}
+
+// Tornando sulla pagina, se il sistema ha sospeso l'audio il tasto torna su "Ascolta".
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && esecuzione?.synth && window.abcjsAudioContext?.state !== "running") fermaSpartito();
+});
+
 function fermaSpartito() {
   if (!esecuzione) return;
   esecuzione.synth?.stop();
@@ -398,6 +433,7 @@ function schedaSpartito(brano) {
     const ABCJS = window.ABCJS;
     if (!ABCJS.synth.supportsAudio()) { stato.textContent = "Questo browser non può riprodurre lo spartito."; stato.hidden = false; return; }
     audio.pause();
+    const contesto = sbloccaAudio();
     const spenti = voceAscolto < 0 ? [] : disegno.lines.find((l) => l.staff)?.staff.flatMap((s) => s.voices).map((_, i) => i).filter((i) => i !== voceAscolto) ?? [];
     const synth = new ABCJS.synth.CreateSynth();
     esecuzione = { brano: brano.id, synth, tasto: ascolta, pentagramma };
@@ -411,12 +447,21 @@ function schedaSpartito(brano) {
       await synth.init({
         visualObj: disegno,
         millisecondsPerMeasure: disegno.getBeatsPerMeasure() * 60000 / (battito * fattore),
-        options: { program: 52, voicesOff: spenti, chordsOff: true },
+        // Coro intero più basso: quattro voci insieme altrimenti superano il massimo e gracchiano.
+        options: { program: 52, voicesOff: spenti, chordsOff: true, soundFontVolumeMultiplier: spenti.length ? 3 : 1.8 },
       });
-      await synth.prime();
+      await Promise.race([synth.prime(), new Promise((_, no) => setTimeout(() => no(new Error("tempo")), 25000))]);
     } catch {
       if (esecuzione?.synth === synth) fermaSpartito();
-      stato.textContent = "Impossibile preparare l’audio. Controlla la connessione e riprova.";
+      stato.textContent = "Impossibile preparare l’audio: tocca di nuovo ▶ Ascolta. Se non parte, controlla la connessione e ricarica la pagina.";
+      stato.hidden = false;
+      return;
+    }
+    if (esecuzione?.synth !== synth) return;
+    if (!(await audioAcceso(contesto))) {
+      if (esecuzione?.synth === synth) fermaSpartito();
+      stato.textContent = "Il browser ha bloccato l’audio: tocca di nuovo ▶ Ascolta. Su iPhone controlla anche il volume.";
+      stato.hidden = false;
       return;
     }
     if (esecuzione?.synth !== synth) return;
