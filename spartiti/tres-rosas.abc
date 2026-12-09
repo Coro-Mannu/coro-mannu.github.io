@@ -1,0 +1,292 @@
+X:1
+T:Tres rosas
+C:Alessandro Catte
+% voci: Solista | Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 84
+%%printtempo false
+%%stretchlast 1
+M:3/8
+L:1/16
+Q:1/4=84
+%%score S T1 T2 B1 B2
+V:S clef=treble-8 name="Tenore solo" subname="Solo"
+V:T1 clef=treble-8 name="Tenori 1" subname="Ten 1"
+V:T2 clef=treble-8 name="Tenori 2" subname="Ten 2"
+V:B1 clef=bass name="Baritoni" subname="Bar"
+V:B2 clef=bass name="Bassi" subname="Bas"
+K:Bb
+% Sistema 1 (battute 1-4)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] G3AB2 | c4 e2 | g4 d2 | f4 e2 |
+w: ind' u nu ra tu/a po 'i du tres
+[V:T2] G3Bc2 | c4 c2 | d4 d2 | c4 c2 |
+[V:B1] z6 | G,3G,G,2 | G,4 A,2 | B,4 A,2 |
+[V:B2] z6 | E,3E,E,2 | B,,4 B,,2 | C,4 F,2 |
+% Sistema 2 (battute 5-8)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] d6 | d6 | e3dc2 | B6 |
+w: ro sas al le gras e
+[V:T2] B6 | B6 | B3BA2 | B6 |
+[V:B1] B,6 | B,6 | G,3G,G,2 | G,6 |
+[V:B2] B,,6 | B,,6 | C,3D,E,2 | G,6 |
+% Sistema 3 (battute 9-12)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] d2c2B2 | A6 | A6 | G3AB2 |
+w: pie nas de/a mo re to t'e tres
+[V:T2] B2A2G2 | A6 | A6 | G3AB2 |
+[V:B1] G,2G,2G,2 | G,6 | ^F,6 | z6 |
+[V:B2] G,,2A,,2B,,2 | D,6 | D,6 | z6 |
+% Sistema 4 (battute 13-16)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] c4 e2 | g4 d2 | f4 e2 | d6 |
+w: de bel lis si mu co lo
+[V:T2] c4 c2 | d4 d2 | c4 c2 | B6 |
+[V:B1] G,3G,G,2 | G,4 A,2 | B,4 A,2 | B,6 |
+[V:B2] E,3E,E,2 | B,,4 B,,2 | C,4 F,2 | B,,6 |
+% Sistema 5 (battute 17-20)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] d6 | e3dc2 | B4 G2 | A4 A2 |
+w: re ch'a las mi ra re/al le gra
+[V:T2] B6 | B3BA2 | G4 G2 | G4 G2 |
+[V:B1] B,6 | G,3G,G,2 | G,4 D,2 | D,4 D,2 |
+[V:B2] B,,6 | C,3D,E,2 | D,4 D,2 | D,4 D,2 |
+% Sistema 6 (battute 21-24)
+[V:S] z6 | z6 | z6 | [K:G clef=treble-8] z6 |
+[V:T1] A4 A2 | G6 | G6 | [K:G clef=treble-8] d3dd2 |
+w: na su co ro U na bi
+[V:T2] ^F4 F2 | G6 | G6 | [K:G clef=treble-8] B3BB2 |
+[V:B1] D,4 D,2 | D,6 | D,6- | [K:G clef=bass] D,6- |
+[V:B2] D,4 D,2 | G,,6 | G,,6 | [K:G clef=bass] G,,6- |
+% Sistema 7 (battute 25-28)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] e4 e2 | f4 f2 | e2f2e2 | d6 |
+w: nd'a ta cun sas fo zas de o
+[V:T2] c4 c2 | d4 d2 | c2d2c2 | B6 |
+[V:B1] D,6- | D,6- | D,6 | D,3D,D,2 |
+[V:B2] G,,6- | G,,6- | G,,6 | G,,3G,,G,,2 |
+% Sistema 8 (battute 29-32)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] d6- | d6- | d6 | d3dd2 |
+w: ro * * s'a te ra
+[V:T2] B6- | B6- | B6 | B3BB2 |
+[V:B1] E,4 E,2 | F,4 F,2 | E,2F,2E,2 | D,6- |
+[V:B2] G,,6 | G,,3G,,G,,2 | !p!G,,6 | !>(!G,,6-!>)! |
+% Sistema 9 (battute 33-36)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] e4 e2 | f2f2f2 | e2f2e2 | d6 |
+w: ru ia co lo ri da/a la ba stri
+[V:T2] c4 c2 | d2d2d2 | c2d2c2 | B6 |
+[V:B1] D,6- | D,6- | D,6 | D,3D,D,2 |
+[V:B2] G,,6- | G,,6- | G,,6 | !p!!<(!G,,3G,,G,,2!<)! |
+% Sistema 10 (battute 37-40)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] d6- | d6- | d6 | g4 g2 |
+w: na * * u na
+[V:T2] B6- | B6- | B6 | B4 B2 |
+[V:B1] E,4 E,2 | F,4 F,2 | E,4 D,2 | B,4 B,2 |
+[V:B2] G,,6 | G,,3G,,G,,2 | G,,6 | E,4 E,2 |
+% Sistema 11 (battute 41-44)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] f4 f2 | e4 e2 | d4 d2 | B6 |
+w: bel la bian ca ca na ri
+[V:T2] B4 B2 | c4 c2 | A4 A2 | A6 |
+[V:B1] B,4 B,2 | G,4 G,2 | F,4 F,2 | E,6 |
+[V:B2] D,4 D,2 | C,4 C,2 | D,4 D,2 | E,6 |
+% Sistema 12 (battute 45-48)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] B6 | e3dc2 | B4 G2 | A4 A2 |
+w: na a fo zas li mo na das
+[V:T2] ^G6 | A3AA2 | G4 G2 | A4 A2 |
+[V:B1] E,6 | A,3A,A,2 | G,4 G,2 | G,4 G,2 |
+[V:B2] D,6 | C,3B,,A,,2 | D,4 D,2 | D,4 D,2 |
+% Sistema 13 (battute 49-52)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] A4 d2 | d6 | d6 | g4 g2 |
+w: pres si o sas u na
+[V:T2] A4 A2 | G4 A2 | B6 | e4 e2 |
+[V:B1] F,4 F,2 | G,6 | G,6 | B,4 B,2 |
+[V:B2] D,4 C,2 | B,,4 A,,2 | G,,6 | E,4 G,2 |
+% Sistema 14 (battute 53-56)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] f4 f2 | e4 e2 | d4 d2 | B6 |
+w: bel la bian ca ca na ri
+[V:T2] d4 d2 | c4 c2 | A4 A2 | A6 |
+[V:B1] B,4 B,2 | G,4 G,2 | F,4 F,2 | E,6 |
+[V:B2] A,4 F,2 | G,4 E,2 | F,4 D,2 | E,6 |
+% Sistema 15 (battute 57-60)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] B6 | e3dc2 | B4 G2 | A4 A2 |
+w: na a foz as li mo na sas
+[V:T2] ^G6 | A3AA2 | G4 G2 | G4 G2 |
+[V:B1] E,6 | A,3A,A,2 | G,4 D,2 | D,4 D,2 |
+[V:B2] D,6 | C,3B,,A,,2 | D,4 D,2 | D,4 D,2 |
+% Sistema 16 (battute 61-64)
+[V:S] [K:Bb clef=treble-8] z6 | z6 | z6 | z6 |
+[V:T1] [K:Bb clef=treble-8] A4 A2 | G6 | !fermata!G6 | G3AB2 |
+[V:T2] [K:Bb clef=treble-8] ^F4 F2 | G6 | !fermata!G6 | G3Bc2 |
+[V:B1] [K:Bb clef=bass] D,4 D,2 | D,6 | !fermata!D,6 | z6 |
+[V:B2] [K:Bb clef=bass] D,4 D,2 | G,,6 | !fermata!G,,6 | z6 |
+% Sistema 17 (battute 65-68)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] c4 e2 | g4 d2 | f4 e2 | d6 |
+w: ha po i du/in d'u nu ra
+[V:T2] c4 c2 | d4 d2 | c4 c2 | B6 |
+[V:B1] G,3G,G,2 | G,4 A,2 | B,4 A,2 | B,6 |
+[V:B2] E,3E,E,2 | B,,4 B,,2 | C,4 F,2 | B,,6 |
+% Sistema 18 (battute 69-72)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] d6 | e3dc2 | B6 | d2c2B2 |
+w: tu fin co sas de mu da re
+[V:T2] B6 | B3BA2 | B6 | B2A2G2 |
+[V:B1] B,6 | G,3G,G,2 | G,6 | G,2G,2G,2 |
+[V:B2] B,,6 | C,3D,E,2 | G,6 | G,,2A,,2B,,2 |
+% Sistema 19 (battute 73-76)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] A6 | A6 | G3AB2 | c4 e2 |
+w: si nu no nd'hat na schi du
+[V:T2] A6 | A6 | G3AB2 | c4 c2 |
+[V:B1] G,6 | ^F,6 | z6 | G,3G,G,2 |
+[V:B2] D,6 | D,6 | z6 | E,3E,E,2 |
+% Sistema 20 (battute 77-80)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] g4 d2 | f3f2e | d6 | d6 |
+w: in pe ru nu giar di nu
+[V:T2] d4 d2 | c3c2c | B6 | B6 |
+[V:B1] G,4 A,2 | B,4 A,2 | B,6 | B,6 |
+[V:B2] B,,4 B,,2 | C,4 F,2 | B,,6 | B,,6 |
+% Sistema 21 (battute 81-84)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] e3dc2 | B4 G2 | A4 A2 | A4 A2 |
+w: giu gher si po dent a is pan tu
+[V:T2] B3BA2 | G4 G2 | G4 G2 | ^F4 F2 |
+[V:B1] G,3G,G,2 | G,4 D,2 | D,4 D,2 | D,4 D,2 |
+[V:B2] C,3D,E,2 | D,4 D,2 | D,4 D,2 | D,4 D,2 |
+% Sistema 22 (battute 85-88)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] G6 | G6 | d3dd2 | =e4 e2 |
+w: fat tu Dai su fun du/han ta
+[V:T2] G6 | G6 | =B3BB2 | c4 c2 |
+[V:B1] D,6 | D,6- | D,6- | D,6- |
+[V:B2] G,,6 | G,,6 | G,,6- | G,,6- |
+% Sistema 23 (battute 89-92)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] ^f4 f2 | =e2^f2e2 | d6 | d6- |
+w: u nu bel lu ra tu
+[V:T2] d4 d2 | c2d2c2 | =B6 | =B6- |
+[V:B1] D,6- | D,6 | D,3D,D,2 | =E,4 E,2 |
+[V:B2] G,,6- | G,,6 | G,,3G,,G,,2 | G,,6 |
+% Sistema 24 (battute 93-96)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] d6- | d6 | d3dd2 | =e4 e2 |
+w: * * ra mo su fi n'a
+[V:T2] =B6- | =B6 | =B3BB2 | c4 c2 |
+[V:B1] ^F,4 F,2 | =E,2^F,2E,2 | D,6- | D,6- |
+[V:B2] G,,3G,,G,,2 | G,,6 | G,,6- | G,,6- |
+% Sistema 25 (battute 97-100)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] ^f4 f2 | =e2^f2e2 | d6 | d6- |
+w: pun ta to tu ar re u
+[V:T2] d2d2d2 | c2d2c2 | =B6 | =B6- |
+[V:B1] D,6- | D,6 | D,3D,D,2 | =E,4 E,2 |
+[V:B2] G,,6- | G,,6 | G,,3G,,G,,2 | G,,6 |
+% Sistema 26 (battute 101-104)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] d6- | d6 | g4 g2 | ^f4 f2 |
+[V:T2] =B6- | =B6 | =B4 B2 | =B4 B2 |
+[V:B1] ^F,4 F,2 | =E,4 D,2 | =B,4 B,2 | =B,4 B,2 |
+[V:B2] G,,3G,,G,,2 | G,,6 | =E,4 E,2 | D,4 D,2 |
+% Sistema 27 (battute 105-108)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] =e4 e2 | d4 d2 | =B6 | =B6 |
+w: su nu/u nu re cre u
+[V:T2] c4 c2 | A4 A2 | A6 | ^G6 |
+[V:B1] G,4 G,2 | ^F,4 F,2 | =E,6 | =E,6 |
+[V:B2] C,4 C,2 | D,4 D,2 | =E,6 | D,6 |
+% Sistema 28 (battute 109-112)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] =e3dc2 | =B4 G2 | A4 A2 | A4 d2 |
+w: chi s'in d'ab ba gliat don zi/a bi ta
+[V:T2] A3AA2 | G4 G2 | A4 A2 | A4 A2 |
+[V:B1] A,3A,A,2 | G,4 G,2 | G,4 G,2 | ^F,4 F,2 |
+[V:B2] C,3=B,,A,,2 | D,4 D,2 | D,4 D,2 | D,4 C,2 |
+% Sistema 29 (battute 113-116)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] d6 | d6 | g4 g2 | ^f4 f2 |
+w: do re las mi ra re
+[V:T2] G4 A2 | =B6 | =e4 e2 | d4 d2 |
+[V:B1] G,6 | G,6 | =B,4 B,2 | =B,4 B,2 |
+[V:B2] =B,,4 A,,2 | G,,6 | =E,4 G,2 | A,4 ^F,2 |
+% Sistema 30 (battute 117-120)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] =e4 e2 | d4 d2 | =B6 | =B6 |
+w: su nu/u nu re cre u
+[V:T2] c4 c2 | A4 A2 | A6 | ^G6 |
+[V:B1] G,4 G,2 | ^F,4 F,2 | =E,6 | =E,6 |
+[V:B2] G,4 =E,2 | ^F,4 D,2 | =E,6 | D,6 |
+% Sistema 31 (battute 121-124)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] =e3dc2 | =B4 G2 | A4 A2 | A4 A2 |
+w: chi s'in d'ab ba gliat don zi/a bi ta
+[V:T2] A3AA2 | G4 G2 | G4 G2 | ^F4 F2 |
+[V:B1] A,3A,A,2 | G,4 D,2 | D,4 D,2 | D,4 D,2 |
+[V:B2] C,3=B,,A,,2 | D,4 D,2 | D,4 D,2 | D,4 D,2 |
+% Sistema 32 (battute 125-128)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] G6 | !fermata!G6 | z6 | z6 |
+[V:T2] G6 | !fermata!G6 | z6 | z6 |
+[V:B1] D,6 | !fermata!D,6 | z6 | z6 |
+[V:B2] G,,6 | !fermata!G,,6 | G,6 | E,6 |
+w: * * bom bom
+% Sistema 33 (battute 129-132)
+[V:S] z6 | z6 | z6 | z6 |
+[V:T1] z6 | z6 | z6 | z6 |
+[V:T2] z6 | z6 | z6 | z6 |
+[V:B1] z6 | z6 | G,3G,G,2 | G,3G,G,2 |
+[V:B2] G,6 | E,6 | G,6 | E,6 |
+w: bom bom bom bom
+% Sistema 34 (battute 133-136)
+[V:S] z6 | z6 | G3AB2 | c4 e2 |
+w: ind' u nu ra tu/ha
+[V:T1] z6 | z6 | z6 | z6 |
+[V:T2] z6 | z6 | z6 | z6 |
+[V:B1] G,3G,G,2 | G,3G,G,2 | G,3G,G,2 | G,3G,G,2 |
+[V:B2] G,6 | E,6 | G,6 | E,6 |
+w: bom bom bom bom
+% Sistema 35 (battute 137-140)
+[V:S] g4 d2 | f4 e2 | !<(!g6 | g6-!<)! |
+w: po 'i du tres ro sas
+[V:T1] z6 | z6 | !f!d3dd2 | e4 e2 |
+[V:T2] z6 | z6 | !f!B3BB2 | B4 B2 |
+[V:B1] G,3G,G,2 | G,3G,G,2 | G,3G,G,2 | G,4 G,2 |
+[V:B2] G,6 | E,6 | G,6 | E,6 |
+w: bom bom bom bom
+% Sistema 36 (battute 141-144)
+[V:S] g6- | g4 z2 | G3AB2 | c4 e2 |
+w: * * to t'e tres de bel
+[V:T1] d3dd2 | e4 e2 | z6 | z6 |
+[V:T2] B3BB2 | B4 B2 | z6 | z6 |
+[V:B1] G,3G,G,2 | G,4 G,2 | G,3G,G,2 | G,3G,G,2 |
+[V:B2] G,6 | E,6 | G,6 | E,6 |
+w: bom bom bom bom
+% Sistema 37 (battute 145-148)
+[V:S] g4 d2 | f4 e2 | !<(!g6!<)! | g6- |
+w: lis si mu co lo re
+[V:T1] z6 | z6 | !f!d3dd2 | e4 e2 |
+[V:T2] z6 | z6 | !f!B3BB2 | B4 B2 |
+[V:B1] G,3G,G,2 | G,3G,G,2 | !f!G,3G,G,2 | G,4 G,2 |
+[V:B2] G,6 | E,6 | !f!G,6 | E,6 |
+w: bom bom bom bom
+% Sistema 38 (battute 149-152)
+[V:S] g6- | g6- | g6- | g6- |
+[V:T1] d3dd2 | e4 e2 | d6- | d6- |
+[V:T2] B3BB2 | B4 B2 | B6- | B6- |
+[V:B1] G,3G,G,2 | G,4 G,2 | G,6- | G,6- |
+[V:B2] G,6 | E,6 | !f!G,3G,G,2 | E,4 D,2 |
+w: bom bom ind' u nu ra tu
+% Sistema 39 (battute 153-156)
+[V:S] !>(!g6- | g6- | !fermata!g6!>)! | z6 |]
+[V:T1] d6- | d6- | !fermata!d6 | z6 |]
+[V:T2] B6- | B6- | !fermata!B6 | z6 |]
+[V:B1] G,6- | G,6- | !fermata!G,6 | z6 |]
+[V:B2] !f!G,3G,G,2 | E,4 D,2 | !fermata!!fff!G,,6 | z6 |]
+w: ind' u nu ra tu bom
