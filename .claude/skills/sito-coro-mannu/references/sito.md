@@ -1,0 +1,33 @@
+# Come è fatto il sito (per modifiche al codice)
+
+Sito statico su GitHub Pages: niente build, niente dipendenze. Si pubblica unendo su `main`; GitHub Pages aggiorna in 1-3 minuti.
+
+## File
+
+- `index.html` — pagina unica dell'archivio. Carica `assets/stile.css?v=N` e `assets/archivio.js?v=N`: **ogni volta che cambi uno dei due aumenta N** (i telefoni dei coristi tengono a lungo in memoria la versione vecchia).
+- `assets/archivio.js` — tutto il comportamento: legge `data/catalogo.json`, mostra elenco, ricerca, filtri voce/occasione, scheda brano (Testo, Spartito, Tracce audio, Indicazioni, link "Storia del brano"), lettore delle tracce, lettore degli spartiti. Indirizzi: `#brano/<id>` e `#brano/<id>/<sezione>` (testo, spartito, tracce, indicazioni).
+- `assets/abcjs-basic-min.js` — libreria abcjs 6 (disegno e suono degli spartiti), caricata solo quando serve.
+- `radici.html` + `assets/radici.css` — pagina "Le radici", storie dei brani con fonti.
+- `media/` — audio e PDF; `indirizzoFile()` accetta solo `media/...` o link `https://`.
+- Anteprima locale senza toccare il catalogo vero: `?anteprima=1` su localhost legge `../anteprima/catalogo.json`.
+
+## Lettore degli spartiti (in `schedaSpartito`)
+
+- Legge dal file ABC `% voci:` (nomi dei tasti, uno per voce) e `% velocita:` (semiminime al minuto).
+- **Voci combinabili**: ogni tasto voce si accende/spegne; nessuna voce scelta = "Tutto il coro". Le voci spente vanno a `voicesOff` di abcjs (indici nell'ordine delle voci nel file).
+- **Volume** secondo le voci accese (1 voce ×3, 2 voci ×2,4, 3 o più ×1,8): con più voci a volume pieno il suono satura e gracchia.
+- **Tasti**: ↺ 5 s, ▶ Ascolta / ❚❚ Pausa / ▶ Riprendi, ■ Stop (torna all'inizio), 5 s ↻, velocità (Lenta 0,6 · Media 0,8 · Normale 1), barra di posizione con tempo, tocco su una nota per partire da lì (`currentTrackWholeNotes`, preparato con `setUpAudio` al caricamento).
+- Cambiare voci o velocità mentre suona riprepara i suoni e riparte dallo stesso punto.
+- iPhone/iPad: l'audio si sblocca dentro il tocco dell'utente (`sbloccaAudio`: audioSession "playback" o un breve audio muto per superare l'interruttore silenzioso; contesto audio ripreso). Se il sistema sospende l'audio quando si torna sulla pagina, lo spartito va in pausa. Se l'audio resta bloccato compare un messaggio, invece di far scorrere le note in silenzio.
+- La preparazione dei suoni ha un limite di 25 s (rete lenta), poi messaggio e tasto di nuovo disponibile.
+
+## Provare una modifica
+
+1. `node <skill>/scripts/verifica_spartito.js <id> <id>` su almeno un brano con solista e uno a quattro voci.
+2. `node <skill>/scripts/prova_lettore.js <id> [voce]` per i comandi di ascolto: il tempo deve avanzare mentre suona, stare fermo in pausa, tornare a 0:00 con Stop, e il tocco su una nota deve far partire da quella battuta.
+3. Per l'aspetto, foto con Playwright a 1280 px e con `devices['iPhone 13']`, e guardale. Chromium e Playwright sono già installati nell'ambiente cloud (`require('playwright')`).
+4. Non c'è CI: le prove sopra sono l'unico controllo prima della pubblicazione.
+
+## Stile
+
+Colori in `:root` di `stile.css` (`--vino`, `--vino-scuro`, `--avorio`, `--bordo`, `--secondario`…), caratteri DM Sans e Instrument Serif, tasti alti almeno 44 px (si usa dal telefono). Testi dell'interfaccia in italiano, semplici.

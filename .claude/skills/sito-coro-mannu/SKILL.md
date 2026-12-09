@@ -1,0 +1,70 @@
+---
+name: sito-coro-mannu
+description: Aggiorna il sito del Coro Mannu (coro-mannu.github.io, repository Coro-Mannu/coro-mannu.github.io), l'archivio del repertorio del coro maschile sardo con spartiti digitali ascoltabili per voce, testi, tracce audio e storie dei brani. Usala ogni volta che l'utente manda uno spartito (PDF, foto, scansione) da trascrivere e mettere online, chiede di aggiungere o correggere il testo, il sottotitolo o gli autori di un brano, di collegare tracce audio per voce (file o link), un PDF o le indicazioni, di sostituire una versione di uno spartito, di correggere note, oppure di cambiare come funziona il lettore degli spartiti (voci, tasti di ascolto, velocità). Vale anche se l'utente non nomina il sito ma parla del coro, del repertorio, di "metti questa", "procedi con questa", "carica lo spartito", "sostituisci con questa versione" mandando musica corale.
+---
+
+# Sito del Coro Mannu
+
+Il sito è un archivio statico (GitHub Pages) che il coro usa per studiare: ogni brano ha testo da cantare, spartito digitale che si legge e si ascolta voce per voce, tracce audio, indicazioni e una "storia del brano". Chi lo usa sono coristi, non musicisti di professione: lo spartito deve essere **identico al PDF del maestro**, perché è su quello che si prova, e ogni dubbio va detto chiaramente invece di essere "aggiustato".
+
+L'utente scrive in italiano, informale, e vuole che il lavoro sia portato a termine fino alla pubblicazione online senza lasciargli passaggi manuali (commit, PR, unione, verifica che sia online). Non chiedere conferme intermedie per questi passaggi; chiedi solo prima di cancellare qualcosa (un brano, una traccia, uno spartito esistente che non è una sostituzione richiesta).
+
+## Dove si lavora
+
+- Serve il repository `Coro-Mannu/coro-mannu.github.io` clonato (in Claude Code di solito è la cartella di lavoro; altrimenti aggiungilo alla sessione e clonalo). Lavora sul ramo indicato dalla sessione, mai direttamente su `main`.
+- Se sei in una chat **senza** accesso al repository e senza terminale, fai comunque il lavoro di contenuto: trascrivi lo spartito in un file `.abc`, prepara il blocco del catalogo e il testo, e consegnali come file; spiega che per pubblicarli serve una sessione di Claude Code sul repository del sito (basta incollare lì la richiesta: questa skill farà il resto).
+- Gli script di questa skill stanno in `scripts/` accanto a questo file (qui sotto `<skill>` è la cartella di questo SKILL.md: nel repository è `.claude/skills/sito-coro-mannu`). Lanciali dalla radice del repository con il percorso completo. Servono Python 3 con Pillow e numpy, Node con Playwright e Chromium (già presenti nelle sessioni cloud di Claude Code), `pdftoppm` per i PDF e `gh` per pubblicare.
+
+Struttura del sito (dettagli in `references/sito.md`):
+
+```
+index.html            pagina principale (carica assets/archivio.js?v=N e assets/stile.css?v=N)
+radici.html           "Le radici": storie dei brani, una <article id="..."> per brano
+data/catalogo.json    elenco dei brani: la fonte di tutto
+spartiti/<id>.abc     spartiti in notazione ABC (disegnati e suonati con abcjs)
+media/                tracce audio (.m4a) e PDF
+assets/archivio.js    logica: elenco, scheda brano, lettore spartiti
+```
+
+## Che cosa fare, in base alla richiesta
+
+**Nuovo spartito o nuova versione** (il caso più frequente, e il più delicato):
+1. Leggi `references/trascrizione.md` (metodo per leggere la scansione) e `references/abc.md` (come scrivere il file).
+2. Converti e ingrandisci: PDF → `pdftoppm -r 300 -png file.pdf pagina`; poi `scripts/righi.py` per trovare i righi e `scripts/note.py` per ingrandire ogni sistema con i nomi delle note scritti su linee e spazi. Leggi battuta per battuta, voce per voce: non tirare a indovinare dalle immagini piccole.
+3. Scrivi `spartiti/<id>.abc` (stesso id del brano nel catalogo; se il brano non c'è ancora, crea un id nuovo: minuscole e trattini). Una riga ABC per ogni sistema del PDF, con le stesse battute.
+4. Collega lo spartito e aggiorna i dati con `scripts/catalogo.py` (vedi `references/catalogo.md`).
+5. Verifica con `scripts/verifica_spartito.js <id>`: zero avvisi ABC, battute per riga uguali al PDF, ogni voce con suono, nessun errore. Guarda la foto prodotta e confrontala con il PDF (testo sotto le note allineato, chiavi, alterazioni).
+6. Pubblica (sotto) e fai il resoconto con i punti dubbi.
+
+Per una **sostituzione** ("sostituisci X con questa versione") riscrivi il file `.abc` dello stesso brano da zero sulla nuova fonte, aggiorna sottotitolo/autori/testo se la nuova versione li cambia, e di' cosa è cambiato rispetto a prima.
+
+**Testo, sottotitolo, autori, storia** → `scripts/catalogo.py` con `--testo-file`, `--sottotitolo`, `--radici`; regole di scrittura in `references/catalogo.md`. Se il testo è anche sotto le note dello spartito, tienili coerenti.
+
+**Tracce audio o PDF** → file in `media/` (preferibile) oppure link `https://` diretto; voci ammesse e trappole dei link (Google Drive, Dropbox, WhatsApp) in `references/catalogo.md`. Controlla che il link risponda con un file audio vero (`curl -sIL <link>` → `Content-Type: audio/...`) prima di collegarlo.
+
+**Lettore degli spartiti o aspetto del sito** → leggi `references/sito.md`; dopo ogni modifica a `assets/archivio.js` o `assets/stile.css` aumenta il numero `?v=` in `index.html` (altrimenti i telefoni tengono la versione vecchia), poi prova con `scripts/prova_lettore.js <id>` e `scripts/verifica_spartito.js` su almeno due brani diversi (uno con solista, uno a quattro voci).
+
+## Pubblicare
+
+Dopo aver verificato:
+
+```bash
+git add <file toccati>          # mai "git add -A": nel repo non devono finire file di lavoro
+git commit -F messaggio.txt     # messaggio in italiano: cosa e perché; aggiungi le righe di
+                                # attribuzione che la sessione richiede, se le richiede
+<skill>/scripts/pubblica.sh --titolo "Aggiunge lo spartito di X" --corpo corpo_pr.md \
+    --controlla spartiti/x.abc --cerca "T:X"
+```
+
+`pubblica.sh` allinea il ramo a `main`, fa il push (con nuovi tentativi), apre la PR come bozza, la segna pronta, la unisce e aspetta che il file sia davvero online su `https://coro-mannu.github.io/`. Il corpo della PR: un elenco breve in italiano di cosa cambia e come è stato verificato (più le righe finali che la sessione eventualmente richiede). Se la sessione riceve notifiche della PR dopo l'unione, non c'è altro da fare.
+
+Se un passo fallisce (conflitto, unione rifiutata, sito che non si aggiorna), risolvi la causa e rilancia; non lasciare il lavoro a metà senza dirlo.
+
+## Resoconto all'utente
+
+Breve, in italiano, senza gergo tecnico:
+- cosa è ora online (brano, cosa contiene: spartito, testo, autori, tracce), e il fatto che hai verificato che si vede e si sente;
+- **punti dubbi da far verificare al maestro**, ognuno con battuta, voce e cosa hai scritto (es. "battuta 10, bassi: stampati due diesis, ho messo Sol# ai baritoni e Mi ai bassi"); comprendi passaggi illeggibili, alterazioni strane, testo poco chiaro, scelte tue (a chi hai dato un "Solo", come hai reso un "Da Capo");
+- se serve, ricorda di ricaricare la pagina.
+
+Non elencare comandi, file o numeri di PR se non servono all'utente.
