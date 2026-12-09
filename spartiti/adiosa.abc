@@ -1,0 +1,45 @@
+X:1
+T:Non potto reposare
+T:(Adiosa)
+C:Composiz.: G. Rascel 1922
+C:Armonizz.: B. Ruiu 1953
+% voci: Tenori primi | Tenori secondi | Baritoni | Bassi
+% velocita: 80
+%%printtempo false
+M:3/4
+L:1/8
+Q:1/4=80
+%%score [T1 T2 B1 B2]
+V:T1 clef=treble-8 name="Ten. I" subname="T I"
+V:T2 clef=treble-8 name="Ten. II" subname="T II"
+V:B1 clef=bass name="Bassi I" subname="B I"
+V:B2 clef=bass name="Bassi II" subname="B II"
+K:G
+[V:T1] |: "^Andante"!>!B2 Bc BA | !>!G4 B2 | !>!d4 e2 | !>!(3gfe d4 |
+w: Non pot-to re-po-sa-re~a-mo-r'e co _ _ ro,
+w: no i-ste-s'in tri-stu-ra pren-da~'e o _ _ ro
+[V:T2] |: G2 GG FF | G4 B2 | d4 c2 | B2 B4 |
+[V:B1] |: D,2 D,D, D,F, | G,4 G,2 | A,4 F,2 | G,2 G,4 |
+[V:B2] |: !p!G,,2 B,,D, F,D, | E,4 G,2 | F,4 D,2 | G,,2 G,,4 |
+[V:T1] !>!c2 cd cB | !>!A4 c2 | e4 f2 | (3gfe d4 :|
+w: pes-sen-d'a ti-e so' d'on-zi mo-men _ _ tu.
+w: ne' in di-spi-a-che-re~o pes-sa-men _ _ tu.
+[V:T2] A2 AA GG | F4 A2 | c4 c2 | B2 B4 :|
+[V:B1] E,2 E,D, E,G, | F,4 A,2 | G,4 F,2 | G,2 G,4 :|
+[V:B2] A,,2 A,,A,, C,B,, | D,4 D,2 | E,4 D,2 | G,,2 G,,4 :|
+[V:T1] |: g2 gg gg | g2 f4 | f2 e3 f | e2 d2 z2 |
+w: T'as-si-cu-ro ch'a ti-e so-lu _ bra-mo,
+[V:T2] |: e2 e^d ee | =d2 d4 | c2 c4 | B2 B2 z2 |
+[V:B1] |: B,2 G,G, A,A, | B,2 B,4 | G,2 G,4 | G,2 G,2 z2 |
+[V:B2] |: G,F, E,^D, E,C, | B,,2 B,,4 | C,2 C,4 | G,,2 G,,2 z2 |
+[V:T1] !>!d2 de dg | f4 e2 | !>!d4 c2 | !>!(3cdc B4 :|
+w: ca t'a-mo for-te t'a-mo, t'a-mo, t'a _ _ mo.
+[V:T2] B2 Bc Bc | d4 c2 | B4 A2 | (3ABA G4 :|
+[V:B1] G,2 G,G, F,F, | B,4 G,2 | F,4 F,2 | D,2 D,4 :|
+[V:B2] !p!F,,2 B,,C, D,C, | B,,4 C,2 | D,4 D,2 | G,,2 G,,4 :|
+W:Amore meu, prenda d'istimare,
+W:s'affettu meu a tie solu est dadu.
+W:S'are juttu sas alas a bolare
+W:milli vortas a s'ora ippo volau.
+W:Pro venner nessi pro ti saludare
+W:s'attera cosa nono a t'abbisare.
