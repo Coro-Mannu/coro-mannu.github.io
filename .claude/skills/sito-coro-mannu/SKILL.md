@@ -33,8 +33,8 @@ assets/archivio.js    logica: elenco, scheda brano, lettore spartiti
 2. Converti e ingrandisci: PDF → `pdftoppm -r 300 -png file.pdf pagina`; poi `scripts/righi.py` per trovare i righi e `scripts/note.py` per ingrandire ogni sistema con i nomi delle note scritti su linee e spazi. Leggi battuta per battuta, voce per voce: non tirare a indovinare dalle immagini piccole.
 3. Scrivi `spartiti/<id>.abc` (stesso id del brano nel catalogo; se il brano non c'è ancora, crea un id nuovo: minuscole e trattini). Una riga ABC per ogni sistema del PDF, con le stesse battute.
 4. Collega lo spartito e aggiorna i dati con `scripts/catalogo.py` (vedi `references/catalogo.md`).
-5. Verifica con `scripts/verifica_spartito.js <id>`: zero avvisi ABC, battute per riga uguali al PDF, ogni voce con suono, nessun errore. Guarda la foto prodotta e confrontala con il PDF (testo sotto le note allineato, chiavi, alterazioni).
-6. Pubblica (sotto) e fai il resoconto con i punti dubbi.
+5. **Verifica nota per nota** (sezione sotto): non si pubblica uno spartito che non l'ha superata.
+6. Pubblica (sotto), manda all'utente il foglio di confronto per il maestro e fai il resoconto con i punti dubbi.
 
 Per una **sostituzione** ("sostituisci X con questa versione") riscrivi il file `.abc` dello stesso brano da zero sulla nuova fonte, aggiorna sottotitolo/autori/testo se la nuova versione li cambia, e di' cosa è cambiato rispetto a prima.
 
@@ -43,6 +43,17 @@ Per una **sostituzione** ("sostituisci X con questa versione") riscrivi il file 
 **Tracce audio o PDF** → file in `media/` (preferibile) oppure link `https://` diretto; voci ammesse e trappole dei link (Google Drive, Dropbox, WhatsApp) in `references/catalogo.md`. Controlla che il link risponda con un file audio vero (`curl -sIL <link>` → `Content-Type: audio/...`) prima di collegarlo.
 
 **Lettore degli spartiti o aspetto del sito** → leggi `references/sito.md`; dopo ogni modifica a `assets/archivio.js` o `assets/stile.css` aumenta il numero `?v=` in `index.html` (altrimenti i telefoni tengono la versione vecchia), poi prova con `scripts/prova_lettore.js <id>` e `scripts/verifica_spartito.js` su almeno due brani diversi (uno con solista, uno a quattro voci).
+
+## Verifica nota per nota
+
+Un corista che impara una nota sbagliata dallo spartito digitale la canta sbagliata per mesi: per questo la trascrizione si verifica su quattro livelli, tutti obbligatori per uno spartito nuovo o sostituito (per una correzione di poche note bastano 1, 3 e 4 sulle battute toccate).
+
+1. **Controlli automatici** — `node <skill>/scripts/verifica_spartito.js <id> --note`. Deve dare: nessun avviso ABC; durata delle battute tutta giusta (se una voce ha un tempo in più o in meno lo dice con battuta e voce); un nome in `% voci` per ogni voce; audio presente per ogni voce. I **controlli musicali** (`??`) non sono per forza errori ma vanno guardati tutti sulla scansione: note fuori dall'estensione della voce (spesso un rigo letto con la chiave sbagliata o un'ottava sbagliata), le due voci di un rigo che si incrociano (spesso gambi in su/in giù scambiati), salti oltre l'ottava (spesso una nota letta una riga sopra o sotto), voci maschili in chiave di violino senza 8 che suonerebbero un'ottava sopra.
+2. **Doppia lettura indipendente** — trascrivi il brano una seconda volta in un file a parte (es. nella cartella temporanea, `seconda.abc`), **senza guardare la prima trascrizione**: solo la scansione ingrandita con `note.py`. Se puoi avviare un sottoagente, affida a lui la seconda lettura (dagli le immagini dei sistemi, `references/trascrizione.md` e `references/abc.md`, non il primo file): è la lettura più indipendente. Poi `node <skill>/scripts/confronta_spartiti.js spartiti/<id>.abc seconda.abc`: elenca ogni battuta in cui le due letture differiscono, con i nomi delle note. Per ogni differenza ingrandisci quella battuta sulla scansione e decidi; correggi il file giusto e ripeti il confronto finché coincidono.
+3. **Rilettura contro la scansione** — con l'elenco delle note di `--note` (nome scritto e nome reale per ogni battuta e voce) e le immagini di `note.py`, ripassa sistema per sistema: alterazioni (anche quelle che valgono per tutta la battuta), legature, punti, terzine, pause, corone, dinamiche, testo sotto le note. Poi guarda la foto dello spartito digitale accanto alla scansione.
+4. **Foglio di confronto per il maestro** — `node <skill>/scripts/foglio_confronto.js <id> --sistema pagina-1.png:y0:y1 --sistema ... --uscita <cartella>` produce un PDF in cui ogni sistema dell'originale ha sotto lo stesso sistema digitale. Mandalo all'utente (con lo strumento per inviare file, se c'è) dicendo che serve al maestro per l'ultima conferma: è l'unico controllo fatto da chi conosce il brano.
+
+Nel resoconto di' quali livelli sono stati fatti e con che esito (es. "le due letture coincidevano tranne 3 battute, risolte sulla scansione: …"), e che lo spartito resta da confermare dal maestro col foglio di confronto.
 
 ## Pubblicare
 

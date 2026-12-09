@@ -42,6 +42,8 @@ Rispetta i righi del PDF:
 | 4 righi, una voce ciascuno | `%%score [T1 T2 B1 B2]` | come sopra, ognuna col suo `name` |
 | Solista + 2 righi del coro | `%%score S (T1 T2) (B1 B2)` | S `clef=treble-8` o `treble` come stampato |
 
+**Chiave di violino senza 8 per voci maschili.** Molte partiture stampano tenori e solista in chiave di violino semplice, intendendo che si cantano un'ottava sotto. In ABC copia la chiave com'è stampata ma aggiungi `transpose=-12`: la stampa resta identica al PDF e il lettore suona all'ottava giusta (`V:T1 clef=treble transpose=-12 name="TEN.I-II"`). Senza, il lettore fa sentire ai tenori le note un'ottava sopra. `clef=treble-8` invece è già all'ottava giusta e non va trasposto. La verifica segnala le voci in chiave di violino senza 8 e senza trasposizione.
+
 Le parentesi tonde mettono due voci sullo stesso rigo (gambi in su la prima, in giù la seconda); le quadre uniscono i righi con una graffa. `name` è l'etichetta del primo sistema, `subname` quella dei sistemi successivi: copiale dal PDF ("Ten. I", "Bar. Bass"…).
 
 ## Corpo

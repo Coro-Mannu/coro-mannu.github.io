@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 // Controlla uno o più spartiti del sito come li vedrà il coro.
 // uso (dalla radice del repository del sito):
-//   node <skill>/scripts/verifica_spartito.js <id> [<id> ...] [--repo <cartella>] [--foto <cartella>]
+//   node <skill>/scripts/verifica_spartito.js <id> [<id> ...] [--repo <cartella>] [--foto <cartella>] [--note]
 // Per ogni spartito stampa:
 //   - avvisi di abcjs (errori di sintassi ABC: devono essere zero);
 //   - battute per riga per ogni rigo/voce: confrontale con le battute per sistema del PDF;
 //   - i tasti voce mostrati e la durata;
 //   - per il coro intero e per ogni voce: picco audio (0 = voce muta) e tempo di preparazione;
 //   - errori della pagina e richieste fallite;
+//   - controlli musicali (da guardare, non sono per forza errori): note fuori dall'estensione
+//     della voce, incroci tra le due voci di un rigo, salti oltre l'ottava;
+//   - con --note: l'elenco di tutte le note, battuta per battuta e voce per voce, per la
+//     rilettura sulla scansione (nome scritto ABC e nome reale, es. "^G Sol#3").
 // e salva una foto della scheda Spartito in <foto>/<id>.png da guardare (default: cartella temporanea).
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
@@ -19,7 +23,10 @@ const arg = process.argv.slice(2);
 const opz = (n, d) => { const i = arg.indexOf(n); if (i < 0) return d; const v = arg[i + 1]; arg.splice(i, 2); return v; };
 const repo = path.resolve(opz("--repo", process.cwd()));
 const foto = path.resolve(opz("--foto", fs.mkdtempSync(path.join(os.tmpdir(), "spartiti-"))));
+const elencoNote = arg.includes("--note"); if (elencoNote) arg.splice(arg.indexOf("--note"), 1);
 const ids = arg;
+const estrai = require("./lib/estrai.js");
+const controlli = require("./lib/controlli.js");
 if (!ids.length) { console.error("indica almeno un id di spartito (nome del file in spartiti/ senza .abc)"); process.exit(2); }
 if (!fs.existsSync(path.join(repo, "data/catalogo.json"))) { console.error("non trovo data/catalogo.json in " + repo + ": usa --repo"); process.exit(2); }
 
@@ -124,6 +131,25 @@ const base = `http://127.0.0.1:${porta}/`;
         else segnala(a.picco > 0.02 && a.picco < 1, `audio ${a.voce}: picco ${a.picco}, ${a.secondi} s, pronto in ${a.ms} ms` + (a.picco >= 1 ? " (satura: gracchia)" : a.picco <= 0.02 ? " (MUTA)" : ""));
       }
       segnala(!err.length, "errori pagina: " + (err.length ? err.slice(0, 8).join(" ; ") : "nessuno"));
+      const testoAbc = fs.readFileSync(path.join(repo, "spartiti", id + ".abc"), "utf8");
+      const dati = await p.evaluate(estrai, testoAbc);
+      const musicali = controlli(dati);
+      // Coro maschile: una voce in chiave di violino senza 8 e senza trasposizione suona un'ottava sopra.
+      for (const riga of testoAbc.split("\n").filter((r) => /^V:/.test(r) && /clef=treble(?!-8)(\s|$)/.test(r) && !/transpose=-12/.test(r))) {
+        musicali.unshift(`"${riga.trim()}": chiave di violino senza 8 → il lettore suona questa voce un'ottava sopra; per voci maschili aggiungi transpose=-12 (la stampa non cambia)`);
+      }
+      console.log("  " + (musicali.length ? "??   controlli musicali, da guardare sulla scansione:\n         " + musicali.join("\n         ") : "ok   controlli musicali: niente da segnalare"));
+      if (elencoNote) {
+        console.log("  note per battuta (scritte | reali):");
+        const nb = Math.max(...dati.voci.map((v) => v.battute.length));
+        for (let n = 0; n < nb; n++) {
+          console.log(`   battuta ${n + 1}`);
+          for (const v of dati.voci) {
+            const b = v.battute[n] || [];
+            console.log(`     ${v.nome.padEnd(16)} ${b.map((x) => x.scritte).join(" ")}  |  ${b.map((x) => x.nomi + (x.dur !== 0.25 ? "(" + +(x.dur * 4).toFixed(3) + ")" : "")).join(" ")}`);
+          }
+        }
+      }
       const file = path.join(foto, id + ".png");
       await p.locator(voce ? "#spartito" : "#verifica-abc").screenshot({ path: file });
       console.log("  foto: " + file);
