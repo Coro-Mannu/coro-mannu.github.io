@@ -163,6 +163,18 @@
       "id": "sa-nugoresa",
       "titolo": "Sa Nugoresa",
       "spartito": "spartiti/sa-nugoresa.abc"
+    },
+    {
+      "id": "notte-de-chelu",
+      "titolo": "Notte de Chelu",
+      "sottotitolo": "Paràgulas de Pietro Casu (1927) · Mùsica de Antonio Sanna",
+      "testo": "Notte de chelu est custa d’ogni sinu\nde allegria si sentit bundare,\nca in sa grutta est nadu su Bambinu\ndae s’inferru pro nos liberare.\n\nEst nadu, est nadu, est nadu su Bambinu.\nEnide, ’enide totus a l’ammirare,\nenide a l’adorare,\nenide a l’adorare, a l’amare.\n\nIsse at lassadu su chelu lughente\ne bennid’est a sa grutta a penare,\nche fizicheddu de povera zente\ne fit su fizu de su Re divinu.\n\nEst nadu, est nadu, est nadu su Bambinu.\nEnide, ’enide totus a l’ammirare,\nenide a l’adorare,\nenide a l’adorare, a l’amare.\n\nSubra sa paza l’an collocadu\nca non b’aiat lacu a reposare,\nma sos Anghelos l’an acortegiadu\ntra sas istellas fathende caminu.\n\nEst nadu, est nadu, est nadu su Bambinu.\nEnide, ’enide totus a l’ammirare,\nenide a l’adorare,\nenide a l’adorare, a l’amare.\n\nPustis sun sos pastores acudidos\nche poveritos a lu saludare\ne tra lughe de chelu si sun bidos\ne totu an bid’oro in su terrinu.\n\nEst nadu, est nadu, est nadu su Bambinu.\nEnide, ’enide totus a l’ammirare,\nenide a l’adorare,\nenide a l’adorare, a l’amare.\n\nPannos no at sa Mama a lu ’estire,\nma sa lughe l’at cherfid’ammantare:\nno at prendas ne oro a si frunire,\nma at tot’astros e mundu in destinu.\n\nEst nadu, est nadu, est nadu su Bambinu.\nEnide, ’enide totus a l’ammirare,\nenide a l’adorare,\nenide a l’adorare, a l’amare.",
+      "tracce": [
+        {"voce": "tenori-primi", "file": "media/notte-de-chelu-tenori-primi.m4a"},
+        {"voce": "tenori-secondi", "file": "media/notte-de-chelu-tenori-secondi.m4a"},
+        {"voce": "baritoni", "file": "media/notte-de-chelu-baritoni.m4a"},
+        {"voce": "bassi", "file": "media/notte-de-chelu-bassi.m4a"}
+      ]
     }
   ]
 }
