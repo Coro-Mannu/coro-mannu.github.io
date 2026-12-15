@@ -14,6 +14,8 @@ const elenco = $("elenco");
 const audio = $("audio");
 const filtroOccasione = $("occasione");
 const locale = new Intl.Collator("it", { sensitivity: "base", numeric: true });
+// Ordine dei titoli nell'elenco: alfabetico, senza badare ad accenti, maiuscole e apostrofi.
+const ordineTitoli = new Intl.Collator("it", { sensitivity: "base", numeric: true, ignorePunctuation: true });
 const anteprima = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)
   && new URLSearchParams(location.search).get("anteprima") === "1";
 const catalogoURL = new URL(anteprima ? "../anteprima/catalogo.json" : "data/catalogo.json", location.href);
@@ -787,7 +789,7 @@ fetch(catalogoURL, { cache: "no-cache" })
   })
   .then((catalogo) => {
     if (!Array.isArray(catalogo.brani)) throw new Error("Catalogo non valido");
-    brani = catalogo.brani;
+    brani = [...catalogo.brani].sort((a, b) => ordineTitoli.compare(a.titolo || "", b.titolo || ""));
     rendiOccasioni();
     pronti = true;
     mostraElenco();
