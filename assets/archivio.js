@@ -442,9 +442,9 @@ function schedaSpartito(brano, parte) {
   parti.setAttribute("role", "navigation");
   parti.setAttribute("aria-label", "Parti singole");
   parti.hidden = true;
-  // Nella pagina del brano prima lo spartito completo, poi i collegamenti alle parti singole;
-  // nella pagina di una parte, in alto per cambiare voce.
-  if (parte) element.append(parti);
+  // In cima alla scheda, sempre: la scelta tra spartito completo (prima) e parti separate per voce.
+  parti.setAttribute("aria-label", "Scegli lo spartito");
+  element.append(parti);
   const comandi = nodo("div", "comandi-spartito");
   const scelta = nodo("div", "filtri-voce");
   scelta.setAttribute("role", "group");
@@ -510,7 +510,8 @@ function schedaSpartito(brano, parte) {
   const posizioneBarra = nodo("div", "posizione-spartito");
   posizioneBarra.append(barra, orologio);
   trasporto.append(indietro, ascolta, stop, avanti, velocita);
-  comandi.append(scelta, trasporto, posizioneBarra);
+  const titoloAscolto = nodo("p", "etichetta-ascolto", "Voci da ascoltare:");
+  comandi.append(titoloAscolto, scelta, trasporto, posizioneBarra);
   const stato = nodo("p", "stato-spartito", "Caricamento dello spartito…");
   stato.setAttribute("role", "status");
   const pentagramma = nodo("div", "pentagramma");
@@ -520,7 +521,6 @@ function schedaSpartito(brano, parte) {
     ? "Tocca una nota per partire da lì. Trascrizione digitale: se trovi una nota diversa dalla copia cartacea, segnalala al maestro."
     : "Scegli una o più voci da ascoltare insieme; tocca una nota dello spartito per partire da lì. Trascrizione digitale: se trovi una nota diversa dalla copia cartacea, segnalala al maestro.");
   element.append(comandi, stato, pentagramma, nota);
-  if (!parte) element.append(parti);
 
   let disegno = null;
   let battito = 80;
@@ -768,20 +768,19 @@ function schedaSpartito(brano, parte) {
     const dichiarate = /^% voci: (.+)$/m.exec(testoAbc)?.[1].split("|").map((v) => v.trim()).filter(Boolean);
     const etichette = dichiarate?.length ? dichiarate : vociSpartito.map((id) => voci.get(id));
     const indice = parte ? etichette.findIndex((e) => slugVoce(e) === parte) : -1;
-    parti.append(nodo("p", "etichetta-parti", parte
-      ? "Altre parti:"
-      : "Parti separate: leggi solo la tua voce, con il suo testo (comoda sul telefono in verticale):"));
+    parti.append(nodo("p", "etichetta-parti", "Scegli lo spartito: completo, con tutte le voci, oppure solo la tua parte con il suo testo (comoda sul telefono in verticale)."));
     const elencoParti = nodo("div", "elenco-parti");
+    const intero = nodo("a", "azione-link scelta-completo", "Completo · tutte le voci");
+    intero.href = "#brano/" + brano.id + "/spartito";
+    if (!parte) intero.setAttribute("aria-current", "page");
+    elencoParti.append(intero);
+    const separate = nodo("span", "etichetta-separate", "Parti separate:");
+    elencoParti.append(separate);
     for (const [i, nome] of etichette.entries()) {
-      const link = nodo("a", "azione-link", nome + (i === indice ? "" : " →"));
+      const link = nodo("a", "azione-link", nome);
       link.href = "#brano/" + brano.id + "/parte/" + slugVoce(nome);
       if (i === indice) link.setAttribute("aria-current", "page");
       elencoParti.append(link);
-    }
-    if (parte) {
-      const intero = nodo("a", "azione-link", "Spartito completo →");
-      intero.href = "#brano/" + brano.id + "/spartito";
-      elencoParti.append(intero);
     }
     parti.append(elencoParti);
     parti.hidden = false;
@@ -793,6 +792,7 @@ function schedaSpartito(brano, parte) {
       document.title = brano.titolo + " · " + etichette[indice] + " · Coro Mannu";
       if (ricavata.ricavato) nota.textContent += " Il testo sotto le note è preso dalle altre voci, nota per nota: dove la tua voce tiene una nota lunga mentre le altre cambiano sillaba, qualche sillaba può mancare.";
       scelta.hidden = true;
+      titoloAscolto.hidden = true;
       creaScelte([etichette[indice]]);
     } else {
       creaScelte(etichette);
