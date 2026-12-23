@@ -77,6 +77,7 @@ Si installano e si controllano tutti con `bash .claude/skills/sito-coro-mannu/in
 | `foglio_confronto.js <id> --sistema pag.png:y0:y1 ... --uscita cartella` | crea il PDF di confronto per il maestro: originale sopra, digitale sotto |
 | `note_audio.py media/<id>-<voce>.m4a [--italiano] [--da s] [--a s]` | legge le note cantate in una traccia (controllo spartito ↔ tracce) |
 | `prova_lettore.js <id> [voce]` | prova i tasti di ascolto del lettore |
+| `verifica_parti.js [<id> ...]` | controlla le pagine delle parti singole (una voce per pagina): note uguali allo spartito completo, sillabe al posto giusto |
 | `pubblica.sh --titolo ... --corpo file --controlla percorso [--cerca testo]` | allinea a main, push, PR, unione, attesa finché è online |
 
 ### 3.3 Gli strumenti di Qwen Code
@@ -91,12 +92,13 @@ Si installano e si controllano tutti con `bash .claude/skills/sito-coro-mannu/in
 ## 4. Com'è fatto il sito
 
 ```
-index.html            pagina dell'archivio (carica assets/archivio.js?v=N e assets/stile.css?v=N)
+index.html            pagina dell'archivio (carica assets/parti.js?v=N, assets/archivio.js?v=N e assets/stile.css?v=N)
 radici.html           "Le radici": storie dei brani, una <article id="..." class="radici-scheda"> per brano
 data/catalogo.json    elenco dei brani: la fonte di tutto
 spartiti/<id>.abc     spartiti in notazione ABC (disegnati e suonati nel browser da abcjs 6)
 media/                tracce audio (.m4a) e PDF
 assets/archivio.js    elenco, ricerca, filtri, scheda del brano, lettore delle tracce e degli spartiti
+assets/parti.js       ricava la parte di una voce sola dallo spartito completo (pagine delle parti singole)
 assets/stile.css      grafica
 assets/abcjs-basic-min.js   libreria abcjs
 QWEN.md, .qwen/       istruzioni per Qwen Code
@@ -104,7 +106,9 @@ QWEN.md, .qwen/       istruzioni per Qwen Code
 ```
 
 - Non c'è build e non c'è CI: si pubblica unendo su `main` e GitHub Pages aggiorna in 1-3 minuti.
-- Indirizzi delle schede: `#brano/<id>` e `#brano/<id>/<sezione>` (testo, spartito, tracce, indicazioni).
+- Indirizzi delle schede: `#brano/<id>`, `#brano/<id>/<sezione>` (testo, spartito, tracce, indicazioni) e
+  `#brano/<id>/parte/<voce>` (pagina di una voce sola).
+- **Parti singole.** Ogni brano con spartito ha anche una pagina per voce, `#brano/<id>/parte/<voce>` (es. `parte/tenori-secondi`; la voce è il nome in `% voci` in minuscolo, senza accenti, con i trattini). La ricava da sola `assets/parti.js` dallo spartito completo: solo il rigo di quella voce, con il suo testo, a capo secondo la larghezza dello schermo (si legge col telefono in verticale) e ascoltabile da sola. Se una voce non ha testo suo, il testo si prende da una voce del coro (mai dal solista) sillaba per sillaba, sotto le note che cominciano nello stesso istante. L'utente l'ha chiesta per tutti i brani: non va mai tolta e non richiede lavoro a mano.
 - **L'elenco dei brani è sempre in ordine alfabetico per titolo.** Lo ordina `assets/archivio.js` quando
   carica il catalogo (`ordineTitoli`), senza contare accenti, maiuscole e apostrofi. L'utente lo vuole
   così: non togliere l'ordinamento e controlla che ogni brano nuovo compaia al suo posto.
@@ -433,6 +437,9 @@ Poi la **verifica nota per nota** (sezione 10), tutti e quattro i livelli. Solo 
    - voci che si incrociano: spesso gambi su/giù scambiati;
    - salto oltre l'ottava: spesso una nota letta una riga sopra o sotto;
    - voci maschili in chiave di violino senza 8 e senza `transpose=-12`.
+
+   Poi `node $S/verifica_parti.js <id>`: le parti singole (una pagina per voce, fatte dal sito) devono
+   dare «nessun problema».
 2. **Doppia lettura indipendente**: trascrivi tutto una seconda volta in `$L/seconda.abc` **senza
    guardare la prima**. Meglio ancora: affidala a un sottoagente e dagli solo le immagini dei sistemi e
    le sezioni 8.4-8.5 di questa skill, non il primo file. Poi

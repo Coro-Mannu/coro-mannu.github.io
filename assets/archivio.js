@@ -28,6 +28,7 @@ let voceSelezionata = leggiPreferenza("voce");
 let misuraTesto = Number(leggiPreferenza("testo")) || 0;
 let tracciaAttiva = null;
 let ultimoBrano = null;
+let ultimaVista = null;   // "id" oppure "id/parte/voce": la vista del brano mostrata ora
 if (!voci.has(voceSelezionata) || voceSelezionata === "insieme") voceSelezionata = "";
 misuraTesto = Math.min(2, Math.max(-1, Math.trunc(misuraTesto)));
 
@@ -57,6 +58,11 @@ function icona(nome) {
 
 function normalizza(testo) {
   return testo.normalize("NFD").replace(/\p{Mark}/gu, "").toLocaleLowerCase("it").replace(/[’‘]/g, "'");
+}
+
+// "Tenori secondi" -> "tenori-secondi": nome della voce negli indirizzi delle parti singole.
+function slugVoce(nome) {
+  return normalizza(nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 function indirizzoFile(percorso) {
@@ -320,6 +326,41 @@ function mostraBrano(id) {
   sincronizzaTracce();
 }
 
+// Pagina di una voce sola: solo il suo rigo, con il suo testo, che va a capo secondo la larghezza
+// dello schermo (si legge anche col telefono in verticale) e si ascolta da sola.
+function mostraParte(id, slug) {
+  fermaSpartito();
+  const brano = brani.find((element) => element.id === id);
+  const indietro = nodo("a", "indietro");
+  indietro.href = brano ? "#brano/" + id : "#repertorio";
+  indietro.append(icona("indietro"), document.createTextNode(brano ? "Tutto il brano" : "Tutti i brani"));
+  vista.replaceChildren(indietro);
+  const testata = nodo("div", "testata-brano");
+  const titolo = nodo("h1", "", brano?.titolo || "Brano non trovato");
+  titolo.id = "titolo-brano";
+  titolo.tabIndex = -1;
+  testata.append(titolo);
+  vista.append(testata);
+  document.title = (brano?.titolo || "Brano non trovato") + " · Coro Mannu";
+  if (!brano) return;
+  const spartito = schedaSpartito(brano, slug);
+  if (!spartito) {
+    testata.append(nodo("p", "", "Questo brano non ha ancora lo spartito digitale."));
+    return;
+  }
+  const traccia = tracceBrano(brano).find((t) => t.voce === slug);
+  if (traccia) {
+    const tasto = nodo("button", "traccia traccia-parte");
+    tasto.type = "button";
+    tasto.dataset.traccia = idTraccia(brano, traccia);
+    tasto.append(icona("riproduci"), nodo("span", "", "Registrazione dei " + voci.get(slug).toLocaleLowerCase("it")));
+    tasto.addEventListener("click", () => riproduci(brano, traccia));
+    testata.append(tasto);
+  }
+  vista.append(spartito);
+  sincronizzaTracce();
+}
+
 // Spartito digitale: notazione ABC disegnata e suonata nel browser con abcjs.
 const vociSpartito = ["tenori-primi", "tenori-secondi", "baritoni", "bassi"];
 let caricaAbcjs = null;
@@ -381,11 +422,18 @@ function minutiSecondi(secondi) {
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 
-function schedaSpartito(brano) {
+function schedaSpartito(brano, parte) {
   const file = brano.spartito;
   if (typeof file !== "string" || !/^spartiti\/[a-z0-9-]+\.abc$/.test(file)) return null;
   const element = scheda("spartito", "Spartito");
   element.classList.add("scheda-spartito");
+  if (parte) element.classList.add("parte-singola");
+  // Collegamenti alle parti singole: si riempiono quando si conoscono le voci del file.
+  const parti = nodo("div", "parti-spartito");
+  parti.setAttribute("role", "navigation");
+  parti.setAttribute("aria-label", "Parti singole");
+  parti.hidden = true;
+  element.append(parti);
   const comandi = nodo("div", "comandi-spartito");
   const scelta = nodo("div", "filtri-voce");
   scelta.setAttribute("role", "group");
@@ -457,7 +505,9 @@ function schedaSpartito(brano) {
   const pentagramma = nodo("div", "pentagramma");
   const tela = nodo("div", "tela-spartito");
   pentagramma.append(tela);
-  const nota = nodo("p", "nota-spartito", "Scegli una o più voci da ascoltare insieme; tocca una nota dello spartito per partire da lì. Trascrizione digitale: se trovi una nota diversa dalla copia cartacea, segnalala al maestro.");
+  const nota = nodo("p", "nota-spartito", parte
+    ? "Tocca una nota per partire da lì. Trascrizione digitale: se trovi una nota diversa dalla copia cartacea, segnalala al maestro."
+    : "Scegli una o più voci da ascoltare insieme; tocca una nota dello spartito per partire da lì. Trascrizione digitale: se trovi una nota diversa dalla copia cartacea, segnalala al maestro.");
   element.append(comandi, stato, pentagramma, nota);
 
   let disegno = null;
@@ -679,22 +729,81 @@ function schedaSpartito(brano) {
     if (!pentagramma.isConnected) return;
     battito = Number(/^% velocita: (\d+)/m.exec(testoAbc)?.[1]) || 80;
     const dichiarate = /^% voci: (.+)$/m.exec(testoAbc)?.[1].split("|").map((v) => v.trim()).filter(Boolean);
-    creaScelte(dichiarate?.length ? dichiarate : vociSpartito.map((id) => voci.get(id)));
-    [disegno] = ABCJS.renderAbc(tela, testoAbc, {
-      responsive: "resize", add_classes: true, paddingleft: 0, paddingright: 8, staffwidth: 980,
-      selectionColor: "#562432", clickListener: toccaNota,
-      foregroundColor: "#29201f", format: { gchordfont: "DM Sans", vocalfont: "DM Sans 13", titlefont: "Instrument Serif 26", composerfont: "DM Sans 12", voicefont: "DM Sans 11" },
-    });
+    const etichette = dichiarate?.length ? dichiarate : vociSpartito.map((id) => voci.get(id));
+    const indice = parte ? etichette.findIndex((e) => slugVoce(e) === parte) : -1;
+    parti.append(nodo("p", "etichetta-parti", parte
+      ? "Altre parti:"
+      : "Leggi solo la tua parte, con il suo testo (comoda sul telefono in verticale):"));
+    const elencoParti = nodo("div", "elenco-parti");
+    for (const [i, nome] of etichette.entries()) {
+      const link = nodo("a", "azione-link", nome + (i === indice ? "" : " →"));
+      link.href = "#brano/" + brano.id + "/parte/" + slugVoce(nome);
+      if (i === indice) link.setAttribute("aria-current", "page");
+      elencoParti.append(link);
+    }
+    if (parte) {
+      const intero = nodo("a", "azione-link", "Spartito completo →");
+      intero.href = "#brano/" + brano.id + "/spartito";
+      elencoParti.append(intero);
+    }
+    parti.append(elencoParti);
+    parti.hidden = false;
+    if (parte) {
+      const ricavata = indice >= 0 && typeof parteAbc === "function" ? parteAbc(testoAbc, indice, ABCJS) : null;
+      if (!ricavata) throw new Error("parte");
+      testoAbc = ricavata.abc.replace(/^(T:.*)$/m, "$1\nT:" + etichette[indice]);
+      element.querySelector("h2").textContent = "Spartito · " + etichette[indice];
+      document.title = brano.titolo + " · " + etichette[indice] + " · Coro Mannu";
+      if (ricavata.ricavato) nota.textContent += " Il testo sotto le note è preso dalle altre voci, nota per nota: dove la tua voce tiene una nota lunga mentre le altre cambiano sillaba, qualche sillaba può mancare.";
+      scelta.hidden = true;
+      creaScelte([etichette[indice]]);
+    } else {
+      creaScelte(etichette);
+    }
+    disegna(ABCJS, testoAbc);
+    stato.hidden = true;
+    if (parte) {
+      // Telefono girato o finestra ridimensionata: lo spartito va a capo di nuovo, alla nuova larghezza.
+      let larghezza = tela.clientWidth;
+      let attesa = null;
+      new ResizeObserver(() => {
+        clearTimeout(attesa);
+        attesa = setTimeout(() => {
+          if (!tela.isConnected || Math.abs(tela.clientWidth - larghezza) < 24) return;
+          larghezza = tela.clientWidth;
+          if (fase === "preparazione" || fase === "suona") pausa();
+          chiudiLettore();
+          spegniNote();
+          disegna(ABCJS, testoAbc);
+        }, 250);
+      }).observe(pentagramma);
+    }
+  }).catch(() => {
+    stato.textContent = parte
+      ? "Impossibile mostrare questa parte. Torna a tutto il brano o ricarica la pagina."
+      : "Impossibile caricare lo spartito. Ricarica la pagina per riprovare.";
+  });
+
+  function disegna(ABCJS, testoAbc) {
+    const formato = { gchordfont: "DM Sans", vocalfont: "DM Sans 13", titlefont: "Instrument Serif 26", subtitlefont: "DM Sans 15", composerfont: "DM Sans 12", voicefont: "DM Sans 11" };
+    const comuni = { add_classes: true, selectionColor: "#562432", clickListener: toccaNota, foregroundColor: "#29201f", format: formato };
+    if (parte) {
+      // Larghezza vera dello schermo e a capo automatico: 2 battute per riga col telefono in verticale, di più se c'è spazio.
+      const spazio = Math.max(260, tela.clientWidth);
+      [disegno] = ABCJS.renderAbc(tela, testoAbc, {
+        ...comuni, paddingleft: 0, paddingright: 0, staffwidth: spazio - 6,
+        wrap: { minSpacing: 1.3, maxSpacing: 2.6, preferredMeasuresPerLine: spazio < 520 ? 2 : spazio < 860 ? 3 : 4 },
+      });
+    } else {
+      [disegno] = ABCJS.renderAbc(tela, testoAbc, { ...comuni, responsive: "resize", paddingleft: 0, paddingright: 8, staffwidth: 980 });
+    }
     tela.querySelector("svg")?.setAttribute("aria-label", "Spartito di " + brano.titolo);
     calcolaDurata();
     try { disegno.setUpAudio({}); } catch {}  // calcola dove cade ogni nota, per il tocco sullo spartito
-    stato.hidden = true;
     mostraTempo();
     aggiornaTasti();
     preparaInSilenzio();
-  }).catch(() => {
-    stato.textContent = "Impossibile caricare lo spartito. Ricarica la pagina per riprovare.";
-  });
+  }
   return element;
 }
 
@@ -716,12 +825,19 @@ function mostraPercorso(cambio) {
       destinazione.focus({ preventScroll: true });
     }
     ultimoBrano = null;
+    ultimaVista = null;
     return;
   }
 
   $("vista-repertorio").hidden = true;
   vista.hidden = false;
-  if (id !== ultimoBrano) mostraBrano(id);
+  const parte = idSezione === "parte" ? percorso.split("/")[3] || "" : null;
+  const chiave = parte === null ? id : id + "/parte/" + parte;
+  if (chiave !== ultimaVista) {
+    if (parte === null) mostraBrano(id);
+    else mostraParte(id, parte);
+  }
+  ultimaVista = chiave;
   ultimoBrano = id;
   const sezione = ["testo", "spartito", "tracce", "indicazioni"].includes(idSezione) ? $(idSezione) : null;
   if (sezione) {
