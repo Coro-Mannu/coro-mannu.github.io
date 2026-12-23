@@ -101,6 +101,7 @@ assets/archivio.js    elenco, ricerca, filtri, scheda del brano, lettore delle t
 assets/parti.js       ricava la parte di una voce sola dallo spartito completo (pagine delle parti singole)
 assets/stile.css      grafica
 assets/abcjs-basic-min.js   libreria abcjs
+assets/suoni/          suoni del coro del lettore (choir_aahs, C1-C6): mai da server esterni
 QWEN.md, .qwen/       istruzioni per Qwen Code
 .claude/skills/sito-coro-mannu/   skill di Claude, script, installa.sh
 ```
