@@ -433,7 +433,9 @@ function schedaSpartito(brano, parte) {
   parti.setAttribute("role", "navigation");
   parti.setAttribute("aria-label", "Parti singole");
   parti.hidden = true;
-  element.append(parti);
+  // Nella pagina del brano prima lo spartito completo, poi i collegamenti alle parti singole;
+  // nella pagina di una parte, in alto per cambiare voce.
+  if (parte) element.append(parti);
   const comandi = nodo("div", "comandi-spartito");
   const scelta = nodo("div", "filtri-voce");
   scelta.setAttribute("role", "group");
@@ -509,6 +511,7 @@ function schedaSpartito(brano, parte) {
     ? "Tocca una nota per partire da lì. Trascrizione digitale: se trovi una nota diversa dalla copia cartacea, segnalala al maestro."
     : "Scegli una o più voci da ascoltare insieme; tocca una nota dello spartito per partire da lì. Trascrizione digitale: se trovi una nota diversa dalla copia cartacea, segnalala al maestro.");
   element.append(comandi, stato, pentagramma, nota);
+  if (!parte) element.append(parti);
 
   let disegno = null;
   let battito = 80;
@@ -733,7 +736,7 @@ function schedaSpartito(brano, parte) {
     const indice = parte ? etichette.findIndex((e) => slugVoce(e) === parte) : -1;
     parti.append(nodo("p", "etichetta-parti", parte
       ? "Altre parti:"
-      : "Leggi solo la tua parte, con il suo testo (comoda sul telefono in verticale):"));
+      : "Parti separate: leggi solo la tua voce, con il suo testo (comoda sul telefono in verticale):"));
     const elencoParti = nodo("div", "elenco-parti");
     for (const [i, nome] of etichette.entries()) {
       const link = nodo("a", "azione-link", nome + (i === indice ? "" : " →"));
