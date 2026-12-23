@@ -1,0 +1,5 @@
+Suoni del coro usati dal lettore degli spartiti (abcjs, strumento 52 "choir_aahs").
+Copia delle note da C1 a C6 del soundfont FluidR3_GM di Frank Wen, nella conversione MIDI.js
+pubblicata da Paul Rosen (https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/choir_aahs-mp3/)
+e da Benjamin Gleitzman (https://github.com/gleitz/midi-js-soundfonts), licenza Creative Commons
+Attribution 3.0. Le voci del coro usano le note da F2 (41) ad A4 (69): c'è margine in entrambe le direzioni.

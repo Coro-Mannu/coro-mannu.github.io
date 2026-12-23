@@ -363,6 +363,7 @@ function mostraParte(id, slug) {
 
 // Spartito digitale: notazione ABC disegnata e suonata nel browser con abcjs.
 const vociSpartito = ["tenori-primi", "tenori-secondi", "baritoni", "bassi"];
+const suoniCoro = new URL("assets/suoni/", location.href).href;
 let caricaAbcjs = null;
 let esecuzione = null;
 
@@ -632,7 +633,9 @@ function schedaSpartito(brano, parte) {
         visualObj: disegno,
         millisecondsPerMeasure: disegno.getBeatsPerMeasure() * 60000 / qpm(),
         // Più voci insieme = volume più basso, altrimenti superano il massimo e gracchiano.
-        options: { program: 52, voicesOff: spenti, chordsOff: true, soundFontVolumeMultiplier: accese <= 1 ? 3 : accese === 2 ? 2.4 : 1.8 },
+        // I suoni del coro (choir_aahs, FluidR3) stanno sul sito: prima si scaricavano nota per nota da un
+        // server esterno e, con la rete lenta, a volte l'ascolto non partiva.
+        options: { program: 52, voicesOff: spenti, chordsOff: true, soundFontUrl: suoniCoro, soundFontVolumeMultiplier: accese <= 1 ? 3 : accese === 2 ? 2.4 : 1.8 },
       });
       await Promise.race([synth.prime(), new Promise((_, no) => setTimeout(() => no(new Error("tempo")), 40000))]);
       mio.tempi = new ABCJS.TimingCallbacks(disegno, {
@@ -661,15 +664,22 @@ function schedaSpartito(brano, parte) {
     const contesto = sbloccaAudio();
     if (esecuzione && esecuzione.brano !== brano.id) fermaSpartito();
     esecuzione = { brano: brano.id, ferma, pausa };
-    const mio = prepara();
+    let mio = prepara();
     fase = "preparazione";
     aggiornaTasti();
     if (!mio.tempi) {
       stato.textContent = "Preparazione dei suoni… (la prima volta può volerci qualche secondo)";
       stato.hidden = false;
     }
-    const [pronto, acceso] = await Promise.all([mio.pronto, audioAcceso(contesto)]);
+    let [pronto, acceso] = await Promise.all([mio.pronto, audioAcceso(contesto)]);
     if (lettore !== mio || fase !== "preparazione") return;
+    if (!pronto) {
+      // Un intoppo di rete o del browser: si riprova una volta da soli prima di chiedere un altro tocco.
+      lettore = null;
+      mio = prepara();
+      pronto = await mio.pronto;
+      if (lettore !== mio || fase !== "preparazione") return;
+    }
     if (!pronto) {
       lettore = null;
       fase = posizione > 0 ? "pausa" : "fermo";
