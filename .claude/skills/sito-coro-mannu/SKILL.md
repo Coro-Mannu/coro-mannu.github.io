@@ -15,6 +15,8 @@ L'utente scrive in italiano, informale, e vuole che il lavoro sia portato a term
 - Se sei in una chat **senza** accesso al repository e senza terminale, fai comunque il lavoro di contenuto: trascrivi lo spartito in un file `.abc`, prepara il blocco del catalogo e il testo, e consegnali come file; spiega che per pubblicarli serve una sessione di Claude Code sul repository del sito (basta incollare lì la richiesta: questa skill farà il resto).
 - Gli script di questa skill stanno in `scripts/` accanto a questo file (qui sotto `<skill>` è la cartella di questo SKILL.md: nel repository è `.claude/skills/sito-coro-mannu`). Lanciali dalla radice del repository con il percorso completo. Servono Python 3 con Pillow e numpy, Node con Playwright e Chromium (già presenti nelle sessioni cloud di Claude Code), `pdftoppm` per i PDF, `ffmpeg` per l'audio e `gh` per pubblicare. Su un computer (anche per Qwen Code, che legge `QWEN.md` nella radice) li installa e li controlla `bash <skill>/installa.sh` (`--controlla` per il solo controllo).
 
+- Qwen Code usa una copia completa e autosufficiente di questo metodo, in `.qwen/skills/sito-coro-mannu/SKILL.md`. Se cambi una regola o una procedura qui o nei `references/`, aggiorna anche quella.
+
 Struttura del sito (dettagli in `references/sito.md`):
 
 ```
