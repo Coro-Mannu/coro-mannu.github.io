@@ -28,7 +28,7 @@ Sito statico su GitHub Pages: niente build, niente dipendenze. Si pubblica unend
 
 1. `node <skill>/scripts/verifica_spartito.js <id> <id>` su almeno un brano con solista e uno a quattro voci.
 2. `node <skill>/scripts/prova_lettore.js <id> [voce]` per i comandi di ascolto: il tempo deve avanzare mentre suona, stare fermo in pausa, tornare a 0:00 con Stop, e il tocco su una nota deve far partire da quella battuta.
-3. Per l'aspetto, foto con Playwright a 1280 px e con `devices['iPhone 13']`, e guardale. Chromium e Playwright sono già installati nell'ambiente cloud (`require('playwright')`).
+3. Per l'aspetto, foto con Playwright a 1280 px e con `devices['iPhone 13']`, e guardale. Chromium e Playwright sono già installati nell'ambiente cloud (`require('playwright')`); su un computer li installa `bash <skill>/installa.sh`.
 4. Non c'è CI: le prove sopra sono l'unico controllo prima della pubblicazione.
 
 ## Stile
