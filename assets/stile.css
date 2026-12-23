@@ -298,3 +298,18 @@ nav a:hover,nav a[aria-current="page"] { color:var(--vino); text-decoration:unde
   .tasto-trasporto { padding:0 .6rem; }
   .trasporto-spartito .velocita-spartito { margin-left:0; }
 }
+/* Parti singole: collegamenti "Solo la mia parte" e pagina di una voce sola */
+.parti-spartito { margin-bottom:1.1rem; padding:.75rem .85rem; border:1px solid var(--bordo); border-left:4px solid var(--vino); border-radius:.6rem; background:var(--rosa); }
+.etichetta-parti { margin:0 0 .5rem; color:var(--inchiostro); font-size:.93rem; font-weight:700; }
+.elenco-parti { display:flex; flex-wrap:wrap; gap:.45rem; }
+.elenco-parti a { text-decoration:none; }
+.elenco-parti a[aria-current] { background:var(--vino); border-color:var(--vino); color:var(--avorio); }
+.parte-singola .pentagramma { overflow-x:hidden; padding:.6rem .3rem; }
+.parte-singola .tela-spartito { min-width:0 !important; }
+.traccia-parte { margin-top:.8rem; }
+@media (max-width:40rem) {
+  .scheda-spartito.parte-singola { padding-inline:.45rem; border-radius:.6rem; }
+  .parte-singola h2 { font-size:1.9rem; padding-inline:.4rem; }
+  .parte-singola .parti-spartito, .parte-singola .comandi-spartito, .parte-singola .nota-spartito { padding-inline:.4rem; }
+  .parte-singola .pentagramma { border:0; padding:.3rem 0; }
+}

@@ -4,8 +4,9 @@ Sito statico su GitHub Pages: niente build, niente dipendenze. Si pubblica unend
 
 ## File
 
-- `index.html` — pagina unica dell'archivio. Carica `assets/stile.css?v=N` e `assets/archivio.js?v=N`: **ogni volta che cambi uno dei due aumenta N** (i telefoni dei coristi tengono a lungo in memoria la versione vecchia).
-- `assets/archivio.js` — tutto il comportamento: legge `data/catalogo.json`, mostra elenco, ricerca, filtri voce/occasione, scheda brano (Testo, Spartito, Tracce audio, Indicazioni, link "Storia del brano"), lettore delle tracce, lettore degli spartiti. Indirizzi: `#brano/<id>` e `#brano/<id>/<sezione>` (testo, spartito, tracce, indicazioni).
+- `index.html` — pagina unica dell'archivio. Carica `assets/stile.css?v=N`, `assets/parti.js?v=N` e `assets/archivio.js?v=N`: **ogni volta che cambi uno di questi aumenta il suo N** (i telefoni dei coristi tengono a lungo in memoria la versione vecchia).
+- `assets/archivio.js` — tutto il comportamento: legge `data/catalogo.json`, mostra elenco, ricerca, filtri voce/occasione, scheda brano (Testo, Spartito, Tracce audio, Indicazioni, link "Storia del brano"), lettore delle tracce, lettore degli spartiti. Indirizzi: `#brano/<id>`, `#brano/<id>/<sezione>` (testo, spartito, tracce, indicazioni) e `#brano/<id>/parte/<voce>` (pagina di una voce sola).
+- `assets/parti.js` — ricava la parte singola di una voce dallo spartito completo (`parteAbc`). **Parti singole.** Ogni brano con spartito ha anche una pagina per voce, `#brano/<id>/parte/<voce>` (es. `parte/tenori-secondi`; la voce è il nome in `% voci` in minuscolo, senza accenti, con i trattini). La ricava da sola `assets/parti.js` dallo spartito completo: solo il rigo di quella voce, con il suo testo, a capo secondo la larghezza dello schermo (si legge col telefono in verticale) e ascoltabile da sola. Se una voce non ha testo suo, il testo si prende da una voce del coro (mai dal solista) sillaba per sillaba, sotto le note che cominciano nello stesso istante. L'utente l'ha chiesta per tutti i brani: non va mai tolta e non richiede lavoro a mano.
 - `assets/abcjs-basic-min.js` — libreria abcjs 6 (disegno e suono degli spartiti), caricata solo quando serve.
 - `radici.html` + `assets/radici.css` — pagina "Le radici", storie dei brani con fonti.
 - `media/` — audio e PDF; `indirizzoFile()` accetta solo `media/...` o link `https://`.
@@ -27,9 +28,10 @@ Sito statico su GitHub Pages: niente build, niente dipendenze. Si pubblica unend
 ## Provare una modifica
 
 1. `node <skill>/scripts/verifica_spartito.js <id> <id>` su almeno un brano con solista e uno a quattro voci.
-2. `node <skill>/scripts/prova_lettore.js <id> [voce]` per i comandi di ascolto: il tempo deve avanzare mentre suona, stare fermo in pausa, tornare a 0:00 con Stop, e il tocco su una nota deve far partire da quella battuta.
-3. Per l'aspetto, foto con Playwright a 1280 px e con `devices['iPhone 13']`, e guardale. Chromium e Playwright sono già installati nell'ambiente cloud (`require('playwright')`); su un computer li installa `bash <skill>/installa.sh`.
-4. Non c'è CI: le prove sopra sono l'unico controllo prima della pubblicazione.
+2. `node <skill>/scripts/verifica_parti.js <id>` (senza id: tutti) controlla le parti singole: note identiche alla voce dello spartito completo e ogni sillaba sotto una nota in cui una voce del coro la canta davvero. Deve dire «nessun problema». Poi apri `#brano/<id>/parte/<voce>` con `devices['iPhone 13']` e guarda la foto: due battute per riga circa, testo sotto le note giuste.
+3. `node <skill>/scripts/prova_lettore.js <id> [voce]` per i comandi di ascolto: il tempo deve avanzare mentre suona, stare fermo in pausa, tornare a 0:00 con Stop, e il tocco su una nota deve far partire da quella battuta.
+4. Per l'aspetto, foto con Playwright a 1280 px e con `devices['iPhone 13']`, e guardale. Chromium e Playwright sono già installati nell'ambiente cloud (`require('playwright')`); su un computer li installa `bash <skill>/installa.sh`.
+5. Non c'è CI: le prove sopra sono l'unico controllo prima della pubblicazione.
 
 ## Stile
 
