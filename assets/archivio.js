@@ -392,7 +392,15 @@ function sbloccaAudio() {
   const Contesto = window.AudioContext || window.webkitAudioContext;
   if (!Contesto) return null;
   let contesto = window.abcjsAudioContext;
-  if (!contesto || contesto.state === "closed") contesto = window.abcjsAudioContext = new Contesto();
+  // Su iPhone, durante una pausa il sistema può "interrompere" o sospendere l'audio della pagina e poi
+  // non lasciarlo più ripartire: in quel caso si butta via e se ne crea uno nuovo dentro questo tocco.
+  // I suoni già preparati restano validi (si riascoltano sul nuovo audio).
+  const bloccato = contesto && (contesto.state === "closed" || contesto.state === "interrupted"
+    || (contesto.state === "suspended" && contesto.giaPartito) || contesto.daRinnovare);
+  if (!contesto || bloccato) {
+    try { if (contesto && contesto.state !== "closed") contesto.close(); } catch {}
+    contesto = window.abcjsAudioContext = new Contesto();
+  }
   if (contesto.state !== "running") contesto.resume().catch(() => {});
   try {
     const fonte = contesto.createBufferSource();
@@ -692,6 +700,7 @@ function schedaSpartito(brano, parte) {
       if (lettore !== mio) return;
       fase = posizione > 0 ? "pausa" : "fermo";
       aggiornaTasti();
+      if (contesto) contesto.daRinnovare = true;  // al prossimo tocco si riparte con un audio nuovo
       stato.textContent = "Il browser ha bloccato l’audio: tocca di nuovo ▶ Ascolta. Su iPhone controlla anche il volume.";
       stato.hidden = false;
       return;
@@ -702,6 +711,21 @@ function schedaSpartito(brano, parte) {
     mio.synth.seek(posizione, "seconds");
     mio.synth.start();
     mio.tempi.start(posizione, "seconds");
+    const audioOra = window.abcjsAudioContext;
+    if (audioOra) {
+      audioOra.giaPartito = true;
+      // Controllo: se dopo un attimo l'audio è fermo (succede su iPhone dopo una pausa), si mette in pausa
+      // e lo si dice, invece di far scorrere le note in silenzio; il tocco dopo riparte con un audio nuovo.
+      const inizio = audioOra.currentTime;
+      setTimeout(() => {
+        if (lettore !== mio || fase !== "suona" || audioOra !== window.abcjsAudioContext) return;
+        if (audioOra.state === "running" && audioOra.currentTime - inizio > 0.2) return;
+        audioOra.daRinnovare = true;
+        pausa();
+        stato.textContent = "L’audio si è fermato: tocca ▶ Riprendi per ripartire da qui.";
+        stato.hidden = false;
+      }, 900);
+    }
     fermaOrologio();
     orologioTimer = setInterval(() => { leggiPosizione(); mostraTempo(); aggiornaTasti(); }, 250);
     mostraTempo();
