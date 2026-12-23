@@ -1,0 +1,8 @@
+{
+  "name": "sito-coro-mannu-strumenti",
+  "private": true,
+  "description": "Strumenti di prova degli spartiti del sito del Coro Mannu (Playwright con Chromium). Installa con installa.sh.",
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

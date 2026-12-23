@@ -13,7 +13,7 @@ L'utente scrive in italiano, informale, e vuole che il lavoro sia portato a term
 
 - Serve il repository `Coro-Mannu/coro-mannu.github.io` clonato (in Claude Code di solito è la cartella di lavoro; altrimenti aggiungilo alla sessione e clonalo). Lavora sul ramo indicato dalla sessione, mai direttamente su `main`.
 - Se sei in una chat **senza** accesso al repository e senza terminale, fai comunque il lavoro di contenuto: trascrivi lo spartito in un file `.abc`, prepara il blocco del catalogo e il testo, e consegnali come file; spiega che per pubblicarli serve una sessione di Claude Code sul repository del sito (basta incollare lì la richiesta: questa skill farà il resto).
-- Gli script di questa skill stanno in `scripts/` accanto a questo file (qui sotto `<skill>` è la cartella di questo SKILL.md: nel repository è `.claude/skills/sito-coro-mannu`). Lanciali dalla radice del repository con il percorso completo. Servono Python 3 con Pillow e numpy, Node con Playwright e Chromium (già presenti nelle sessioni cloud di Claude Code), `pdftoppm` per i PDF e `gh` per pubblicare.
+- Gli script di questa skill stanno in `scripts/` accanto a questo file (qui sotto `<skill>` è la cartella di questo SKILL.md: nel repository è `.claude/skills/sito-coro-mannu`). Lanciali dalla radice del repository con il percorso completo. Servono Python 3 con Pillow e numpy, Node con Playwright e Chromium (già presenti nelle sessioni cloud di Claude Code), `pdftoppm` per i PDF, `ffmpeg` per l'audio e `gh` per pubblicare. Su un computer (anche per Qwen Code, che legge `QWEN.md` nella radice) li installa e li controlla `bash <skill>/installa.sh` (`--controlla` per il solo controllo).
 
 Struttura del sito (dettagli in `references/sito.md`):
 
@@ -29,6 +29,7 @@ assets/archivio.js    logica: elenco, scheda brano, lettore spartiti
 ## Che cosa fare, in base alla richiesta
 
 **Nuovo spartito o nuova versione** (il caso più frequente, e il più delicato):
+0. **La fonte giusta.** Lo spartito da trascrivere è quello del maestro, da cui sono state registrate le tracce del coro. Se non l'hai e lo cerchi in rete, o se il brano ha già le tracce per voce, controlla prima che la partitura corrisponda alle tracce: `python3 <skill>/scripts/note_audio.py media/<id>-<voce>.m4a --italiano` stampa le note cantate. Deve tornare chi canta la melodia, il profilo delle prime battute di ogni voce e la tonalità (anche trasportata). Se non torna è un altro arrangiamento: **non trascriverlo né pubblicarlo**, di' all'utente cosa non corrisponde (es. "nelle tracce la melodia è ai tenori secondi in Sol, nella partitura trovata ai baritoni in Re") e chiedi lo spartito del maestro.
 1. Leggi `references/trascrizione.md` (metodo per leggere la scansione) e `references/abc.md` (come scrivere il file).
 2. Converti e ingrandisci: PDF → `pdftoppm -r 300 -png file.pdf pagina`; poi `scripts/righi.py` per trovare i righi e `scripts/note.py` per ingrandire ogni sistema con i nomi delle note scritti su linee e spazi. Leggi battuta per battuta, voce per voce: non tirare a indovinare dalle immagini piccole.
 3. Scrivi `spartiti/<id>.abc` (stesso id del brano nel catalogo; se il brano non c'è ancora, crea un id nuovo: minuscole e trattini). Una riga ABC per ogni sistema del PDF, con le stesse battute.
@@ -40,7 +41,11 @@ Per una **sostituzione** ("sostituisci X con questa versione") riscrivi il file 
 
 **Testo, sottotitolo, autori, storia** → `scripts/catalogo.py` con `--testo-file`, `--sottotitolo`, `--radici`; regole di scrittura in `references/catalogo.md`. Se il testo è anche sotto le note dello spartito, tienili coerenti.
 
-**Tracce audio o PDF** → file in `media/` (preferibile) oppure link `https://` diretto; voci ammesse e trappole dei link (Google Drive, Dropbox, WhatsApp) in `references/catalogo.md`. Controlla che il link risponda con un file audio vero (`curl -sIL <link>` → `Content-Type: audio/...`) prima di collegarlo.
+**Tracce audio o PDF** → file in `media/` (preferibile) oppure link `https://` diretto; voci ammesse e trappole dei link (Google Drive, Dropbox, WhatsApp) in `references/catalogo.md`. Controlla che il link risponda con un file audio vero (`curl -sIL <link>` → `Content-Type: audio/...`) prima di collegarlo. Se l'utente dà l'ordine delle voci («in ordine tenore primo, secondo, baritono, basso»), rispettalo e nominale `media/<id>-tenori-primi.m4a` ecc.
+
+**Testo cercato in rete** (quando l'utente non ce l'ha) → usa una fonte affidabile e citala nel resoconto (articolo, libro, sito del comune o del coro), copiane la grafia, verifica che l'autore del testo sia morto da più di 70 anni o che il testo sia già pubblico, e di' quali strofe hai messo: il coro spesso ne canta solo alcune. Non inventare autori né armonizzatori: se non li sai, lasciali fuori e chiedili.
+
+**Elenco dei brani** → il sito lo mostra sempre in ordine alfabetico per titolo (lo fa `assets/archivio.js`): l'utente lo vuole così, non toglierlo.
 
 **Lettore degli spartiti o aspetto del sito** → leggi `references/sito.md`; dopo ogni modifica a `assets/archivio.js` o `assets/stile.css` aumenta il numero `?v=` in `index.html` (altrimenti i telefoni tengono la versione vecchia), poi prova con `scripts/prova_lettore.js <id>` e `scripts/verifica_spartito.js` su almeno due brani diversi (uno con solista, uno a quattro voci).
 

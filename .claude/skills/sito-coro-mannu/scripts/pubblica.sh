@@ -46,7 +46,10 @@ else
   echo "PR #$N già aperta: aggiornata col push"
 fi
 [ $UNISCI = 1 ] || { echo "https://github.com/$REPO/pull/$N"; exit 0; }
-gh api -X POST "repos/$REPO/pulls/$N/ccr/ready_for_review" >/dev/null 2>&1 || true
+# "pronta per la revisione": nelle sessioni cloud di Claude c'è l'indirizzo ccr/, su un computer
+# normale (es. Qwen Code) si usa "gh pr ready". Una PR in bozza non si può unire.
+gh api -X POST "repos/$REPO/pulls/$N/ccr/ready_for_review" >/dev/null 2>&1 \
+  || gh pr ready "$N" -R "$REPO" >/dev/null 2>&1 || true
 sleep 3
 for i in 1 2 3 4 5; do
   if [ "$(gh api -X PUT "repos/$REPO/pulls/$N/merge" -f merge_method=merge --jq .merged 2>/dev/null)" = true ]; then
@@ -59,8 +62,8 @@ done
 if [ -n "$CONTROLLA" ]; then
   echo "attendo che $SITO/$CONTROLLA sia online…"
   for i in $(seq 1 60); do
-    if curl -sf "$SITO/$CONTROLLA?nocache=$RANDOM" -o /tmp/pubblica_$$ && { [ -z "$CERCA" ] || grep -qF -- "$CERCA" /tmp/pubblica_$$; }; then
-      echo "online: $SITO/$CONTROLLA"; rm -f /tmp/pubblica_$$; exit 0
+    if curl -sf "$SITO/$CONTROLLA?nocache=$RANDOM" -o "${TMPDIR:-/tmp}/pubblica_$$" && { [ -z "$CERCA" ] || grep -qF -- "$CERCA" "${TMPDIR:-/tmp}/pubblica_$$"; }; then
+      echo "online: $SITO/$CONTROLLA"; rm -f "${TMPDIR:-/tmp}/pubblica_$$"; exit 0
     fi
     sleep 10
   done
