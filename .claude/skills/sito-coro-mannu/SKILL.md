@@ -15,7 +15,7 @@ L'utente scrive in italiano, informale, e vuole che il lavoro sia portato a term
 - Se sei in una chat **senza** accesso al repository e senza terminale, fai comunque il lavoro di contenuto: trascrivi lo spartito in un file `.abc`, prepara il blocco del catalogo e il testo, e consegnali come file; spiega che per pubblicarli serve una sessione di Claude Code sul repository del sito (basta incollare lì la richiesta: questa skill farà il resto).
 - Gli script di questa skill stanno in `scripts/` accanto a questo file (qui sotto `<skill>` è la cartella di questo SKILL.md: nel repository è `.claude/skills/sito-coro-mannu`). Lanciali dalla radice del repository con il percorso completo. Servono Python 3 con Pillow e numpy, Node con Playwright e Chromium (già presenti nelle sessioni cloud di Claude Code), `pdftoppm` per i PDF, `ffmpeg` per l'audio e `gh` per pubblicare. Su un computer (anche per Qwen Code, che legge `QWEN.md` nella radice) li installa e li controlla `bash <skill>/installa.sh` (`--controlla` per il solo controllo).
 
-- Qwen Code usa una copia completa e autosufficiente di questo metodo, in `.qwen/skills/sito-coro-mannu/SKILL.md`. Se cambi una regola o una procedura qui o nei `references/`, aggiorna anche quella.
+- Qwen Code usa una copia completa e autosufficiente di questo metodo, in `.qwen/skills/sito-coro-mannu/SKILL.md` (con `abc.md` per la scrittura ABC). Se cambi una regola o una procedura qui o nei `references/`, aggiorna anche quella.
 
 Struttura del sito (dettagli in `references/sito.md`):
 
@@ -48,6 +48,8 @@ Per una **sostituzione** ("sostituisci X con questa versione") riscrivi il file 
 **Testo cercato in rete** (quando l'utente non ce l'ha) → usa una fonte affidabile e citala nel resoconto (articolo, libro, sito del comune o del coro), copiane la grafia, verifica che l'autore del testo sia morto da più di 70 anni o che il testo sia già pubblico, e di' quali strofe hai messo: il coro spesso ne canta solo alcune. Non inventare autori né armonizzatori: se non li sai, lasciali fuori e chiedili.
 
 **Elenco dei brani** → il sito lo mostra sempre in ordine alfabetico per titolo (lo fa `assets/archivio.js`): l'utente lo vuole così, non toglierlo.
+
+**Parti separate e lettore** → ogni brano con spartito ha una pagina per voce (`#brano/<id>/parte/<voce>`), fatta da sola da `assets/parti.js`; in cima alla scheda Spartito c'è sempre «Scegli lo spartito» con «Completo · tutte le voci» per primo e poi le parti; i suoni del lettore stanno nel sito (`assets/suoni/`). L'utente vuole tutte e tre le cose così: dettagli in `references/sito.md`.
 
 **Lettore degli spartiti o aspetto del sito** → leggi `references/sito.md`; dopo ogni modifica a `assets/archivio.js` o `assets/stile.css` aumenta il numero `?v=` in `index.html` (altrimenti i telefoni tengono la versione vecchia), poi prova con `scripts/prova_lettore.js <id>` e `scripts/verifica_spartito.js` su almeno due brani diversi (uno con solista, uno a quattro voci).
 

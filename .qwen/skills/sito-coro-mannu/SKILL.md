@@ -78,6 +78,7 @@ Si installano e si controllano tutti con `bash .claude/skills/sito-coro-mannu/in
 | `note_audio.py media/<id>-<voce>.m4a [--italiano] [--da s] [--a s]` | legge le note cantate in una traccia (controllo spartito ↔ tracce) |
 | `prova_lettore.js <id> [voce]` | prova i tasti di ascolto del lettore |
 | `verifica_parti.js [<id> ...]` | controlla le pagine delle parti singole (una voce per pagina): note uguali allo spartito completo, sillabe al posto giusto |
+| `prova_scheda.js <id>` | prova rapida di un brano: elenco alfabetico, tracce, errori, foto della scheda |
 | `pubblica.sh --titolo ... --corpo file --controlla percorso [--cerca testo]` | allinea a main, push, PR, unione, attesa finché è online |
 
 ### 3.3 Gli strumenti di Qwen Code
@@ -109,7 +110,11 @@ QWEN.md, .qwen/       istruzioni per Qwen Code
 - Non c'è build e non c'è CI: si pubblica unendo su `main` e GitHub Pages aggiorna in 1-3 minuti.
 - Indirizzi delle schede: `#brano/<id>`, `#brano/<id>/<sezione>` (testo, spartito, tracce, indicazioni) e
   `#brano/<id>/parte/<voce>` (pagina di una voce sola).
-- **Parti singole.** Ogni brano con spartito ha anche una pagina per voce, `#brano/<id>/parte/<voce>` (es. `parte/tenori-secondi`; la voce è il nome in `% voci` in minuscolo, senza accenti, con i trattini). La ricava da sola `assets/parti.js` dallo spartito completo: solo il rigo di quella voce, con il suo testo, a capo secondo la larghezza dello schermo (si legge col telefono in verticale) e ascoltabile da sola. Se una voce non ha testo suo, il testo si prende da una voce del coro (mai dal solista) sillaba per sillaba, sotto le note che cominciano nello stesso istante. L'utente l'ha chiesta per tutti i brani: non va mai tolta e non richiede lavoro a mano. In cima alla scheda Spartito, sempre (sia nello spartito completo sia nelle parti), c'è il riquadro «Scegli lo spartito»: per primo «Completo · tutte le voci», poi «Parti separate» con una voce per tasto; quello aperto è evidenziato. L'utente vuole che la scelta tra spartito unico e per parti si veda subito: non spostarlo sotto lo spartito. Sotto, i tasti di ascolto hanno l'etichetta «Voci da ascoltare».
+- **Parti singole**: ogni brano con spartito ha una pagina per voce, `#brano/<id>/parte/<voce>` (la voce è il
+  nome in `% voci` in minuscolo, senza accenti, con i trattini), fatta da sola da `assets/parti.js`: solo
+  quel rigo con il suo testo (se manca, preso sillaba per sillaba da una voce del coro, mai dal solista),
+  a capo alla larghezza dello schermo. In cima alla scheda Spartito, sempre, «Scegli lo spartito»:
+  «Completo · tutte le voci» per primo, poi «Parti separate». Regole in sezione 13, lettore in sezione 9.
 - **L'elenco dei brani è sempre in ordine alfabetico per titolo.** Lo ordina `assets/archivio.js` quando
   carica il catalogo (`ordineTitoli`), senza contare accenti, maiuscole e apostrofi. L'utente lo vuole
   così: non togliere l'ordinamento e controlla che ogni brano nuovo compaia al suo posto.
@@ -314,72 +319,9 @@ python3 $S/righi.py $L/pagina-1.png              # centri dei righi
   dubbi, con battuta e voce.
 
 ### 8.5 Scrivere il file ABC: `spartiti/<id>.abc`
-Intestazione (esempio):
-```abc
-X:1
-T:Babbu Nostru
-C:Testo di Don Giovanni Cabiddu
-C:Musica di Salvatore Nuvoli
-% voci: Solista | Tenori primi | Tenori secondi | Baritoni | Bassi
-% velocita: 72
-%%printtempo false
-%%stretchlast 1
-M:3/4
-L:1/8
-Q:1/4=72
-%%score S (T1 T2) (B1 B2)
-V:S clef=treble-8 name="Voce solista" subname="Solo"
-V:T1 clef=treble-8 name="Tenori 1° 2°" subname="T"
-V:T2 clef=treble-8
-V:B1 clef=bass name="Baritoni Bassi" subname="B"
-V:B2 clef=bass
-K:C
-```
-- `T:` e `C:` come sono stampati: titolo, autori, armonizzatore, date (anche più righe `C:`).
-- `% voci:` sono i nomi dei tasti di ascolto: **uno per ogni `V:`, nello stesso ordine**. Se il solo lo
-  cantano i tenori primi sulla stessa voce, scrivilo nel nome («Solista e Tenori primi»).
-- `% velocita:` il metronomo in semiminime al minuto: quello stampato, oppure uno adatto al brano.
-  Il lettore lo usa come «Normale», mentre «Media» e «Lenta» valgono l'80% e il 60%. `Q:` ha lo stesso
-  valore.
-- `L:` è la durata base: 1/8 di solito, 1/16 con molte semicrome, 1/4 per i brani lenti.
-- `K:` è l'armatura stampata: `K:G` = un diesis, `K:D` = due, `K:F` = un bemolle, `K:Am` = La minore.
 
-Disposizione delle voci, come nel PDF:
-
-| PDF | `%%score` | Voci |
-|---|---|---|
-| 2 righi: Tenori I-II / Baritoni-Bassi | `%%score (T1 T2) (B1 B2)` | T1, T2 `clef=treble-8`; B1, B2 `clef=bass` |
-| 4 righi, una voce ciascuno | `%%score [T1 T2 B1 B2]` | ognuna con il suo `name` |
-| Solista + 2 righi del coro | `%%score S (T1 T2) (B1 B2)` | S `clef=treble-8` oppure `treble transpose=-12` |
-
-Le parentesi tonde mettono due voci sullo stesso rigo, le quadre uniscono i righi con una graffa.
-`name` è l'etichetta del primo sistema, `subname` quella dei successivi: copiale dal PDF.
-
-Corpo: **una riga ABC per voce per ogni sistema del PDF**, con le stesse battute.
-```abc
-[V:S] z2 z2 z !p!c | cc cc B2 | B3/2B/2 B3/2B/2 cB | A2 A^G AB |
-w: O Bab-bu so-be-ra-nu chin sos che-los i-sta-des e sem-per
-[V:T1] z6 | z4 "^Coro muto"B2 | B2 B2 B2 | c2 c2 c2 |
-[V:T2] z6 | z4 ^G2 | ^G2 G2 G2 | A2 A2 A2 |
-[V:B1] z6 | z4 E,2 | E,2 E,2 E,2 | E,2 E,2 E,2 |
-[V:B2] z6 | z4 B,,2 | B,,2 B,,2 B,,2 | A,,2 A,,2 A,,2 |
-```
-- **Altezze**: `C D E F G A B` = C4…B4 (ottava del Do centrale); `c … b` = C5…B5; `c'` = C6;
-  `C,` = C3; `C,,` = C2. Diesis `^`, bemolle `_`, bequadro `=`.
-- **Durate** (multipli di `L:`): `A2` doppio, `A/` metà, `A3/2` con il punto, `A3` (con L:1/8 è una
-  semiminima puntata), `A6` (minima puntata). Pausa `z`; `x` è una pausa invisibile.
-- **Legature**: di valore `A2-|A2`, di portamento `(AB)`; terzina `(3ABc`, oppure `(3B/c/B/`.
-- **Ritornelli**: `|: … :|`, prima e seconda volta `[1 … :|[2 …`, doppia stanghetta `||`, fine `|]`.
-- **Segni**: `!p! !pp! !mf! !f! !fermata! !>!`; crescendo `!<(! … !<)!`, diminuendo `!>(! … !>)!`.
-- **Indicazioni sopra il rigo**: `"^Solo"`, `"^Tutti"`, `"^rit."`, `"^Da Capo per tre volte"`. D.C. e
-  Dal segno restano scritti (il lettore suona il brano una volta), mentre i ritornelli `|: :|` si ripetono.
-- **Cambi di tempo**: `[M:2/4]` e `[Q:1/4=104]` dentro la riga.
-- **Testo `w:`**: subito dopo la riga della voce che lo porta nel PDF, e vale solo per quella riga. Le
-  sillabe si separano con `-` (stessa parola) o con lo spazio. `_` prolunga la sillaba (melisma), `*`
-  salta una nota (legate di valore, note senza testo), `~` unisce due parole sotto una nota, `|` salta
-  alla battuta dopo. Più strofe sotto le stesse note vogliono più righe `w:`.
-- **Strofe stampate a parte**: in fondo, come righe `W:` (una per verso, una `W:` vuota fra le strofe).
-  Lo stesso testo va anche nel catalogo.
+Prima di scrivere o correggere un file ABC **leggi tutto** `.qwen/skills/sito-coro-mannu/abc.md`
+(intestazione, voci, `% voci`, chiavi, testo sotto le note, errori tipici). Non scrivere a memoria.
 
 ### 8.6 Collegare e verificare
 ```bash
@@ -412,15 +354,26 @@ Poi la **verifica nota per nota** (sezione 10), tutti e quattro i livelli. Solo 
   - tasti: ↺ 5 s, Ascolta/Pausa/Riprendi, Stop, 5 s ↻, velocità (Lenta 0,6 · Media 0,8 · Normale 1),
     barra di posizione, tocco su una nota per partire da lì;
   - i suoni si preparano in anticipo e un tocco su Ascolta durante la preparazione viene ignorato;
-  - su iPhone l'audio si sblocca dentro il tocco (`sbloccaAudio`);
-  - la preparazione ha un limite di 40 s.
+  - su iPhone l'audio si sblocca dentro il tocco (`sbloccaAudio`); se durante una pausa il telefono ha
+    sospeso o interrotto l'audio, al tocco su Riprendi se ne crea uno nuovo (i suoni preparati restano
+    validi); un controllo dopo la partenza, se l'audio non avanza, mette in pausa e scrive «L'audio si è
+    fermato: tocca ▶ Riprendi», invece di far scorrere le note in silenzio;
+  - i suoni del coro stanno nel sito (`assets/suoni/choir_aahs-mp3/`, `soundFontUrl: suoniCoro`): mai
+    rimetterli su un server esterno, con la rete lenta l'ascolto non partiva;
+  - la preparazione ha un limite di 40 s e, se fallisce, si riprova da sola una volta;
+  - **parti singole** (`mostraParte` e `schedaSpartito(brano, parte)`): lo spartito della voce va a capo
+    alla larghezza dello schermo (2 battute per riga in verticale, 3-4 se c'è spazio) e si ridisegna se il
+    telefono si gira; i tasti voce sono nascosti, si ascolta solo quella voce; c'è il tasto della
+    registrazione di quella voce, se esiste.
 - **Aspetto**: colori in `:root` di `stile.css` (`--vino`, `--vino-scuro`, `--avorio`, `--bordo`,
   `--secondario`…), caratteri DM Sans e Instrument Serif, tasti alti almeno 44 px (il sito si usa dal
   telefono), testi dell'interfaccia in italiano semplice.
 - **Dopo ogni modifica** a `assets/archivio.js` o `assets/stile.css`: aumenta il `?v=` in `index.html`,
-  altrimenti i telefoni tengono la versione vecchia. Poi prova con `prova_lettore.js` e
-  `verifica_spartito.js` su almeno due brani (uno con solista, uno a quattro voci, es. `babbu-nostru` e
-  `naschid-este`) e guarda le foto a 1280 px e su iPhone.
+  altrimenti i telefoni tengono la versione vecchia (anche per `assets/parti.js`). Poi prova con
+  `prova_lettore.js`, `verifica_spartito.js` e `verifica_parti.js` su almeno due brani (uno con solista,
+  uno a quattro voci, es. `babbu-nostru` e `naschid-este`), apri una parte singola
+  (`#brano/<id>/parte/tenori-secondi`) con `devices['iPhone 13']` in verticale e in orizzontale, e prova
+  suona → pausa → riprendi: il tempo deve ripartire dal punto giusto. Guarda le foto a 1280 px e su iPhone.
 
 ## 10. Verifica nota per nota (obbligatoria per ogni spartito nuovo o sostituito)
 
@@ -443,7 +396,7 @@ Poi la **verifica nota per nota** (sezione 10), tutti e quattro i livelli. Solo 
    dare «nessun problema».
 2. **Doppia lettura indipendente**: trascrivi tutto una seconda volta in `$L/seconda.abc` **senza
    guardare la prima**. Meglio ancora: affidala a un sottoagente e dagli solo le immagini dei sistemi e
-   le sezioni 8.4-8.5 di questa skill, non il primo file. Poi
+   la sezione 8.4 di questa skill e il file `abc.md`, non il primo file. Poi
    `node $S/confronta_spartiti.js spartiti/<id>.abc $L/seconda.abc`, che elenca ogni battuta diversa con
    i nomi delle note. Per ogni differenza ingrandisci quella battuta e decidi sulla scansione. Ripeti
    finché coincidono.
@@ -467,26 +420,8 @@ battute, risolte sulla scansione: …»), e che lo spartito resta da confermare 
 
 ## 11. Prova in locale prima di pubblicare
 
-Per spartiti: `verifica_spartito.js` (sezione 10). Per testo, tracce ed elenco, una prova rapida con
-Playwright, da scrivere nella cartella di lavoro (es. `$L/prova.js`) e lanciare dalla radice del sito:
-```js
-const { chromium } = require('playwright');   // se non lo trova: NODE_PATH=.claude/skills/sito-coro-mannu/node_modules
-const { spawn } = require('child_process');
-const porta = 8950, id = process.argv[2];
-const server = spawn('python3', ['-m', 'http.server', String(porta), '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const attesa = (ms) => new Promise((r) => setTimeout(r, ms));
-(async () => {
-  for (let i = 0; i < 50; i++) { try { await fetch(`http://127.0.0.1:${porta}/`); break; } catch { await attesa(200); } }
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1100, height: 1400 } });
-  const err = []; p.on('pageerror', (e) => err.push(e.message));
-  await p.goto(`http://127.0.0.1:${porta}/`); await p.waitForSelector('.brano-riga');
-  console.log((await p.$$eval('.brano-riga h3', (h) => h.map((x) => x.textContent))).join(' | '));
-  await p.goto(`http://127.0.0.1:${porta}/#brano/${id}`); await attesa(2000);
-  console.log('tracce:', await p.$$eval('button.traccia', (t) => t.map((x) => x.textContent)));
-  await p.screenshot({ path: `${process.env.L || '.'}/scheda.png` });
-  console.log('errori:', err); await b.close(); server.kill(); process.exit(0);
-})();
-```
+Per spartiti: `verifica_spartito.js` e `verifica_parti.js` (sezione 10). Per testo, tracce ed elenco:
+`L=$L node $S/prova_scheda.js <id>` (stampa elenco, tracce ed errori, salva `$L/scheda.png`).
 Controlla:
 - l'elenco è in ordine alfabetico e il brano è al suo posto;
 - la scheda mostra titolo, sottotitolo, testo e tracce;
@@ -502,11 +437,8 @@ git commit -F $L/messaggio.txt    # in italiano: prima riga breve, poi cosa e pe
 bash $S/pubblica.sh --titolo "Aggiunge lo spartito di X" --corpo $L/corpo_pr.md \
      --controlla spartiti/<id>.abc --cerca "T:X"
 ```
-- `pubblica.sh`:
-  - allinea il ramo a `main`;
-  - fa il push, con altri tentativi se non riesce;
-  - apre la PR come bozza e la segna pronta (`gh pr ready`);
-  - la unisce e aspetta finché il file è davvero online su `https://coro-mannu.github.io/`.
+- `pubblica.sh` allinea il ramo a `main`, fa il push (ritentando), apre la PR, la segna pronta, la unisce
+  e aspetta che il file sia davvero online su `https://coro-mannu.github.io/`.
 - **`--controlla`** è il file da cercare online, **`--cerca`** è un testo che deve esserci dentro: per
   esempio `data/catalogo.json` e `"<id>"`, oppure `assets/archivio.js` e il nome di una funzione nuova.
 - **Corpo della PR**: un elenco breve in italiano di cosa cambia e di come l'hai verificato.
@@ -528,6 +460,11 @@ bash $S/pubblica.sh --titolo "Aggiunge lo spartito di X" --corpo $L/corpo_pr.md 
 - Lo spartito digitale è sempre quello del maestro, e una partitura diversa dalle tracce non si pubblica.
 - Si chiede prima di cancellare qualcosa che non sia una sostituzione richiesta.
 - Il resoconto è in italiano semplice, senza gergo tecnico.
+- Ogni brano con spartito ha le parti separate, una pagina per voce con il suo testo, leggibile col
+  telefono in verticale (dicembre 2026). Si fanno da sole: non toglierle.
+- In cima alla scheda Spartito c'è sempre la scelta «Completo · tutte le voci» (per prima) e poi
+  «Parti separate»: deve vedersi subito, non sotto lo spartito.
+- I suoni del lettore stanno nel sito, mai su server esterni.
 
 (Quando l'utente aggiunge una regola «da fare sempre», scrivila qui e pubblicala.)
 
@@ -544,18 +481,12 @@ del foglio di confronto.
 - **Cosa manca** e cosa chiedere (quali strofe, armonizzatore, spartito).
 - Se serve: «ricarica la pagina».
 
-Esempio:
-> Notte de Chelu è online: testo completo di Pietro Casu (5 strofe, ritornello per intero), sottotitolo
-> «Paràgulas de Pietro Casu (1927) · Mùsica de Antonio Sanna» e le 4 tracce. Ho controllato che la
-> scheda si apre e le tracce suonano. Testo da Avvenire (articolo di A. Sparagna, 21/12/2016).
-> Da chiedere al maestro: quali strofe cantate (le tracce durano un minuto) e chi ha fatto
-> l'armonizzazione. Lo spartito lo trascrivo appena mi mandi il PDF.
-
 ## 15. Lista di controllo finale
 
 - [ ] Lavoro su un ramo `qwen/...` partito da `main` aggiornato
 - [ ] Spartito: la fonte corrisponde alle tracce (8.1)
 - [ ] Spartito: quattro livelli di verifica fatti, foglio di confronto creato (10)
+- [ ] Spartito: `verifica_parti.js <id>` dice «nessun problema» e la parte singola si legge su iPhone
 - [ ] Catalogo modificato con `catalogo.py` e JSON valido
 - [ ] Testo con fonte citata, strofe e ritornelli scritti per intero, grafia della fonte
 - [ ] Tracce con il nome giusto, nell'ordine dato, controllate con `ffprobe`
