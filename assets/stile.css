@@ -299,7 +299,7 @@ nav a:hover,nav a[aria-current="page"] { color:var(--vino); text-decoration:unde
   .trasporto-spartito .velocita-spartito { margin-left:0; }
 }
 /* Parti singole: collegamenti "Solo la mia parte" e pagina di una voce sola */
-.parti-spartito { margin-bottom:1.1rem; padding:.75rem .85rem; border:1px solid var(--bordo); border-left:4px solid var(--vino); border-radius:.6rem; background:var(--rosa); }
+.parti-spartito { margin-bottom:1.1rem; margin-top:1rem; padding:.75rem .85rem; border:1px solid var(--bordo); border-left:4px solid var(--vino); border-radius:.6rem; background:var(--rosa); }
 .etichetta-parti { margin:0 0 .5rem; color:var(--inchiostro); font-size:.93rem; font-weight:700; }
 .elenco-parti { display:flex; flex-wrap:wrap; gap:.45rem; }
 .elenco-parti a { text-decoration:none; }
